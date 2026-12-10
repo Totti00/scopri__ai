@@ -1,0 +1,43 @@
+{
+  "carosello": [
+    {
+      "tipo": "copertina",
+      "titolo": "Hai TeamViewer? *Aggiornalo* oggi",
+      "media": "media/tv-app-primo-piano.png",
+      "verticale": 0
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Una falla da 10 su 10",
+      "testo": "È il voto di gravità più alto. Chi la conosceva poteva entrare via internet nel computer con TeamViewer: *senza password* e senza che tu facessi niente.",
+      "media": "media/tv-bollettino-critico.png",
+      "adatta": "contain"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Nessun attacco noto",
+      "testo": "È stata segnalata tramite il programma che premia chi trova errori. Il 7 dicembre TeamViewer l'ha *chiusa* e non c'è segno che qualcuno l'abbia usata.",
+      "media": "media/tv-bollettino-sintesi.png",
+      "adatta": "contain"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Aggiornalo alla 15.84.7",
+      "testo": "Vale per Windows, Mac e Linux: aprilo e installa l'aggiornamento, oppure scaricalo dal sito ufficiale. Sul telefono aggiorna l'app dallo store. Fallo anche sul PC di *mamma e papà*.",
+      "media": "media/acn-versioni.png",
+      "adatta": "contain"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Non puoi aggiornare subito?",
+      "testo": "TeamViewer consiglia di chiuderlo del tutto finché non l'hai aggiornato. Il nostro consiglio: se non lo usi più, *disinstallalo*. Intanto, i PC non aggiornati accettano solo chi si era già collegato prima.",
+      "media": "media/tv-bollettino-soluzioni.png",
+      "adatta": "contain"
+    },
+    {
+      "tipo": "chiusura",
+      "titolo": "Chi ti chiama quando *il PC* non va?",
+      "pulsante": "📩 Mandalo a chi ti chiede aiuto col PC"
+    }
+  ]
+}

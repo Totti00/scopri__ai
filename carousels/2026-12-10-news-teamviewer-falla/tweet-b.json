@@ -1,0 +1,10 @@
+{
+  "carosello": [
+    {
+      "tipo": "copertina",
+      "titolo": "Una falla apriva la porta *del tuo PC*",
+      "media": "media/acn-avviso.png",
+      "verticale": 0
+    }
+  ]
+}
