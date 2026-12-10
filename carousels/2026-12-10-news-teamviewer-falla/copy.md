@@ -1,14 +1,16 @@
-# TeamViewer: falla da 10 su 10, da aggiornare — STILE TWEET (BOZZA del 10/12/2026)
+# TeamViewer: falla da 10 su 10, da aggiornare — STILE TWEET (FINALE del 10/12/2026)
 
-_News lampo, menu 8 · a, schema Problema → Soluzione, niente Reel. File: `tweet.json` (copertina + 4 slide interne + chiusura), `tweet-b.json` e `tweet-c.json` (solo copertina). Resi con `python3 strumenti/tweet.py … --anteprima` in `exports/slide-01…06.png`, `exports/contact-sheet.jpg`, `exports/copertina-b.png`, `exports/copertina-c.png`. Uscita proposta nel menu: oggi alle 18:00 oppure domani venerdì 11/12 alle 12:30._
+_News lampo, menu 8, schema Problema → Soluzione, niente Reel. **Finale (seconda fermata, 10/12/2026):** il proprietario ha approvato la bozza, ha scelto la **copertina b** e gli hashtag con #intelligenzaartificiale al posto di #computer. Il resto è com'era nella bozza. File: `tweet.json` (copertina b + 4 slide interne + chiusura), `tweet-b.json` e `tweet-c.json` (solo copertina, dalla bozza). Resi con `python3 strumenti/tweet.py carousels/2026-12-10-news-teamviewer-falla/tweet.json` (versione finale; niente video, quindi solo PNG) in `exports/slide-01…06.png` e `exports/contact-sheet.jpg`. Le copertine alternative della bozza restano in `exports/copertina-b.png` (uguale a `slide-01.png`), `copertina-c.png` e `copertina-d.png`. Pacchetto: `publish.json` → `pubblicazione/`. Uscita: oggi alle 18:00 oppure domani venerdì 11/12 alle 12:30._
 
 **In una frase:** per chi usa TeamViewer, anche solo per aiutare un parente: una falla da 10 su 10 permetteva di entrare nel computer via internet senza password. È già chiusa e non risultano attacchi, ma va aggiornato oggi alla 15.84.7. Invito: mandarlo a chi ti chiede aiuto col PC.
 
-**Immagini:** tutte vere e a colori, intere nelle slide interne, senza scritte sotto. Sono screenshot nostri (Playwright, 10/12/2026) del bollettino TeamViewer TV-2026-1017 e dell'avviso ACN AL05/261207/CSIRT-ITA. In copertina c'è l'immagine ufficiale dell'app presa dal sito TeamViewer, ritagliata sul riquadro «Your ID / Password». Nessun video, nessuna immagine generata.
+**Immagini:** tutte vere e a colori, intere nelle slide interne, senza scritte sotto. Sono screenshot nostri (Playwright, 10/12/2026) del bollettino TeamViewer TV-2026-1017 e dell'avviso ACN AL05/261207/CSIRT-ITA, copertina compresa (l'avviso ACN). L'immagine ufficiale dell'app presa dal sito TeamViewer (riquadro «Your ID / Password») resta solo nella copertina c, non scelta. Nessun video, nessuna immagine generata.
 
-### 01 — Copertina
-- **Titolo (2 righe, maiuscolo):** HAI TEAMVIEWER? / *AGGIORNALO* OGGI (accento lilla su «aggiornalo»)
-- **Media:** `media/tv-app-primo-piano.png`, l'immagine ufficiale di TeamViewer Remote dal sito teamviewer.com (file `product-teamviewer-remote-support-banner`), in primo piano: «TeamViewer ID», «Allow remote control», «Your ID 1 123 456 789», «Password». Il banner ufficiale finisce alla riga «Password», quindi sotto resta una fascia nera prima del marchio. Non l'ho allungato per non inventare pezzi d'interfaccia.
+### 01 — Copertina (scelta: b)
+- **Titolo (2 righe, maiuscolo):** UNA FALLA APRIVA / LA PORTA *DEL TUO PC* (accento lilla su «del tuo PC»). In `tweet.json` c'è lo stesso spazio indivisibile di `tweet-b.json` tra «la» e «porta», così va a capo come nella bozza.
+- **Media:** `media/acn-avviso.png`, screenshot nostro dell'avviso ACN: logo dell'Agenzia per la cybersicurezza nazionale, «Rilevata vulnerabilità in TeamViewer», il codice AL05/261207/CSIRT-ITA e l'inizio della «Sintesi», che sfuma nel nero sotto il marchio.
+- `slide-01.png` è identica, byte per byte, alla `copertina-b.png` della bozza.
+- Nella bozza la copertina era la a (HAI TEAMVIEWER? / *AGGIORNALO* OGGI con `media/tv-app-primo-piano.png`): il render finale l'ha sostituita, resta nel commit della bozza (2551fb6).
 
 ### 02 — UNA FALLA DA 10 SU 10
 - **Testo:** È il voto di gravità più alto. Chi la conosceva poteva entrare via internet nel computer con TeamViewer: *senza password* e senza che tu facessi niente.
@@ -32,12 +34,13 @@ _News lampo, menu 8 · a, schema Problema → Soluzione, niente Reel. File: `twe
 - **Pulsante:** 📩 Mandalo a chi ti chiede aiuto col PC (sta su una riga, niente testo sotto)
 - **In fondo:** 🔔 Seguici per non perdere le prossime notizie
 
-### Copertine alternative
-- **copertina-b** (`tweet-b.json`): UNA FALLA APRIVA / LA PORTA *DEL TUO PC* (titolo b del menu). Altra immagine: l'avviso ACN «Rilevata vulnerabilità in TeamViewer» con il logo dell'Agenzia per la cybersicurezza nazionale (`media/acn-avviso.png`). Uno spazio indivisibile tiene insieme «la porta», così va a capo come nel menu.
-- **copertina-c** (`tweet-c.json`): IL PROGRAMMA CHE USI / PER AIUTARE *MAMMA* / VA AGGIORNATO, con la stessa immagine della a. Ho aggiunto «va aggiornato» al titolo c del menu: nel tweet non c'è la riga piccola sopra, e senza «Pericolo 10 su 10» il titolo da solo non diceva che c'è un problema. Se la preferisci com'era nel menu, basta togliere le due parole.
+### Copertine alternative (dalla bozza)
+- **copertina-b** (`tweet-b.json`): UNA FALLA APRIVA / LA PORTA *DEL TUO PC* (titolo b del menu), con l'avviso ACN (`media/acn-avviso.png`). **Scelta dal proprietario:** ora è `slide-01.png`.
+- **copertina-c** (`tweet-c.json`): IL PROGRAMMA CHE USI / PER AIUTARE *MAMMA* / VA AGGIORNATO, con l'immagine dell'app (`media/tv-app-primo-piano.png`). Non scelta. (Nella bozza avevo aggiunto «va aggiornato» al titolo c del menu, perché nel tweet non c'è la riga piccola sopra.)
+- **copertina-d**: HAI TEAMVIEWER? / *AGGIORNALO* OGGI con l'avviso ACN. Non scelta.
 
-### Caption (stile tweet: 773 caratteri, prima riga di 114, 5 hashtag)
-Controllata con `caption_check.py --stile tweet --tipo notizia --parole "teamviewer,falla,aggiorna"`: tutto a posto tranne un avviso, la mancanza di #intelligenzaartificiale (vedi «Hashtag» qui sotto).
+### Caption (stile tweet: 788 caratteri, prima riga di 114, 5 hashtag)
+È il testo della bozza parola per parola; cambiano solo gli hashtag. Controllata da `publish-pack.py` con `"stile": "tweet"`, `"tipo": "notizia"` e `"parole": ["teamviewer", "falla", "aggiorna"]`: ✅ CAPTION PRONTA.
 
 > ⚠️💻 TeamViewer, falla da 10 su 10: se lo usi per dare o ricevere aiuto col computer, aggiornalo oggi alla 15.84.7.
 >
@@ -53,17 +56,15 @@ Controllata con `caption_check.py --stile tweet --tipo notizia --parole "teamvie
 >
 > 📩 Mandalo a chi ti chiede aiuto col PC
 >
-> #teamviewer #sicurezzainformatica #cybersecurity #tecnologia #computer
+> #teamviewer #sicurezzainformatica #cybersecurity #tecnologia #intelligenzaartificiale
 
-**Hashtag, da scegliere:**
-- consigliati, perché la notizia non ha AI dentro: `#teamviewer #sicurezzainformatica #cybersecurity #tecnologia #computer`. La ricevuta è «⚠️ DA RICONTROLLARE» solo per l'avviso sull'hashtag;
-- con la regola di sempre (`brand/crescita.md`): `#teamviewer #sicurezzainformatica #cybersecurity #tecnologia #intelligenzaartificiale`. Risultato: «✅ CAPTION PRONTA», 788 caratteri.
+**Hashtag (scelti dal proprietario il 10/12/2026):** quelli della regola di sempre (`brand/crescita.md`: #intelligenzaartificiale + prodotto + tema), `#teamviewer #sicurezzainformatica #cybersecurity #tecnologia #intelligenzaartificiale`. Tolto `#computer`, che nella bozza era la prima proposta perché la notizia non ha AI dentro.
 
 **Riga «Fonti»:** il regista l'aveva indicata come «Fonti: TeamViewer (bollettino TV-2026-1017), ACN – CSIRT Italia». Ho aggiunto «e guida all'aggiornamento» perché due informazioni della caption non vengono dal bollettino: il controllo settimanale degli aggiornamenti e l'aggiornamento a distanza.
 
 ### Hook alternativi (dal menu)
-- a) HAI TEAMVIEWER? / *AGGIORNALO* OGGI: scelto, in `slide-01.png`
-- b) UNA FALLA APRIVA / LA PORTA *DEL TUO PC*: in `copertina-b.png`
+- a) HAI TEAMVIEWER? / *AGGIORNALO* OGGI: scelto nel menu, sostituito dalla b alla seconda fermata; con l'avviso ACN è in `copertina-d.png`
+- b) UNA FALLA APRIVA / LA PORTA *DEL TUO PC*: **scelto**, in `slide-01.png` (uguale a `copertina-b.png`)
 - c) IL PROGRAMMA CHE USI / PER AIUTARE *MAMMA* (+ «va aggiornato»): in `copertina-c.png`
 
 ### Note sui contenuti
@@ -86,8 +87,8 @@ Controllata con `caption_check.py --stile tweet --tipo notizia --parole "teamvie
   - la pagina italiana di download come copertina (più piatta, e con il logo tagliato).
 - Su Wikimedia Commons ci sono anche la schermata ufficiale di TeamViewer Remote 15 in italiano (pubblicata da TeamViewer, CC BY-SA 4.0) e le foto della sede di Göppingen. Non le ho usate perché Wikimedia blocca gli scaricamenti automatici; se le vuoi, si scaricano a mano.
 
-### Testi alternativi (bozza, per `publish.json`)
-1. Schermata dell'app TeamViewer con «Your ID» e «Password», sopra il titolo «Hai TeamViewer? Aggiornalo oggi».
+### Testi alternativi (finali: `publish.json` e `pubblicazione/02-testi-alternativi.txt`)
+1. Avviso dell'Agenzia per la cybersicurezza nazionale su TeamViewer; sotto, il titolo «Una falla apriva la porta del tuo PC».
 2. Bollettino di sicurezza TeamViewer TV-2026-1017: falla critica nei client, gravità CVSS 10.0, il massimo.
 3. Sintesi del bollettino TeamViewer: nessun segno che la falla sia stata sfruttata, versioni corrette disponibili.
 4. Tabella dell'Agenzia per la cybersicurezza nazionale: TeamViewer va aggiornato alla versione 15.84.7.
@@ -97,6 +98,7 @@ Controllata con `caption_check.py --stile tweet --tipo notizia --parole "teamvie
 ### Fonti (consultate il 10/12/2026)
 - [TeamViewer, bollettino TV-2026-1017, 07/12/2026](https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/), letto per intero
 - [ACN / CSIRT Italia, AL05/261207/CSIRT-ITA, 07/12/2026 ore 16:37](https://www.acn.gov.it/portale/w/rilevata-vulnerabilita-in-teamviewer), letto per intero
+- Bollettino e avviso ACN ricontrollati per il finale (10/12, ore 12:45): invariati, ultimo aggiornamento il 7/12, nessuno sfruttamento noto.
 - [TeamViewer, guida «Update TeamViewer», ultima modifica 21/05/2026](https://www.teamviewer.com/it/global/support/knowledge-base/teamviewer-remote/update/update-teamviewer/)
-- Immagine dell'app: sito ufficiale TeamViewer, [pagina italiana di download](https://www.teamviewer.com/it/download/windows/), file `product-teamviewer-remote-support-banner.webp`
+- Immagine dell'app (solo nella copertina c, non scelta): sito ufficiale TeamViewer, [pagina italiana di download](https://www.teamviewer.com/it/download/windows/), file `product-teamviewer-remote-support-banner.webp`
 - A conferma, dal menu (non rilette oggi): Tom's Hardware Italia, Malwarebytes, Help Net Security, TurboLab

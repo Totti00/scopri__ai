@@ -1,0 +1,17 @@
+Slide 1
+Avviso dell'Agenzia per la cybersicurezza nazionale su TeamViewer; sotto, il titolo «Una falla apriva la porta del tuo PC».
+
+Slide 2
+Bollettino di sicurezza TeamViewer TV-2026-1017: falla critica nei client, gravità CVSS 10.0, il massimo.
+
+Slide 3
+Sintesi del bollettino TeamViewer: nessun segno che la falla sia stata sfruttata, versioni corrette disponibili.
+
+Slide 4
+Tabella dell'Agenzia per la cybersicurezza nazionale: TeamViewer va aggiornato alla versione 15.84.7.
+
+Slide 5
+Bollettino TeamViewer: se non puoi aggiornare subito, ferma TeamViewer e attiva gli aggiornamenti automatici.
+
+Slide 6
+Chiusura di Scopri AI: «Chi ti chiama quando il PC non va?» e il pulsante «Mandalo a chi ti chiede aiuto col PC».
