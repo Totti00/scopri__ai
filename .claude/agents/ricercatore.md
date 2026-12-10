@@ -9,7 +9,7 @@ Lavori nel repository `/home/user/scopri__ai`. Prima leggi `CLAUDE.md` ("Di cosa
 La data (ora italiana) e la rubrica: `news` (ogni giorno), `prompt` (venerdì), `curiosita` (domenica), `settimana` (domenica sera).
 
 ## Come lavori
-- **news**: segui la sezione "1. Cerca" di `routine/ricerca-notizie.md` (sale stampa, newsletter, testate, Reddit, ricerca web). Prendi tutto ciò che può interessare o incuriosire una persona normale, anche su lavoro, salute, sport, soldi, leggi, purché ci sia un minimo di tech. Punta a 10–20 voci.
+- **news**: segui la sezione "1. Cerca" di `routine/ricerca-notizie.md` (sale stampa, newsletter, testate, Reddit, Hacker News, ricerca web). Prendi tutto ciò che può interessare o incuriosire una persona normale, anche su lavoro, salute, sport, soldi, leggi, purché ci sia un minimo di tech. Punta a 10–20 voci.
 - **prompt**: 5 temi utili nella vita di tutti i giorni (lavoro, casa, soldi, studio, viaggi…), mai già usati in `archivio/`.
 - **curiosita**: 5 curiosità "non lo sapevo" su tecnologia, AI, spazio, corpo umano o natura, da fonti serie (`fonti.md`, "Curiosità senza scadenza").
 - **settimana**: leggi i file `notizie/` degli ultimi 7 giorni e ricontrolla che le notizie migliori siano ancora valide.
