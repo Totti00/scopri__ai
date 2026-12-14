@@ -1,0 +1,12 @@
+{
+  "reel": {
+    "testo": "*GPT-6.3 Astra* ha rifatto in 3D la Sagrada Família, torre dopo torre: dal 1882 a come sarà una volta finita.",
+    "video": "media/sagrada-familia.mp4",
+    "inizio": 96.0,
+    "durata": 19,
+    "finestra": "auto",
+    "zoom": 1.0,
+    "posizione": 0.5,
+    "copertina": 4.0
+  }
+}
