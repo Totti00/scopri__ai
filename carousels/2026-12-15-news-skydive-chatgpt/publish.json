@@ -1,0 +1,19 @@
+{
+  "tipo": "notizia",
+  "stile": "tweet",
+  "parole": [
+    "chatgpt",
+    "skydive",
+    "openai"
+  ],
+  "caption": "🖱️🤖 Skydive, la nuova funzione di ChatGPT: gli parli e lui usa il Mac al posto tuo, muovendo il mouse.\n\nNon è un nuovo modello: è un nuovo modo di usare ChatGPT, che guarda lo schermo dal vivo e apre le app, clicca e scrive in tempo reale. Se vuoi imparare, ti disegna sullo schermo dove cliccare.\n\nSecondo OpenAI è più di 10 volte più veloce di prima. Si ferma prima di mandare un messaggio o cancellare file, e lo blocchi muovendo il mouse.\n\nIn Italia per ora c'è solo su Mac e solo con l'abbonamento aziendale Business Premium. Windows arriverà «presto».\n\nTu cosa ne pensi? 🤔💬\n\nFonti: OpenAI, The Verge, TechCrunch, MacRumors\n\n📩 Mandalo a chi vive al computer\n\n#intelligenzaartificiale #chatgpt #openai #mac #skydive",
+  "alt": [
+    "Copertina: dallo spot di OpenAI, un uomo seduto davanti al Mac parla e gesticola. Titolo: «Skydive: gli parli e ChatGPT muove il mouse».",
+    "Cosa ha fatto l'AI. Video di OpenAI: sul Mac ChatGPT apre una mappa con il percorso e il grafico dell'altitudine, poi scrive una mail.",
+    "Ti mostra dove cliccare. Video di OpenAI in Photoshop: una freccia indica lo strumento Selezione rapida, con un fumetto che spiega.",
+    "Più di 10 volte più veloce. Video di OpenAI, prova di clic: vecchio ChatGPT 12 clic al minuto, Skydive 210, Skydive al massimo 322.",
+    "Il freno e l'Italia. Fine dello spot di OpenAI: un ufficio luminoso con il logo OpenAI e l'invito a provare Skydive su Mac.",
+    "Logo Scopri AI. «Lo lasceresti usare il tuo Mac?» Pulsante: mandalo a chi vive al computer. In fondo: seguici."
+  ],
+  "pinned": []
+}

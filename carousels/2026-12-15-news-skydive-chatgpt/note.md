@@ -1,3 +1,25 @@
+# Note — Skydive: ChatGPT usa il Mac al posto tuo (finale carosello, 15/12/2026)
+
+## Correzioni del proprietario applicate
+1. **Nome nel titolo di copertina:** «SKYDIVE: GLI PARLI / E CHATGPT / *MUOVE IL MOUSE*» (3 righe, come l'esempio del proprietario). In `tweet.json` ci sono spazi unificatori tra «e ChatGPT» e dentro «muove il mouse», altrimenti il programma andava a capo dopo «E».
+2. **Modello o funzione?** Verificato sulla pagina OpenAI (openai.com/index/meet-skydive/, letta il 15/12/2026): «Skydive is a **new interface** for your computer that turns words into actions» e «use the **feature**»; funziona grazie ai modelli della famiglia GPT-6 (GPT-6.1 Terra). Quindi **non è un modello ma una funzione di ChatGPT**: in slide 2 e in caption c'è «Skydive è la nuova funzione di ChatGPT, non un nuovo modello». Il titolo nomina solo «Skydive» (nessun errore).
+3. **Copertine alternative** con Skydive nel titolo: b «SKYDIVE: GLI PARLI / E CHATGPT / MUOVE IL MOUSE» + Photoshop; c «SKYDIVE: PARLI AL MAC / E CHATGPT / MUOVE IL MOUSE» + spot; d «SKYDIVE DI CHATGPT: / TI MOSTRA DOVE CLICCARE» + Photoshop; e «SKYDIVE: CHATGPT USA / IL MAC 10 VOLTE / PIÙ VELOCE» + totali della prova (sono PNG ferme: se il proprietario ne sceglie una, si rifà la slide-01.mp4 copiando il titolo in `tweet.json`).
+4. **Video di OpenAI dichiarato:** slide 2 «nel video di OpenAI apre le app…»; slide 5 «Per ora, dice OpenAI, in Italia…» (l'immagine è la fine dello spot con il logo OpenAI ben visibile). Slide 4 diceva già «Lo dice OpenAI».
+
+## Dubbi rimasti
+- «Più di 10 volte più veloce» è la frase di OpenAI («speeds over 10× faster»); i dettagli della pagina sono 17×/26× sul tempo di reazione e circa 5× sui compiti completi (2 minuti invece di 11). In slide 4 restano i clic al minuto che si vedono nel video (12 contro 322).
+- Disponibilità: Pro fuori da UE, Regno Unito e Svizzera; Business Premium ovunque. Per l'Italia quindi solo Business Premium, solo Mac; Windows «soon».
+- Slide-01: video di 10 s (dal 53,5 s dello spot), le versioni intere in `exports/slide-NN-completo.mp4`. Tutti gli MP4 senza audio.
+- Nessun fotomontaggio: l'etichetta «Info sull'AI» non serve.
+
+## Musica consigliata
+Solo strumentali, mai suggerite prima (controllati `brand/musica-usata.md` e le note dei post), artisti diversi dall'ultimo post (Mansell, Kiasmos, Richter):
+1. **Stephan Bodzin – Powers of Ten** (techno melodica che sale, tiene il ritmo delle slide video).
+2. **Rone – Bye Bye Macadam** (elettronica luminosa, aria «futuro gentile» come lo spot).
+3. **Ólafur Arnalds – Saman** (pianoforte calmo, se si vuole un tono più tranquillo).
+
+## Orari consigliati
+- Martedì 15/12/2026 alle **18:30–19:30** (notizia di ieri sera); in alternativa **12:30–13:30**. Se esce anche il Reel, a distanza di qualche ora o il giorno dopo.
 
 ## Reel (bozza, costruttore-reel, 15/12/2026)
 Quattro versioni, tutte con "Skydive" nel titolo (richiesta del proprietario). I file `tweet*.json` sono del carosello: non c'entrano col Reel.
