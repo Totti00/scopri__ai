@@ -1,6 +1,6 @@
 #!/bin/bash
 # Installa il radar dal Mac (dal 15/12/2026): lo fa partire da solo alle 7:00, 12:30, 18:30 e 22:30 con launchd.
-# Si lancia una volta sola:   bash ~/scopri__ai/strumenti/mac/installa.sh
+# Si lancia una volta sola:   bash ~/Desktop/Claude/scopri__ai/strumenti/mac/installa.sh
 # Per toglierlo:              launchctl bootout gui/$(id -u)/it.scopriai.radar
 set -e
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"

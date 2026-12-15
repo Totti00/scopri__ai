@@ -29,32 +29,31 @@ agent-reach login twitter
 ```
 Mai `pip install agent-reach`: secondo la documentazione è un altro progetto. Il login apre una finestra di Chrome apposta: si entra su X e poi si chiude.
 
-### 2. Il repository sul Mac
-```
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
-Alla fine Homebrew scrive «Next steps» con due o tre righe: vanno copiate ed eseguite. Poi:
-```
-brew install git gh
-gh auth login
-gh repo clone Totti00/scopri__ai ~/scopri__ai
-```
-A `gh auth login` si risponde: GitHub.com → HTTPS → Yes → Login with a web browser (si copia il codice e lo si incolla nella pagina che si apre).
+### 2. Il repository: si usa quello che c'è già
+Il proprietario ha già la sua copia in `~/Desktop/Claude/scopri__ai` (deciso il 15/12/2026: **una sola copia**, niente doppioni). Il radar non la tocca: lavora in una cartella temporanea presa dall'ultima versione su GitHub (`git worktree`), salva l'elenco e la cancella. Non cambia il ramo e non tocca le modifiche non salvate.
+Serve solo che quella copia possa scaricare e caricare su GitHub (`git pull` e `git push` funzionano senza chiedere la password).
 
 ### 3. Prova a mano
 ```
-bash ~/scopri__ai/strumenti/mac/radar-mac.sh
+cd ~/Desktop/Claude/scopri__ai
+git pull
+bash strumenti/mac/radar-mac.sh
 ```
 Deve finire con «Salvato: notizie/mac/…md». Il file si vede anche su GitHub.
 
-### 4. Orari automatici
+### 4. Il permesso per la Scrivania (una volta)
+macOS non lascia entrare nella Scrivania i programmi che partono da soli. Visto che il repository sta lì:
+Impostazioni di Sistema → **Privacy e sicurezza** → **Accesso completo al disco** → **+** → premi **Cmd+Maiusc+G**, scrivi `/bin/bash` → **Apri** → controlla che l'interruttore di «bash» sia acceso.
+È un permesso largo (bash potrà leggere tutti i file): è il prezzo per tenere il repository sulla Scrivania. In alternativa si sposta la cartella fuori dalla Scrivania.
+
+### 5. Orari automatici
 ```
-bash ~/scopri__ai/strumenti/mac/installa.sh
+bash ~/Desktop/Claude/scopri__ai/strumenti/mac/installa.sh
 sudo pmset repeat wakeorpoweron MTWRFSU 06:55:00
 ```
 La prima riga fa partire il radar alle 7:00, 12:30, 18:30 e 22:30. La seconda fa accendere il Mac da solo alle 6:55 (chiede la password del Mac; mentre la scrivi non si vede niente).
 
-### 5. Il Mac non deve dormire
+### 6. Il Mac non deve dormire
 - Attaccato alla corrente e **con il coperchio aperto** (un MacBook chiuso dorme).
 - Impostazioni di Sistema → **Batteria** → **Opzioni** → attiva «Impedisci lo stop automatico con l'alimentatore quando lo schermo è spento» (il nome può cambiare un po' con la versione di macOS).
 
@@ -63,3 +62,4 @@ La prima riga fa partire il radar alle 7:00, 12:30, 18:30 e 22:30. La seconda fa
 - **Login di X scaduto:** nell'elenco compare «⚠️ X … NEED_LOGIN» e il radar te lo dice. Si rifà `agent-reach login twitter`.
 - **Agent-Reach da aggiornare:** `agent-reach update`, poi `agent-reach doctor --text` per controllare.
 - **Fermare il radar dal Mac:** `launchctl bootout gui/$(id -u)/it.scopriai.radar`. Per riattivarlo si rilancia `installa.sh`.
+- **«Operation not permitted» nel diario:** manca il permesso del passo 4.
