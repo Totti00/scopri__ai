@@ -2,7 +2,7 @@
 
 Il Mac del proprietario (MacBook Air M5, 24 GB) genera immagini **in locale** con l'app Draw Things e il modello **FLUX.3 [klein] 5.6B (8-bit S)**, senza costi e senza servizi online. Le routine nel cloud non possono far girare Draw Things: chiedono le immagini su GitHub e il Mac le rimanda, come fa già il radar (`radar-mac.md`).
 
-**Le immagini le fa l'app Draw Things**, tramite il suo server interno (API Server, gRPC, porta 7859): il programma a riga di comando `draw-things-cli` fa solo da tramite. Da solo, il programma di Homebrew (26.1128.0) sull'M5 con i modelli 8-bit S produceva solo rumore colorato, mentre l'app genera bene (provato il 15/12/2026). Se l'app è chiusa, la fabbrica la apre da sola in background.
+**Le immagini le fa l'app Draw Things**, tramite il suo server interno (API Server, gRPC, porta 7859): il programma a riga di comando `draw-things-cli` fa solo da tramite. Da solo, il programma di Homebrew (26.1128.0) sull'M5 con i modelli 8-bit S produceva solo rumore colorato, mentre l'app genera bene (provato il 15/12/2026). **L'app deve restare aperta (anche in background) con il server acceso**: Draw Things non riaccende il server da solo quando l'app si riapre, quindi dopo ogni riavvio dell'app o del Mac va riacceso a mano. Se è spento, la routine se ne accorge in pochi secondi e lo scrive al proprietario.
 
 ```
 routine nel cloud                         GitHub (main)                      Mac del proprietario
@@ -113,7 +113,7 @@ Le immagini non bloccano mai una routine: se il Mac non c'è, il post si fa lo s
 ## Installazione sul Mac (una volta)
 Nel Terminale (Cmd+Spazio, «Terminale»), una riga alla volta.
 1. Draw Things dal Mac App Store, con **FLUX.3 [klein] 5.6B (8-bit S)** scaricato (fatto il 15/12/2026).
-2. Nell'app Draw Things: impostazioni → scheda **All** → **API Server** → accendi **Enable** con il protocollo **gRPC** (porta 7859). L'app può restare aperta in background; se è chiusa, la fabbrica la apre da sola.
+2. Nell'app Draw Things: impostazioni → scheda **All** → **API Server** → accendi **Enable** con il protocollo **gRPC** (porta 7859). Lasciala aperta in background. **Dopo ogni riavvio dell'app o del Mac il server va riacceso a mano** (Draw Things non lo ricorda: provato il 15/12/2026).
 3. Il programma a riga di comando di Draw Things (fa da tramite verso l'app):
    ```
    brew install draw-things-cli
@@ -133,7 +133,7 @@ Stanno in `strumenti/mac/impostazioni-immagini.json`: 16 passi, CFG 1, campionat
 
 ## Se qualcosa non va
 - **Diario:** `~/Library/Logs/scopri-immagini.log` (si apre con `open ~/Library/Logs/scopri-immagini.log`). Scrive solo quando c'è da lavorare.
-- **«l'app Draw Things non risponde sulla porta 7859»:** apri l'app e controlla che API Server sia acceso con il protocollo gRPC (vedi l'installazione, passo 2).
+- **«l'app Draw Things è chiusa» o «il suo server è spento»:** apri l'app e accendi API Server con il protocollo gRPC (installazione, passo 2). Succede dopo ogni riavvio dell'app o del Mac.
 - **Immagine fatta solo di rumore colorato:** la fabbrica non sta usando l'app (succede con `MOTORE=programma` nel file `~/.config/scopri-immagini.conf`) oppure mancano le impostazioni di `strumenti/mac/impostazioni-immagini.json`. Per capire, chiedi un'immagine con `--diagnosi`: nel JSON accanto al JPG ci sono il comando usato, il motore e il diario di Draw Things.
 - **«modello non impostato» o «Draw Things non ha prodotto l'immagine»:** rilancia `bash strumenti/mac/installa-immagini.sh` e guarda cosa dice. Per usare un'altra versione del modello: `MODELLO=<nome del file> bash strumenti/mac/installa-immagini.sh` (i nomi con `draw-things-cli models list | grep -i klein`).
 - **Lentezza:** la fabbrica usa l'app, quindi se nello stesso momento generi a mano nell'app i lavori si mettono in fila.

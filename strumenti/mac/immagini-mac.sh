@@ -16,7 +16,8 @@
 # Motore (dal 15/12/2026): le immagini le fa l'APP Draw Things, tramite il suo server interno (Impostazioni ›
 # API Server, protocollo gRPC, porta 7859), e draw-things-cli fa solo da tramite (--remote). Da solo, il
 # programma di Homebrew (26.1128.0) sull'M5 con i modelli 8-bit S dava solo rumore, mentre l'app li usa bene.
-# Se l'app è chiusa la apre in background. MOTORE=programma nel file di configurazione torna al programma da solo.
+# L'app deve restare aperta con il server acceso (si riaccende a mano a ogni avvio dell'app).
+# MOTORE=programma nel file di configurazione torna al programma da solo.
 # Si aggiorna da solo: se su GitHub c'è una versione nuova di questo file, usa quella (niente git pull a mano).
 # Lo fa partire launchd ogni minuto (strumenti/mac/installa-immagini.sh). Se non c'è niente da fare
 # esce subito e non scrive niente nel diario. A mano:
@@ -106,10 +107,17 @@ command -v draw-things-cli >/dev/null 2>&1 || PROBLEMA="draw-things-cli non è i
 [ -z "$PROBLEMA" ] && [ -z "$MODELLO" ] && PROBLEMA="modello non impostato: rilancia strumenti/mac/installa-immagini.sh"
 
 porta_aperta() { (exec 3<>"/dev/tcp/127.0.0.1/$PORTA_APP") >/dev/null 2>&1; }
+# Il server dell'app NON si riaccende da solo quando l'app si riapre (provato il 15/12/2026): aprirla non basta.
+# Quindi niente attese lunghe: se non risponde, la routine lo sa subito e lo dice al proprietario.
 if [ -z "$PROBLEMA" ] && [ "$MOTORE" = app ] && ! porta_aperta; then
-  pgrep -x "Draw Things" >/dev/null 2>&1 || { echo "  apro l'app Draw Things"; open -g -a "Draw Things" >/dev/null 2>&1; }
-  for _ in $(seq 1 30); do sleep 3; porta_aperta && break; done
-  porta_aperta || PROBLEMA="l'app Draw Things non risponde sulla porta $PORTA_APP: aprila e accendi Impostazioni › API Server con il protocollo gRPC"
+  for _ in 1 2 3; do sleep 3; porta_aperta && break; done
+  if ! porta_aperta; then
+    if pgrep -x "Draw Things" >/dev/null 2>&1; then
+      PROBLEMA="l'app Draw Things è aperta ma il suo server è spento: impostazioni › All › API Server › accendi Enable (gRPC). Va riacceso ogni volta che l'app si riapre"
+    else
+      PROBLEMA="l'app Draw Things è chiusa: aprila e accendi impostazioni › All › API Server › Enable (gRPC), poi lasciala aperta in background"
+    fi
+  fi
 fi
 # TLS del server dell'app: si prova senza, e si ricorda quello che funziona
 FILE_TLS="$HOME/.config/scopri-immagini.tls"
