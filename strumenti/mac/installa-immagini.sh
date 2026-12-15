@@ -1,0 +1,103 @@
+#!/bin/bash
+# Installa la fabbrica di immagini sul Mac (dal 15/12/2026). Istruzioni: routine/immagini-mac.md
+#   1. controlla che ci siano draw-things-cli e il modello FLUX.3 [klein] scaricato con Draw Things;
+#   2. fa un'immagine di prova e te la apre;
+#   3. fa partire strumenti/mac/immagini-mac.sh ogni minuto con launchd.
+# Si lancia una volta sola:   bash ~/Desktop/Claude/scopri__ai/strumenti/mac/installa-immagini.sh
+# Un modello diverso:         MODELLO=<nome del file> bash …/installa-immagini.sh
+# Per toglierla:              launchctl bootout gui/$(id -u)/it.scopriai.immagini
+set -u
+REPO="$(cd "$(dirname "$0")/../.." && pwd)"
+NOME="it.scopriai.immagini"
+PLIST="$HOME/Library/LaunchAgents/$NOME.plist"
+CONF="$HOME/.config/scopri-immagini.conf"
+CONTENITORE="$HOME/Library/Containers/com.liuliu.draw-things/Data/Documents/Models"
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
+
+# 1. Il programma
+if ! command -v draw-things-cli >/dev/null 2>&1; then
+  echo "❌ Manca draw-things-cli. Installalo con:"
+  echo "     brew install draw-things-cli"
+  echo "   poi rilancia questo comando."
+  exit 1
+fi
+echo "✓ draw-things-cli $(draw-things-cli --version 2>/dev/null | head -1)"
+
+# 2. Il modello: prima cerca nella cartella del programma, poi in quella dell'app Draw Things
+cerca() {   # stampa il nome del file del modello FLUX.3 klein scaricato (prima l'8-bit, mai il Base)
+  draw-things-cli models list --downloaded-only 2>/dev/null | awk '{print $1}' \
+    | grep -iE 'flux[._-]?3' | grep -i 'klein' | grep -viE 'base|lora' \
+    | awk '{ n = tolower($0); p = (n ~ /q8|8bit|8_bit|8-bit/) ? 0 : (n ~ /f16|bf16|exact/) ? 1 : (n ~ /q[3-6]|[3-6]bit|[3-6]_bit/) ? 3 : 2; print p "\t" $0 }' \
+    | sort | head -1 | cut -f2
+}
+CARTELLA_MODELLI=""
+MODELLO="${MODELLO:-}"
+if [ -z "$MODELLO" ]; then
+  MODELLO=$(cerca)
+  if [ -z "$MODELLO" ] && [ -d "$CONTENITORE" ]; then
+    MODELLO=$(DRAWTHINGS_MODELS_DIR="$CONTENITORE" cerca)
+    [ -n "$MODELLO" ] && CARTELLA_MODELLI="$CONTENITORE"
+  fi
+elif ! draw-things-cli models list --downloaded-only 2>/dev/null | grep -q "$MODELLO" && [ -d "$CONTENITORE" ]; then
+  CARTELLA_MODELLI="$CONTENITORE"
+fi
+if [ -z "$MODELLO" ]; then
+  echo "❌ Non trovo FLUX.3 [klein] tra i modelli scaricati."
+  echo "   Aprilo in Draw Things e scarica «FLUX.3 [klein] 5.6B (8-bit S)», poi rilancia."
+  echo "   Questi sono i modelli klein che il programma conosce:"
+  draw-things-cli models list 2>/dev/null | grep -i klein | head -20
+  exit 1
+fi
+DOVE=""
+[ -n "$CARTELLA_MODELLI" ] && DOVE=" (dalla cartella dell'app Draw Things)"
+echo "✓ modello: $MODELLO$DOVE"
+mkdir -p "$(dirname "$CONF")"
+printf 'MODELLO=%q\nCARTELLA_MODELLI=%q\n' "$MODELLO" "$CARTELLA_MODELLI" > "$CONF"
+
+# 3. Immagine di prova
+PROVA="${TMPDIR:-/tmp}/scopri-prova-immagine.png"
+rm -f "$PROVA"
+echo "… immagine di prova (la prima volta ci mette un po': carica il modello)"
+INIZIO=$(date +%s)
+[ -n "$CARTELLA_MODELLI" ] && export DRAWTHINGS_MODELS_DIR="$CARTELLA_MODELLI"
+draw-things-cli generate --model "$MODELLO" --width 768 --height 1024 --seed 42 \
+  --no-download-missing --disable-preview --output "$PROVA" \
+  --prompt "A minimalist glass and chrome sculpture of a lightbulb on a dark navy studio background, electric blue rim light, soft reflections, product photography, no text" \
+  > "${TMPDIR:-/tmp}/scopri-prova-immagine.log" 2>&1
+[ -s "$PROVA" ] || PROVA=$(ls -t "${TMPDIR:-/tmp}"/scopri-prova-immagine*.png 2>/dev/null | head -1)
+if [ -z "$PROVA" ] || [ ! -s "$PROVA" ]; then
+  echo "❌ La prova non ha prodotto l'immagine. Ultime righe del programma:"
+  tail -20 "${TMPDIR:-/tmp}/scopri-prova-immagine.log"
+  exit 1
+fi
+echo "✓ prova riuscita in $(( $(date +%s) - INIZIO )) secondi"
+open "$PROVA" 2>/dev/null
+
+# 4. Ogni minuto con launchd
+mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
+cat > "$PLIST" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>$NOME</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/bash</string><string>$REPO/strumenti/mac/immagini-mac.sh</string></array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>SCOPRI_REPO</key><string>$REPO</string>
+    <key>PATH</key><string>$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>StartInterval</key><integer>60</integer>
+  <key>RunAtLoad</key><true/>
+  <key>StandardOutPath</key><string>$HOME/Library/Logs/scopri-immagini.log</string>
+  <key>StandardErrorPath</key><string>$HOME/Library/Logs/scopri-immagini.log</string>
+</dict>
+</plist>
+EOF
+launchctl bootout "gui/$(id -u)/$NOME" 2>/dev/null || true
+launchctl bootstrap "gui/$(id -u)" "$PLIST"
+echo
+echo "✅ Fabbrica di immagini installata: ogni minuto guarda se le routine hanno chiesto un'immagine."
+echo "   Il diario è in ~/Library/Logs/scopri-immagini.log"
+echo "   Il Mac deve restare sveglio come per il radar (routine/radar-mac.md, passi 4–6)."

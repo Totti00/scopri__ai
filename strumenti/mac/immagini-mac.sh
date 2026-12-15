@@ -1,0 +1,180 @@
+#!/bin/bash
+# Fabbrica di immagini sul Mac (dal 15/12/2026): genera con Draw Things (FLUX.3 [klein]) le immagini
+# che le routine nel cloud chiedono su GitHub con strumenti/immagine.py. Istruzioni: routine/immagini-mac.md
+#
+# La coda sta su GitHub, nel ramo main:
+#   immagini/richieste/<id>.json   la routine chiede un'immagine
+#   immagini/in-corso/<id>.json    il Mac l'ha presa (la sposta qui e salva subito, così la routine sa che è acceso)
+#   immagini/uscite/<id>.jpg       fatta, con accanto <id>.json (prompt, seme, secondi)
+#   immagini/uscite/<id>.errore.txt   non riuscita, con il motivo
+#
+# Come il radar, usa la copia del repository che il proprietario ha già senza toccarla:
+# lavora in una cartella temporanea presa da origin/main (git worktree), poi la cancella.
+# Lo fa partire launchd ogni minuto (strumenti/mac/installa-immagini.sh). Se non c'è niente da fare
+# esce subito e non scrive niente nel diario. A mano:
+#     bash ~/Desktop/Claude/scopri__ai/strumenti/mac/immagini-mac.sh
+set -u
+REPO="${SCOPRI_REPO:-$(cd "$(dirname "$0")/../.." && pwd)}"
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
+
+# MODELLO=… e CARTELLA_MODELLI=… li scrive installa-immagini.sh
+CONF="${SCOPRI_IMMAGINI_CONF:-$HOME/.config/scopri-immagini.conf}"
+MODELLO=""
+CARTELLA_MODELLI=""
+[ -f "$CONF" ] && . "$CONF"
+[ -n "$CARTELLA_MODELLI" ] && export DRAWTHINGS_MODELS_DIR="$CARTELLA_MODELLI"
+LIMITE_SECONDI="${SCOPRI_IMMAGINI_LIMITE:-900}"   # una sola immagine non può durare più di 15 minuti
+export SCADENZA="${SCOPRI_IMMAGINI_SCADENZA:-10800}"  # richieste più vecchie di 3 ore (Mac spento): si scartano
+
+# Un giro alla volta (se il blocco ha più di 45 minuti, il giro precedente si è fermato male)
+BLOCCO="${TMPDIR:-/tmp}/scopri-immagini.lock"
+if ! mkdir "$BLOCCO" 2>/dev/null; then
+  [ -n "$(find "$BLOCCO" -maxdepth 0 -mmin +45 2>/dev/null)" ] || exit 0
+  rm -rf "$BLOCCO"; mkdir "$BLOCCO" 2>/dev/null || exit 0
+fi
+LAVORO=""
+PEZZI=""
+pulisci() {
+  if [ -n "$LAVORO" ]; then cd "$REPO" && git worktree remove --force "$LAVORO" >/dev/null 2>&1; rm -rf "$LAVORO"; git worktree prune >/dev/null 2>&1; fi
+  [ -n "$PEZZI" ] && rm -rf "$PEZZI"
+  rmdir "$BLOCCO" 2>/dev/null
+}
+trap pulisci EXIT
+
+cd "$REPO" || { echo "Repository non trovato in $REPO"; exit 1; }
+# Niente rete: si riprova al prossimo minuto, senza riempire il diario
+git fetch -q origin main 2>/dev/null || exit 0
+RICHIESTE=$(git ls-tree --name-only origin/main immagini/richieste/ 2>/dev/null | grep '\.json$')
+[ -n "$RICHIESTE" ] || exit 0
+
+echo "=== $(TZ=Europe/Rome date '+%d/%m/%Y %H:%M:%S') fabbrica di immagini: $(echo "$RICHIESTE" | wc -l | tr -d ' ') richieste"
+LAVORO=$(mktemp -d "${TMPDIR:-/tmp}/scopri-immagini.XXXXXX")
+PEZZI=$(mktemp -d "${TMPDIR:-/tmp}/scopri-immagini-pezzi.XXXXXX")
+git worktree add -q --detach "$LAVORO" origin/main || { echo "Cartella di lavoro non creata"; exit 1; }
+cd "$LAVORO" || exit 1
+
+CHI=()
+[ -n "$(git config user.email)" ] || CHI=(-c "user.name=Immagini dal Mac" -c "user.email=immagini-mac@users.noreply.github.com")
+
+# Salva su GitHub. Se qualcun altro ha salvato nel frattempo, rimette il nostro salvataggio sopra il suo e riprova.
+salva() {
+  git ${CHI[@]+"${CHI[@]}"} commit -q -m "$1" || return 0
+  local PROVA
+  for PROVA in 1 2 3 4 5; do
+    git push -q origin HEAD:main 2>/dev/null && return 0
+    sleep $((PROVA * 3))
+    git fetch -q origin main && git ${CHI[@]+"${CHI[@]}"} rebase -q FETCH_HEAD >/dev/null 2>&1 || git rebase --abort >/dev/null 2>&1
+  done
+  echo "Push non riuscito: $1"
+  return 1
+}
+
+# 1. Presa in carico: le richieste passano in in-corso/ e si salva subito
+mkdir -p immagini/in-corso immagini/uscite
+IDS=()
+for R in $RICHIESTE; do
+  ID=$(basename "$R" .json)
+  git mv -f "$R" "immagini/in-corso/$ID.json" && IDS+=("$ID")
+done
+salva "Immagini dal Mac: prese in carico ${#IDS[@]}" || exit 1
+
+# Se manca qualcosa sul Mac, ogni richiesta finisce subito in errore: la routine non aspetta a vuoto
+PROBLEMA=""
+command -v draw-things-cli >/dev/null 2>&1 || PROBLEMA="draw-things-cli non è installato sul Mac (brew install draw-things-cli)"
+[ -z "$PROBLEMA" ] && [ -z "$MODELLO" ] && PROBLEMA="modello non impostato: rilancia strumenti/mac/installa-immagini.sh"
+
+errore() {   # $1 = id, $2 = motivo
+  echo "  ✗ $1: $2"
+  printf '%s\n' "$2" > "immagini/uscite/$1.errore.txt"
+  git rm -q -f "immagini/in-corso/$1.json"
+  git add "immagini/uscite/$1.errore.txt"
+  salva "Immagini dal Mac: $1 non riuscita"
+}
+
+# 2. Una immagine alla volta, salvata appena è pronta (così la routine può guardarla mentre il Mac fa la successiva)
+for ID in ${IDS[@]+"${IDS[@]}"}; do
+  F="immagini/in-corso/$ID.json"
+  [ -z "$PROBLEMA" ] || { errore "$ID" "$PROBLEMA"; continue; }
+
+  # Campi della richiesta (python3 c'è con gli strumenti di Homebrew)
+  CAMPI=$(python3 - "$F" <<'PY'
+import json, os, shlex, sys, time
+try:
+    d = json.load(open(sys.argv[1], encoding="utf-8"))
+except Exception as e:
+    print("ERRORE=" + shlex.quote(f"richiesta illeggibile: {e}")); sys.exit()
+if time.time() - int(d.get("creata", time.time())) > int(os.environ.get("SCADENZA", "10800")):
+    print("ERRORE=" + shlex.quote("richiesta scaduta: il Mac era spento o senza rete quando serviva")); sys.exit()
+def numero(k, base, minimo, massimo):
+    try:
+        v = int(d.get(k, base))
+    except Exception:
+        v = base
+    v = max(minimo, min(massimo, v))
+    return v - v % 64 if k in ("larghezza", "altezza") else v
+out = {
+    "PROMPT": str(d.get("prompt", "")).strip(),
+    "LARG": numero("larghezza", 768, 256, 2048),
+    "ALT": numero("altezza", 1024, 256, 2048),
+    "SEME": d.get("seed") if isinstance(d.get("seed"), int) else "",
+    "PASSI": numero("passi", 0, 0, 50) if d.get("passi") else "",
+    "BASE": str(d.get("base") or ""),
+    "FORZA": d.get("forza", 1.0) if d.get("base") else "",
+}
+for k, v in out.items():
+    print(f"{k}={shlex.quote(str(v))}")
+PY
+)
+  ERRORE=""; PROMPT=""; LARG=768; ALT=1024; SEME=""; PASSI=""; BASE=""; FORZA=""
+  eval "$CAMPI"
+  [ -n "$ERRORE" ] && { errore "$ID" "$ERRORE"; continue; }
+  [ -n "$PROMPT" ] || { errore "$ID" "richiesta senza prompt"; continue; }
+  case "$BASE" in *..*|/*) errore "$ID" "immagine di partenza non valida: $BASE"; continue ;; esac
+  [ -z "$BASE" ] || [ -f "$BASE" ] || { errore "$ID" "immagine di partenza non trovata su GitHub: $BASE"; continue; }
+  [ -n "$SEME" ] || SEME=$(( (RANDOM << 15 | RANDOM) % 2147483647 ))
+
+  printf '%s' "$PROMPT" > "$PEZZI/$ID.txt"
+  ARGS=(generate --model "$MODELLO" --prompt-file "$PEZZI/$ID.txt" --width "$LARG" --height "$ALT"
+        --seed "$SEME" --no-download-missing --disable-preview --output "$PEZZI/$ID.png")
+  [ -n "$PASSI" ] && ARGS+=(--steps "$PASSI")
+  [ -n "$BASE" ] && ARGS+=(--image "$LAVORO/$BASE" --strength "$FORZA")
+
+  echo "  → $ID (${LARG}×${ALT}, seme $SEME${BASE:+, modifica di $BASE})"
+  INIZIO=$(date +%s)
+  draw-things-cli "${ARGS[@]}" > "$PEZZI/$ID.log" 2>&1 &
+  PID=$!
+  ESITO=""
+  for _ in $(seq 1 "$LIMITE_SECONDI"); do
+    kill -0 "$PID" 2>/dev/null || { wait "$PID"; ESITO=$?; break; }
+    sleep 1
+  done
+  if [ -z "$ESITO" ]; then kill "$PID" 2>/dev/null; sleep 2; kill -9 "$PID" 2>/dev/null; ESITO=124; fi
+  SECONDI=$(( $(date +%s) - INIZIO ))
+
+  # Il programma può scrivere <nome>-0000.png invece di <nome>.png
+  PNG="$PEZZI/$ID.png"
+  [ -s "$PNG" ] || PNG=$(ls -t "$PEZZI/$ID"*.png 2>/dev/null | head -1)
+  if [ "$ESITO" != 0 ] || [ -z "$PNG" ] || [ ! -s "$PNG" ]; then
+    MOTIVO="Draw Things non ha prodotto l'immagine (esito $ESITO dopo ${SECONDI}s)"
+    [ "$ESITO" = 124 ] && MOTIVO="Draw Things ci ha messo più di $LIMITE_SECONDI secondi: fermato"
+    errore "$ID" "$MOTIVO. Ultime righe: $(tail -c 600 "$PEZZI/$ID.log" | tr '\n' ' ')"
+    continue
+  fi
+
+  sips -s format jpeg -s formatOptions 92 "$PNG" --out "immagini/uscite/$ID.jpg" >/dev/null 2>&1 \
+    || { errore "$ID" "conversione in JPG non riuscita"; continue; }
+  python3 - "$F" "immagini/uscite/$ID.json" "$MODELLO" "$SEME" "$SECONDI" "$LARG" "$ALT" <<'PY'
+import json, sys, time
+richiesta = json.load(open(sys.argv[1], encoding="utf-8"))
+richiesta.update({
+    "modello": sys.argv[3], "seed": int(sys.argv[4]), "secondi": int(sys.argv[5]),
+    "larghezza": int(sys.argv[6]), "altezza": int(sys.argv[7]),
+    "fatta": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+})
+json.dump(richiesta, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+PY
+  git rm -q -f "$F"
+  git add "immagini/uscite/$ID.jpg" "immagini/uscite/$ID.json"
+  salva "Immagine dal Mac: $ID (${SECONDI}s)" && echo "  ✓ $ID in ${SECONDI}s"
+done
+exit 0
