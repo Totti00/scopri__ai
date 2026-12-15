@@ -1,18 +1,50 @@
 {
   "carosello": [
-    {"tipo": "copertina", "titolo": "Un'AI può vedere *cosa stai guardando*?", "media": "media/copertina-affiancate.mp4"},
-    {"tipo": "slide", "titolo": "Cosa ha fatto l'AI",
-     "testo": "Un'AI di Meta ha ricostruito la scena di Friends che un volontario stava guardando. *Solo dall'attività* del suo cervello.",
-     "media": "media/meta-cervello-film.mp4", "inizio": 6, "durata": 10, "adatta": "cover", "verticale": 0.5},
-    {"tipo": "slide", "titolo": "Anche le battute",
-     "testo": "Ha ricostruito anche il suono e *il testo dei dialoghi*. Sopra la battuta vera, sotto quella uscita dal cervello: parole diverse, stesso senso.",
-     "media": "media/meta-cervello-film.mp4", "inizio": 77, "durata": 9, "adatta": "cover", "verticale": 0.5},
-    {"tipo": "slide", "titolo": "Come ci è riuscita",
-     "testo": "4 volontari hanno guardato circa *63 ore* di film e serie dentro una risonanza magnetica. Così l'AI ha imparato a collegare il cervello a immagini, suoni e parole.",
-     "media": "media/meta-cervello-film.mp4", "inizio": 57, "durata": 6},
-    {"tipo": "slide", "titolo": "I limiti",
-     "testo": "Non legge i pensieri: ricostruisce cosa vedi e senti, in modo *approssimativo*. Ogni cervello è diverso, servono ore di risonanza a persona. Lo studio non è ancora revisionato.",
-     "media": "media/meta-cervello-film.mp4", "inizio": 99, "durata": 5},
-    {"tipo": "chiusura", "titolo": "Conosci un *fan di Friends*?", "pulsante": "📩 Mandalo a chi ama Friends"}
+    {
+      "tipo": "copertina",
+      "titolo": "Un'AI può vedere *cosa stai guardando*?",
+      "media": "media/copertina-affiancate.mp4"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Cosa ha fatto l'AI",
+      "testo": "Un'AI di Meta ha ricostruito la scena di Friends che un volontario stava guardando. *Solo dall'attività* del suo cervello.",
+      "media": "media/meta-cervello-film.mp4",
+      "inizio": 6,
+      "durata": 10,
+      "adatta": "cover",
+      "verticale": 0.5
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Anche le battute",
+      "testo": "Ha ricostruito anche il suono e *il testo dei dialoghi*. Sopra la battuta vera, sotto quella uscita dal cervello: parole diverse, stesso senso.",
+      "media": "media/meta-cervello-film.mp4",
+      "inizio": 79.5,
+      "durata": 3.5,
+      "adatta": "cover",
+      "verticale": 0.5
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Come ci è riuscita",
+      "testo": "4 volontari hanno guardato circa *63 ore* di film e serie dentro una risonanza magnetica. Così l'AI ha imparato a collegare il cervello a immagini, suoni e parole.",
+      "media": "media/meta-cervello-film.mp4",
+      "inizio": 57,
+      "durata": 6
+    },
+    {
+      "tipo": "slide",
+      "titolo": "I limiti",
+      "testo": "Non legge i pensieri: ricostruisce cosa vedi e senti, in modo *approssimativo*. Ogni cervello è diverso, servono ore di risonanza a persona. Lo studio non è ancora revisionato.",
+      "media": "media/meta-cervello-film.mp4",
+      "inizio": 99,
+      "durata": 5
+    },
+    {
+      "tipo": "chiusura",
+      "titolo": "Conosci un *fan di Friends*?",
+      "pulsante": "📩 Mandalo a chi ama Friends"
+    }
   ]
 }

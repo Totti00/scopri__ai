@@ -1,1 +1,9 @@
-{"carosello": [{"tipo": "copertina", "titolo": "L'AI rivede la scena *dal loro cervello*", "media": "media/copertina-affiancate.mp4"}]}
+{
+  "carosello": [
+    {
+      "tipo": "copertina",
+      "titolo": "L'AI rivede la scena *dal loro cervello*",
+      "media": "media/copertina-affiancate.mp4"
+    }
+  ]
+}
