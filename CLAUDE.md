@@ -68,6 +68,7 @@ Dettagli: `brand/identita.md`. Concorrenti e ispirazione: `ispirazione/`.
 - Parole semplici: "programma" invece di "tool" quando possibile; se si usa un termine inglese, spiegarlo la prima volta.
 - Tono: amichevole, concreto, curioso. Mai saccente, mai da venditore.
 - "AI" scritto sempre maiuscolo.
+- **Lingue** (deciso il 15/12/2026): le notizie si cercano in tutte le lingue del mondo, ma con il proprietario si parla sempre in italiano e post, tweet, Reel, caption e menu sono sempre in italiano (i testi stranieri si traducono e si adattano, mai copiati).
 
 ## Per arrivare a più persone
 Regole complete in `brand/crescita.md` (15/10/2026). In breve:

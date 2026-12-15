@@ -8,13 +8,18 @@ Gli orari seguono X: i post di AI esplodono soprattutto con gli orari americani 
 Il regista lavora **da solo, senza agenti**, per essere veloce e consumare poco. Da `routine/README.md` segue solo "Prima di tutto" (repository, ora italiana con `TZ=Europe/Rome date`, `CLAUDE.md`).
 
 ## 1. Cerca solo ciò che è nuovo (ultime 12 ore)
+0. **Elenco dal Mac** (`routine/radar-mac.md`): il file più recente in `notizie/mac/`, fatto mezz'ora prima con Agent-Reach. È la fonte principale per X (post di tutte le lingue, già con visualizzazioni, like, ora e link del video), poi Reddit e YouTube.
+   - Se ci sono righe «⚠️» con NEED_LOGIN (login scaduto), mettilo nella notifica anche se non ci sono allerte, una volta al giorno.
+   - Se il file più recente ha più di 24 ore, il Mac è spento o fermo: scrivilo nella notifica del giro delle 13:07, una volta al giorno.
 1. **Reddit**, con l'API ufficiale: `python3 strumenti/reddit.py 12 300`. Se dice "Reddit saltato" (mancano le chiavi), si va avanti con il resto.
 2. **Hacker News**: `python3 strumenti/hacker-news.py 12 150`.
 3. **Sale stampa**: le novità uscite da stamattina (OpenAI `openai.com/news/rss.xml`, blog.google, Anthropic, Meta, Apple, Microsoft, NVIDIA, xAI, Mistral, DeepSeek). Un lancio grosso nel pomeriggio (la mattina americana) è proprio quello su cui arrivare primi.
 4. **Ricerca web** in modo `extended` (quello fresco): 3–5 ricerche sui virali delle ultime ore. Esempi: «<modello o prodotto uscito in questi giorni> viral demo», «AI video viral today», «x.com <prodotto> demo». I modelli e i prodotti del momento sono nel file `notizie/` di oggi o di ieri.
 5. **Ogni post di X trovato** passa da `python3 strumenti/numeri-x.py <link>`: numeri veri, ora, video. Se il post cita un altro post, l'originale è quello. Se è una pagina che raccoglie notizie o un concorrente (es. @ai__facile), si risale all'autore.
 
-X da qui non si cerca (chiede il login) e non si legge da siti che lo copiano: i post di X arrivano da Reddit, Hacker News, le testate e la ricerca web.
+X dal cloud non si cerca (chiede il login) e non si legge da siti che lo copiano: i post di X arrivano dall'elenco del Mac, da Hacker News, dalle testate e dalla ricerca web.
+
+**Lingue:** si cerca in tutte le lingue; la notifica, le proposte e i post sono sempre in italiano (deciso il 15/12/2026). I testi dei post stranieri si traducono e si adattano, mai copiati.
 
 ## 2. Quando scatta l'allerta (servono tutte e tre)
 - **È fresca:** uscita da meno di 12 ore (meglio meno di 6).
@@ -74,4 +79,4 @@ Se non trovi niente, non mandarmi niente e non fare commit. Non pubblicare nulla
 
 **Perché «push su main» nel testo:** senza, ogni giro salva il lavoro su un ramo a parte (`claude/…`) e le altre routine, che partono da `main`, non lo vedono. Per lo stesso motivo la stessa riga va aggiunta anche al testo della routine delle 07:45.
 
-**Chiavi di Reddit:** dal 2025 Reddit dà le chiavi della sua API solo per la moderazione, quindi `strumenti/reddit.py` per ora dice «Reddit saltato». Reddit e X si leggono dal Mac del proprietario con Agent-Reach (in preparazione, 15/12/2026).
+**Chiavi di Reddit:** dal 2025 Reddit dà le chiavi della sua API solo per la moderazione, quindi `strumenti/reddit.py` per ora dice «Reddit saltato». X, Reddit e YouTube si leggono dal Mac del proprietario con Agent-Reach: `routine/radar-mac.md`.
