@@ -13,6 +13,10 @@
 # Le impostazioni di generazione stanno in strumenti/mac/impostazioni-immagini.json (16 passi, CFG 1,
 # DDIM Trailing = sampler 16, shift 16, come nell'app): il programma da riga di comando non le trova nel
 # catalogo della community e senza quel file fa solo rumore (provato il 15/12/2026).
+# Motore (dal 15/12/2026): le immagini le fa l'APP Draw Things, tramite il suo server interno (Impostazioni ›
+# API Server, protocollo gRPC, porta 7859), e draw-things-cli fa solo da tramite (--remote). Da solo, il
+# programma di Homebrew (26.1128.0) sull'M5 con i modelli 8-bit S dava solo rumore, mentre l'app li usa bene.
+# Se l'app è chiusa la apre in background. MOTORE=programma nel file di configurazione torna al programma da solo.
 # Si aggiorna da solo: se su GitHub c'è una versione nuova di questo file, usa quella (niente git pull a mano).
 # Lo fa partire launchd ogni minuto (strumenti/mac/installa-immagini.sh). Se non c'è niente da fare
 # esce subito e non scrive niente nel diario. A mano:
@@ -28,6 +32,8 @@ MODELLO=""
 CARTELLA_MODELLI=""
 [ -f "$CONF" ] && . "$CONF"
 [ -n "$CARTELLA_MODELLI" ] && export DRAWTHINGS_MODELS_DIR="$CARTELLA_MODELLI"
+MOTORE="${MOTORE:-app}"
+PORTA_APP="${PORTA_APP:-7859}"
 LIMITE_SECONDI="${SCOPRI_IMMAGINI_LIMITE:-900}"   # una sola immagine non può durare più di 15 minuti
 export SCADENZA="${SCOPRI_IMMAGINI_SCADENZA:-10800}"  # richieste più vecchie di 3 ore (Mac spento): si scartano
 
@@ -99,6 +105,29 @@ PROBLEMA=""
 command -v draw-things-cli >/dev/null 2>&1 || PROBLEMA="draw-things-cli non è installato sul Mac (brew install draw-things-cli)"
 [ -z "$PROBLEMA" ] && [ -z "$MODELLO" ] && PROBLEMA="modello non impostato: rilancia strumenti/mac/installa-immagini.sh"
 
+porta_aperta() { (exec 3<>"/dev/tcp/127.0.0.1/$PORTA_APP") >/dev/null 2>&1; }
+if [ -z "$PROBLEMA" ] && [ "$MOTORE" = app ] && ! porta_aperta; then
+  pgrep -x "Draw Things" >/dev/null 2>&1 || { echo "  apro l'app Draw Things"; open -g -a "Draw Things" >/dev/null 2>&1; }
+  for _ in $(seq 1 30); do sleep 3; porta_aperta && break; done
+  porta_aperta || PROBLEMA="l'app Draw Things non risponde sulla porta $PORTA_APP: aprila e accendi Impostazioni › API Server con il protocollo gRPC"
+fi
+# TLS del server dell'app: si prova senza, e si ricorda quello che funziona
+FILE_TLS="$HOME/.config/scopri-immagini.tls"
+TLS_APP=$(cat "$FILE_TLS" 2>/dev/null || echo no)
+
+lancia() {   # lancia draw-things-cli con ARGS più gli argomenti dati; imposta ESITO e SECONDI
+  INIZIO=$(date +%s)
+  draw-things-cli "${ARGS[@]}" "$@" > "$PEZZI/$ID.log" 2>&1 &
+  PID=$!
+  ESITO=""
+  for _ in $(seq 1 "$LIMITE_SECONDI"); do
+    kill -0 "$PID" 2>/dev/null || { wait "$PID"; ESITO=$?; break; }
+    sleep 1
+  done
+  if [ -z "$ESITO" ]; then kill "$PID" 2>/dev/null; sleep 2; kill -9 "$PID" 2>/dev/null; ESITO=124; fi
+  SECONDI=$(( $(date +%s) - INIZIO ))
+}
+
 errore() {   # $1 = id, $2 = motivo
   echo "  ✗ $1: $2"
   printf '%s\n' "$2" > "immagini/uscite/$1.errore.txt"
@@ -155,7 +184,12 @@ PY
   printf '%s' "$PROMPT" > "$PEZZI/$ID.txt"
   case "$MODELLO_RICHIESTA" in ""|*/*|*..*) MODELLO_GIRO="$MODELLO" ;; *) MODELLO_GIRO="$MODELLO_RICHIESTA" ;; esac
   ARGS=(generate --model "$MODELLO_GIRO" --prompt-file "$PEZZI/$ID.txt"
-        --seed "$SEME" --no-download-missing --disable-preview --output "$PEZZI/$ID.png")
+        --seed "$SEME" --disable-preview --output "$PEZZI/$ID.png")
+  if [ "$MOTORE" = app ]; then
+    ARGS+=(--remote --remote-url 127.0.0.1 --remote-port "$PORTA_APP")
+  else
+    ARGS+=(--no-download-missing)
+  fi
   [ -f "$LAVORO/strumenti/mac/impostazioni-immagini.json" ] && ARGS+=(--config-file "$LAVORO/strumenti/mac/impostazioni-immagini.json")
   [ -n "$LARG" ] && ARGS+=(--width "$LARG" --height "$ALT")
   [ -n "$PASSI" ] && ARGS+=(--steps "$PASSI")
@@ -173,16 +207,19 @@ PY
   fi
 
   echo "  → $ID ($MISURE, seme $SEME${BASE:+, modifica di $BASE})"
-  INIZIO=$(date +%s)
-  draw-things-cli "${ARGS[@]}" > "$PEZZI/$ID.log" 2>&1 &
-  PID=$!
-  ESITO=""
-  for _ in $(seq 1 "$LIMITE_SECONDI"); do
-    kill -0 "$PID" 2>/dev/null || { wait "$PID"; ESITO=$?; break; }
-    sleep 1
-  done
-  if [ -z "$ESITO" ]; then kill "$PID" 2>/dev/null; sleep 2; kill -9 "$PID" 2>/dev/null; ESITO=124; fi
-  SECONDI=$(( $(date +%s) - INIZIO ))
+  if [ "$MOTORE" = app ]; then
+    TLS_ARG=(); [ "$TLS_APP" = no ] && TLS_ARG=(--no-remote-tls)
+    lancia ${TLS_ARG[@]+"${TLS_ARG[@]}"}
+    # Fallita in pochi secondi: forse il server dell'app vuole (o non vuole) TLS. Si prova l'altro modo.
+    if [ "$ESITO" != 0 ] && [ "$SECONDI" -lt 30 ]; then
+      if [ "$TLS_APP" = no ]; then TLS_APP=si; TLS_ARG=(); else TLS_APP=no; TLS_ARG=(--no-remote-tls); fi
+      echo "  riprovo con TLS: $TLS_APP"
+      lancia ${TLS_ARG[@]+"${TLS_ARG[@]}"}
+    fi
+    [ "$ESITO" = 0 ] && { mkdir -p "$(dirname "$FILE_TLS")"; echo "$TLS_APP" > "$FILE_TLS"; }
+  else
+    lancia
+  fi
 
   # Il programma può scrivere <nome>-0000.png invece di <nome>.png
   PNG="$PEZZI/$ID.png"
@@ -202,6 +239,7 @@ PY
     CARTELLA_DT="${CARTELLA_MODELLI:-$HOME/Library/Containers/com.liuliu.draw-things/Data/Documents/Models}"
     {
       echo "comando: draw-things-cli ${ARGS[*]}"
+      echo "motore: $MOTORE (porta $PORTA_APP, TLS $TLS_APP)"
       echo "brew: $(brew list --versions draw-things-cli 2>/dev/null)"
       echo "mac: $(sysctl -n hw.model 2>/dev/null) · $(sysctl -n machdep.cpu.brand_string 2>/dev/null) · macOS $(sw_vers -productVersion 2>/dev/null) · RAM $(( $(sysctl -n hw.memsize 2>/dev/null || echo 0) / 1073741824 )) GB"
       echo "app Draw Things: $(defaults read /Applications/Draw\ Things.app/Contents/Info CFBundleShortVersionString 2>/dev/null)"

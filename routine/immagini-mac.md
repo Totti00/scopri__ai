@@ -2,12 +2,14 @@
 
 Il Mac del proprietario (MacBook Air M5, 24 GB) genera immagini **in locale** con l'app Draw Things e il modello **FLUX.3 [klein] 5.6B (8-bit S)**, senza costi e senza servizi online. Le routine nel cloud non possono far girare Draw Things: chiedono le immagini su GitHub e il Mac le rimanda, come fa già il radar (`radar-mac.md`).
 
+**Le immagini le fa l'app Draw Things**, tramite il suo server interno (API Server, gRPC, porta 7859): il programma a riga di comando `draw-things-cli` fa solo da tramite. Da solo, il programma di Homebrew (26.1128.0) sull'M5 con i modelli 8-bit S produceva solo rumore colorato, mentre l'app genera bene (provato il 15/12/2026). Se l'app è chiusa, la fabbrica la apre da sola in background.
+
 ```
 routine nel cloud                         GitHub (main)                      Mac del proprietario
 strumenti/immagine.py chiedi  ──────►  immagini/richieste/<id>.json
                                         immagini/in-corso/<id>.json  ◄────  strumenti/mac/immagini-mac.sh
                                                                              (launchd, ogni minuto)
-strumenti/immagine.py attendi ◄──────  immagini/uscite/<id>.jpg + .json ◄── Draw Things (draw-things-cli)
+strumenti/immagine.py attendi ◄──────  immagini/uscite/<id>.jpg + .json ◄── app Draw Things (via draw-things-cli --remote)
 ```
 
 Un'immagine 768×1024 arriva di solito in **2–3 minuti** dalla richiesta (fino a un minuto di attesa del Mac, poi la generazione; la prima della giornata è più lenta perché il modello si carica).
@@ -111,27 +113,29 @@ Le immagini non bloccano mai una routine: se il Mac non c'è, il post si fa lo s
 ## Installazione sul Mac (una volta)
 Nel Terminale (Cmd+Spazio, «Terminale»), una riga alla volta.
 1. Draw Things dal Mac App Store, con **FLUX.3 [klein] 5.6B (8-bit S)** scaricato (fatto il 15/12/2026).
-2. Il programma a riga di comando di Draw Things:
+2. Nell'app Draw Things: impostazioni → scheda **All** → **API Server** → accendi **Enable** con il protocollo **gRPC** (porta 7859). L'app può restare aperta in background; se è chiusa, la fabbrica la apre da sola.
+3. Il programma a riga di comando di Draw Things (fa da tramite verso l'app):
    ```
    brew install draw-things-cli
    ```
-3. Aggiorna la copia del repository e installa la fabbrica:
+4. Aggiorna la copia del repository e installa la fabbrica:
    ```
    cd ~/Desktop/Claude/scopri__ai
    git pull
    bash strumenti/mac/installa-immagini.sh
    ```
-   Controlla il programma e il modello, fa un'**immagine di prova** e te la apre, poi fa partire la fabbrica ogni minuto. Deve finire con «✅ Fabbrica di immagini installata».
+   Controlla il programma, il modello e il server dell'app, fa un'**immagine di prova** e te la apre, poi fa partire la fabbrica ogni minuto. Deve finire con «✅ Fabbrica di immagini installata».
    **Dopo, si aggiorna da sola:** a ogni giro guarda se su GitHub c'è una versione nuova di `immagini-mac.sh` e usa quella, quindi non serve più il `git pull` a mano per la fabbrica.
-4. Il Mac deve restare acceso e sveglio come per il radar (`radar-mac.md`, passi 4–6: permesso per la Scrivania a `/bin/bash`, accensione alle 6:55, corrente e coperchio aperto). Se il radar funziona, è già tutto a posto.
+5. Il Mac deve restare acceso e sveglio come per il radar (`radar-mac.md`, passi 4–6: permesso per la Scrivania a `/bin/bash`, accensione alle 6:55, corrente e coperchio aperto). Se il radar funziona, è già tutto a posto.
 
 ## Impostazioni di generazione
 Stanno in `strumenti/mac/impostazioni-immagini.json`: 16 passi, CFG 1, campionatore DDIM Trailing (`"sampler": 16`), shift 16, le stesse dell'app Draw Things per FLUX.3 [klein] distillato. **Servono:** il programma da riga di comando non trova questo modello nel catalogo delle impostazioni consigliate e, senza il file, genera solo rumore colorato (provato il 15/12/2026). Si cambiano lì, su GitHub: il Mac le legge ogni volta dall'ultima versione.
 
 ## Se qualcosa non va
 - **Diario:** `~/Library/Logs/scopri-immagini.log` (si apre con `open ~/Library/Logs/scopri-immagini.log`). Scrive solo quando c'è da lavorare.
-- **Immagine fatta solo di rumore colorato:** Draw Things non ha usato le impostazioni giuste. Controlla che `strumenti/mac/impostazioni-immagini.json` ci sia e sia quello descritto qui sopra.
+- **«l'app Draw Things non risponde sulla porta 7859»:** apri l'app e controlla che API Server sia acceso con il protocollo gRPC (vedi l'installazione, passo 2).
+- **Immagine fatta solo di rumore colorato:** la fabbrica non sta usando l'app (succede con `MOTORE=programma` nel file `~/.config/scopri-immagini.conf`) oppure mancano le impostazioni di `strumenti/mac/impostazioni-immagini.json`. Per capire, chiedi un'immagine con `--diagnosi`: nel JSON accanto al JPG ci sono il comando usato, il motore e il diario di Draw Things.
 - **«modello non impostato» o «Draw Things non ha prodotto l'immagine»:** rilancia `bash strumenti/mac/installa-immagini.sh` e guarda cosa dice. Per usare un'altra versione del modello: `MODELLO=<nome del file> bash strumenti/mac/installa-immagini.sh` (i nomi con `draw-things-cli models list | grep -i klein`).
-- **Lentezza:** mentre la fabbrica lavora, meglio non generare anche a mano nell'app Draw Things (due modelli insieme riempiono i 24 GB).
+- **Lentezza:** la fabbrica usa l'app, quindi se nello stesso momento generi a mano nell'app i lavori si mettono in fila.
 - **Richieste vecchie:** se il Mac resta spento più di 3 ore, al risveglio le richieste rimaste vengono scartate (finiscono in errore "scaduta"), così non lavora per niente.
 - **Fermare la fabbrica:** `launchctl bootout gui/$(id -u)/it.scopriai.immagini`. Per riattivarla si rilancia `installa-immagini.sh`.

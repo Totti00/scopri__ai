@@ -1,8 +1,9 @@
 #!/bin/bash
 # Installa la fabbrica di immagini sul Mac (dal 15/12/2026). Istruzioni: routine/immagini-mac.md
 #   1. controlla che ci siano draw-things-cli e il modello FLUX.3 [klein] scaricato con Draw Things;
-#   2. fa un'immagine di prova e te la apre;
-#   3. fa partire strumenti/mac/immagini-mac.sh ogni minuto con launchd.
+#   2. controlla che il server dell'app Draw Things sia acceso (le immagini le fa l'app);
+#   3. fa un'immagine di prova e te la apre;
+#   4. fa partire strumenti/mac/immagini-mac.sh ogni minuto con launchd.
 # Si lancia una volta sola:   bash ~/Desktop/Claude/scopri__ai/strumenti/mac/installa-immagini.sh
 # Un modello diverso:         MODELLO=<nome del file> bash …/installa-immagini.sh
 # Per toglierla:              launchctl bootout gui/$(id -u)/it.scopriai.immagini
@@ -61,27 +62,50 @@ echo "✓ modello: $MODELLO$DOVE"
 mkdir -p "$(dirname "$CONF")"
 printf 'MODELLO=%q\nCARTELLA_MODELLI=%q\n' "$MODELLO" "$CARTELLA_MODELLI" > "$CONF"
 
-# 3. Immagine di prova
-PROVA="${TMPDIR:-/tmp}/scopri-prova-immagine.png"
-rm -f "$PROVA"
-echo "… immagine di prova (la prima volta ci mette un po': carica il modello)"
-INIZIO=$(date +%s)
-[ -n "$CARTELLA_MODELLI" ] && export DRAWTHINGS_MODELS_DIR="$CARTELLA_MODELLI"
-draw-things-cli generate --model "$MODELLO" --width 768 --height 1024 --seed 42 \
-  --config-file "$REPO/strumenti/mac/impostazioni-immagini.json" \
-  --no-download-missing --disable-preview --output "$PROVA" \
-  --prompt "Studio product photograph, shot on a 70mm lens at eye level, vertical composition. In the center of the frame stands a sculpture of a classic lightbulb made of clear glass and polished chrome, about the size of a hand, resting upright on a low square plinth of brushed dark steel. Inside the glass, a thin coiled filament glows a soft electric cobalt blue, and the chrome screw base reflects a stretched strip of white light. A small chip on the front edge of the plinth catches a highlight. A narrow cool white key light comes from the upper left and draws a crisp highlight along the curve of the glass, while a cobalt blue rim light from behind on the right outlines the bulb and casts a faint blue glow on the plinth. Long soft shadows fall toward the lower right. The plinth and the surfaces are plain and unmarked. The background is a smooth seamless gradient from deep navy at the top to near black at the bottom." \
-  > "${TMPDIR:-/tmp}/scopri-prova-immagine.log" 2>&1
-[ -s "$PROVA" ] || PROVA=$(ls -t "${TMPDIR:-/tmp}"/scopri-prova-immagine*.png 2>/dev/null | head -1)
-if [ -z "$PROVA" ] || [ ! -s "$PROVA" ]; then
-  echo "❌ La prova non ha prodotto l'immagine. Ultime righe del programma:"
-  tail -20 "${TMPDIR:-/tmp}/scopri-prova-immagine.log"
+# 3. Il server dell'app Draw Things: le immagini le fa l'app (draw-things-cli da solo, sull'M5 con i modelli
+#    8-bit S, dava solo rumore: provato il 15/12/2026)
+PORTA_APP=7859
+porta_aperta() { (exec 3<>"/dev/tcp/127.0.0.1/$PORTA_APP") >/dev/null 2>&1; }
+if ! porta_aperta; then
+  pgrep -x "Draw Things" >/dev/null 2>&1 || open -g -a "Draw Things" >/dev/null 2>&1
+  echo "… aspetto il server dell'app Draw Things (porta $PORTA_APP)"
+  for _ in $(seq 1 20); do sleep 3; porta_aperta && break; done
+fi
+if ! porta_aperta; then
+  echo "❌ L'app Draw Things non risponde sulla porta $PORTA_APP."
+  echo "   Apri l'app → impostazioni (scheda «All») → «API Server»: accendi «Enable» con il protocollo «gRPC»."
+  echo "   Poi rilancia questo comando."
   exit 1
 fi
-echo "✓ prova riuscita in $(( $(date +%s) - INIZIO )) secondi"
+echo "✓ server dell'app Draw Things acceso"
+
+# 4. Immagine di prova (la fa l'app)
+PROVA="${TMPDIR:-/tmp}/scopri-prova-immagine.png"
+REGISTRO="${TMPDIR:-/tmp}/scopri-prova-immagine.log"
+echo "… immagine di prova (la prima volta ci mette un po': carica il modello)"
+prova() {
+  rm -f "$PROVA"
+  draw-things-cli generate --model "$MODELLO" --width 768 --height 1024 --seed 42 \
+    --remote --remote-url 127.0.0.1 --remote-port "$PORTA_APP" "$@" \
+    --config-file "$REPO/strumenti/mac/impostazioni-immagini.json" --disable-preview --output "$PROVA" \
+    --prompt "Studio product photograph, shot on a 70mm lens at eye level, vertical composition. In the center of the frame stands a sculpture of a classic lightbulb made of clear glass and polished chrome, about the size of a hand, resting upright on a low square plinth of brushed dark steel. Inside the glass, a thin coiled filament glows a soft electric cobalt blue, and the chrome screw base reflects a stretched strip of white light. A small chip on the front edge of the plinth catches a highlight. A narrow cool white key light comes from the upper left and draws a crisp highlight along the curve of the glass, while a cobalt blue rim light from behind on the right outlines the bulb and casts a faint blue glow on the plinth. Long soft shadows fall toward the lower right. The plinth and the surfaces are plain and unmarked. The background is a smooth seamless gradient from deep navy at the top to near black at the bottom." \
+    > "$REGISTRO" 2>&1
+  [ -s "$PROVA" ] || PROVA=$(ls -t "${TMPDIR:-/tmp}"/scopri-prova-immagine*.png 2>/dev/null | head -1)
+  [ -n "$PROVA" ] && [ -s "$PROVA" ]
+}
+INIZIO=$(date +%s)
+TLS=no
+if ! prova --no-remote-tls; then TLS=si; prova || TLS=""; fi
+if [ -z "$TLS" ]; then
+  echo "❌ La prova non ha prodotto l'immagine. Ultime righe del programma:"
+  tail -20 "$REGISTRO"
+  exit 1
+fi
+mkdir -p "$HOME/.config"; echo "$TLS" > "$HOME/.config/scopri-immagini.tls"
+echo "✓ prova riuscita in $(( $(date +%s) - INIZIO )) secondi: controlla che sia una lampadina di vetro, non rumore"
 open "$PROVA" 2>/dev/null
 
-# 4. Ogni minuto con launchd
+# 5. Ogni minuto con launchd
 mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
 cat > "$PLIST" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
