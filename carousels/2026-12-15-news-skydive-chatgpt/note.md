@@ -7,6 +7,14 @@
 - Il video intero non è tagliato, quindi non c'è `reel-completo.mp4`. Per l'invio al proprietario c'è una copia ricompressa con l'audio (`exports/invio/reel.mp4`, sotto i 30 MB).
 - I primi secondi dello spot sono lenti (lui che scende le scale); il momento più forte è verso 1:48. Lo ha scelto intero il proprietario.
 
+## Taglio del Reel (15/12/2026, chiesto dal proprietario: «la parte migliore, che inizi bene, intenso e diretto»)
+Analisi dello spot: tagli di scena con `ffmpeg select='gt(scene,0.22)'`, parlato dai sottotitoli automatici di Vimeo, pause della voce misurate sull'audio.
+- **Taglio A, consigliato** (`reel.mp4`, 21,9 s, da `reel-tweet.json` con `media/spot-taglio-a.mp4`): dallo spot 1:34,7 (primo fotogramma dell'inquadratura col codice e la sfera, in una pausa della voce) a 1:56,7. Cinque comandi a voce, ognuno con il risultato subito sullo schermo: «più dinamica» → «rossi e blu» → «falla impazzire, ruotala» → «That is what I'm talking about» → «una griglia con quattro sfere» (le quattro sfere compaiono a 1:53,5 dello spot, 18,8 s nel Reel).
+- **Taglio B** (`reel-taglio-b.mp4`, 23,6 s, da `reel-tweet-taglio-b.json` con `media/spot-taglio-b.mp4`): uguale, ma parte 1,7 s prima, da 1:33,1, con «Open the shader tool»: si vede ChatGPT che apre il programma da solo. Primo fotogramma meno forte (un documento).
+- **Finale**: la voce dopo le quattro sfere («Take this and make a three-second screen recording…», da 1:54,0) è tolta: dall'1:53,95 l'audio sfuma in 0,5 s nel finale vero della musica dello spot (2:16,19–2:19,40), così le quattro sfere restano a schermo 3 secondi e la musica chiude da sola. Nessuna parola tagliata a metà.
+- Comando usato (A; per B inizio 93.07): `ffmpeg -i media/spot-audio.mp4 -filter_complex "[0:v]trim=start=94.745:end=116.66,setpts=PTS-STARTPTS[v];[0:a]atrim=start=94.745:end=113.95,asetpts=PTS-STARTPTS,afade=t=in:d=0.08[a1];[0:a]atrim=start=136.19:end=139.40,asetpts=PTS-STARTPTS[a2];[a1][a2]acrossfade=d=0.5:c1=qsin:c2=qsin,afade=t=out:st=21.67:d=0.25[a]" -map "[v]" -map "[a]" -c:v libx264 -crf 12 -c:a aac -b:a 256k media/spot-taglio-a.mp4`, poi `python3 strumenti/tweet.py <cartella>/reel-tweet.json`.
+- **Versione intera** (2:20): `reel-completo.mp4` (da `reel-tweet-completo.json`), non va su GitHub.
+
 # Carosello (finale, poi scartato dal proprietario)
 
 ## Correzioni del proprietario applicate
