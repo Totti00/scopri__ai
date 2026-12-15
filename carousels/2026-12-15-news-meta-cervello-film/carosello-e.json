@@ -1,0 +1,12 @@
+{
+  "carosello": [
+    {
+      "tipo": "copertina",
+      "titolo": "Un'AI può vedere *cosa stai guardando*?",
+      "media": "media/meta-cervello-film.mp4",
+      "inizio": 17.5,
+      "durata": 5,
+      "adatta": "contain"
+    }
+  ]
+}

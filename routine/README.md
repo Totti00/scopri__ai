@@ -5,6 +5,7 @@ Le routine sono sessioni di Claude che partono da sole a un orario fisso. Ogni r
 | Quando (ora italiana) | Rubrica | File della rubrica |
 |---|---|---|
 | Ogni giorno 07:45 | `news` (news lampo, se c'è una notizia da 4–5) | `ricerca-notizie.md` |
+| Ogni giorno 13:00, 19:00, 23:00 | `radar` (video e notizie che esplodono in giornata; avvisa solo se c'è qualcosa: 15/12/2026) | `radar-virali.md` |
 | Venerdì 08:50 | `prompt` (uscita 15:30) | `prompt-venerdi.md` |
 | Domenica 14:50 | `curiosita` (uscita 21:00) | `curiosita-domenica.md` |
 | Domenica 17:50 | `settimana` (uscita lunedì 08:00) | `news-settimana.md` |

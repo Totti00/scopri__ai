@@ -19,12 +19,13 @@ Il formato del JSON è in cima a `strumenti/tweet.py`. Escono gli stessi file de
 - Fondo nero `#000000`, font **Google Sans Flex** (dal 23/10/2026, come in tutti i post; prima Inter).
 - In alto il "profilo": la **foto profilo vera** (`brand/logo/ufficiale/foto-profilo.png`), "Scopri AI" Google Sans Flex Bold bianco, "@scopri__ai" Google Sans Flex Regular `#71767B`. Niente spunta blu.
 - Accento **`#8FA3FF` in grassetto** solo su 1–2 parole chiave (`*così*` nel JSON). Su nero puro si vede bene: qui resta il lilla, non il riquadro blu dei caroselli.
-- Foto e video veri, **sempre a colori**, senza audio (la musica strumentale la mette il proprietario).
+- Foto e video veri, **sempre a colori**. Le slide sono senza audio (la musica la mette il proprietario); **il Reel tiene l'audio originale del video** (22/10/2026, ribadito dal proprietario il 15/12/2026: se il video ufficiale ha l'audio, va scaricato con l'audio).
 
 ## 1) Reel 1080×1920
 - Profilo: foto 104 px a x 60, y 300; nome 40 px, @ 34 px.
 - Testo da x 60, y 440, largo 960, Google Sans Flex Medium 48 px, interlinea 1.27, bianco, **al massimo 3 righe** (il programma si ferma se sono di più).
 - Video a tutta larghezza da y 690: alto 608 per i 16:9, 864 per i verticali (4:5) (`"finestra": "auto"` sceglie da solo). Sotto, nero.
+- **Invito a seguire sotto il video, sempre** (deciso dal proprietario il 15/12/2026, lo mette `strumenti/tweet.py` da solo): «🔔 Segui Scopri AI» Google Sans Flex Bold 44 px, bianco, **centrato**, **senza pulsante intorno**; sotto, a 18 px, «Ogni giorno l'AI che funziona davvero» Medium 32 px `#71767B`. Parte **120 px sotto il video** (abbassato dal proprietario il 15/12/2026) e finisce verso y 1530, ancora nella zona che Instagram lascia libera: **più giù di così no**, da y ~1560 in giù Instagram mette nome, caption e musica, e a destra le icone. `"segui": false` lo toglie, `"segui_sotto"` cambia la riga grigia. Con la finestra 4:5 sotto il video non c'è posto: l'invito non si mette (il programma lo scrive).
 - Il primo fotogramma è già il momento forte (`"inizio"`), come per tutti i Reel (`format/5-reel.md`).
 
 ## 2) Copertina del carosello 1080×1350

@@ -7,7 +7,7 @@ Nell'ordine:
 1. **Sale stampa ufficiali:** Google (blog.google e gemini.google/release-notes), OpenAI (openai.com/news/rss.xml), Anthropic (anthropic.com/news), Meta (about.fb.com/news), Apple (apple.com/newsroom), Microsoft, NVIDIA, Amazon, xAI, Mistral, DeepSeek.
 2. **Newsletter:** TLDR AI e TLDR Tech di oggi e di ieri (`https://tldr.tech/ai/AAAA-MM-GG`, `https://tldr.tech/tech/AAAA-MM-GG`), The Rundown AI (`https://rss.beehiiv.com/feeds/2R3C6Bt5wj.xml`).
 3. **Testate:** The Verge (rss AI), TechCrunch (feed AI), ANSA Tecnologia, Wired Italia, Google News in italiano (`https://news.google.com/rss/search?q=intelligenza+artificiale&hl=it&gl=IT&ceid=IT:it`).
-4. **Reddit** (con `strumenti/leggi-pagina.cjs`): r/technology, r/artificial, r/OpenAI, r/ChatGPT, r/singularity, r/nottheonion (top del giorno).
+4. **Reddit**: prima con l'API ufficiale, `python3 strumenti/reddit.py 24 300` (dal 15/12/2026; servono le chiavi del proprietario). Se dice «Reddit saltato», con `strumenti/leggi-pagina.cjs`: r/technology, r/artificial, r/OpenAI, r/ChatGPT, r/singularity, r/nottheonion (top del giorno). Per ogni post di X trovato, `python3 strumenti/numeri-x.py <link>` dà i numeri veri e il video.
 5. **Hacker News**, ogni giorno (dal 10/12/2026): `python3 strumenti/hacker-news.py` dà le storie più votate delle ultime 48 ore, con punti e commenti. È un sito di programmatori: prendi solo ciò che può interessare o incuriosire una persona normale e annota i punti (es. «Hacker News, 870 punti»). Come Reddit, serve a trovare le notizie, non a confermarle.
 6. Ricerca web per confermare e per completare.
 

@@ -1,0 +1,42 @@
+{
+  "carosello": [
+    {
+      "tipo": "copertina",
+      "titolo": "27 SENTENZE A TORINO: CHI LE HA SCRITTE *DAVVERO*?",
+      "media": "media/chatgpt-giudice-torino.png"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Secondo l'accusa, *ChatGPT*",
+      "testo": "Una giudice della Corte d'appello di Torino l'avrebbe usato per scrivere 27 sentenze, tra giugno e dicembre 2024, senza controllarle davvero.",
+      "media": "media/scheda-chatgpt-sentenza.png",
+      "adatta": "contain"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Un precedente che non esiste",
+      "testo": "Un avvocato, preparando un ricorso, ha trovato citata una sentenza della Cassazione *mai esistita*. Per l'accusa, l'aveva inventata l'AI.",
+      "media": "media/scheda-precedente-inesistente.png",
+      "adatta": "contain"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "La decisione del Csm",
+      "testo": "Il 14 dicembre il Csm l'ha punita con la *censura*: è la prima volta in Italia. Sanzione disciplinare, non penale. La difesa: usava l'AI solo per i refusi.",
+      "media": "media/csm-c.jpg",
+      "adatta": "contain"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Cosa vuol dire per te",
+      "testo": "ChatGPT a volte *inventa* le fonti: si chiamano «allucinazioni». Che sia una tesi o una mail al capo, apri sempre la fonte e controlla che esista.",
+      "media": "media/scheda-lente-fonte.png",
+      "adatta": "contain"
+    },
+    {
+      "tipo": "chiusura",
+      "titolo": "Usi ChatGPT *al lavoro*?",
+      "pulsante": "📩 Mandalo a chi copia da ChatGPT"
+    }
+  ]
+}

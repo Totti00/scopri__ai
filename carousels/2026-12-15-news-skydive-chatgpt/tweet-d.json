@@ -1,0 +1,11 @@
+{
+  "carosello": [
+    {
+      "tipo": "copertina",
+      "titolo": "Skydive di ChatGPT: ti mostra *dove cliccare*",
+      "media": "media/photoshop.mp4",
+      "inizio": 8,
+      "verticale": 0.45
+    }
+  ]
+}

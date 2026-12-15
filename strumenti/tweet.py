@@ -14,7 +14,9 @@ Il JSON (si può avere solo "reel", solo "carosello" o tutti e due):
     "testo": "Hanno chiesto a *6 AI* di progettare una capsula per salvare un uovo. Solo una ce l'ha fatta.",
     "video": "media/uovo.mp4", "inizio": 0, "durata": 12,     (inizio/durata facoltativi: senza, il video intero)
     "finestra": "auto",          (auto, 16:9 → alta 608, 4:5 → alta 864; auto sceglie dalla forma del video)
-    "zoom": 1.0, "posizione": 0.5, "copertina": 1.0
+    "zoom": 1.0, "posizione": 0.5, "copertina": 1.0,
+    "segui": true, "segui_sotto": "Ogni giorno l'AI che funziona davvero"
+                                 (sotto il video «🔔 Segui Scopri AI», sempre: 15/12/2026; false lo toglie. Solo con la finestra 16:9)
   },
   "carosello": [
     {"tipo": "copertina", "titolo": "Una smart TV piena di pubblicità, *ripulita dall'AI*",
@@ -102,8 +104,25 @@ def maschera(W, H, x, y, w, h):
             f'<div id="finestra" class="abs" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"></div>')
 
 
+SEGUI = "🔔 Segui Scopri AI"
+SEGUI_SOTTO = "Ogni giorno l'AI che funziona davvero"
+
+
+def invito_segui(r, sotto):
+    """Invito a seguire la pagina nella parte scura sotto il video del Reel (scelto dal proprietario il 15/12/2026):
+    «🔔 Segui Scopri AI» Google Sans Flex Bold 44 bianco, centrato, senza pulsante intorno; sotto, a 18 px,
+    «Ogni giorno l'AI che funziona davvero» Medium 32 grigio. Parte 120 px sotto il video (abbassato dal proprietario lo stesso giorno; finisce verso y 1530): è la zona che Instagram
+    lascia libera (più in basso ci sono nome e caption, a destra le icone). Con la finestra 4:5 sotto il video
+    non c'è posto, quindi l'invito non si mette. "segui": false lo toglie; "segui_sotto" cambia la riga grigia."""
+    if r.get("segui") is False or sotto > 1400:
+        return ""
+    return (f'<div class="abs" style="left:0;top:{sotto + 120}px;width:1080px;display:flex;flex-direction:column;align-items:center;gap:18px">'
+            f'<div style="font:700 44px Google Sans Flex;color:#fff">{html.escape(SEGUI)}</div>'
+            f'<div style="font:500 32px Google Sans Flex;color:{GRIGIO}">{html.escape(r.get("segui_sotto", SEGUI_SOTTO))}</div></div>')
+
+
 def pagina_reel(r, alto):
-    return documento(1080, 1920, maschera(1080, 1920, 0, 690, 1080, alto) +
+    return documento(1080, 1920, maschera(1080, 1920, 0, 690, 1080, alto) + invito_segui(r, 690 + alto) +
                      f'<div class="abs" style="left:60px;top:300px">{testa(104, 40, 34, 22)}</div>' +
                      (f'<div class="abs" data-max="3" data-nome="testo del Reel" style="left:60px;top:440px;width:960px;'
                       f'font:500 48px/1.27 Google Sans Flex;color:#fff;letter-spacing:-0.3px">{marca(r["testo"])}</div>' if r.get("testo") else ""))
@@ -241,6 +260,8 @@ def main():
             scelta = r.get("finestra", "auto")
             alto = 864 if scelta == "4:5" or (scelta == "auto" and w / h < 1.2) else 608
             cornice, fin = fotografa(pagina_reel(r, alto), 1080, 1920, tmp, "reel")
+            if alto == 864 and r.get("segui") is not False:
+                print("Nota: con la finestra 4:5 l'invito a seguire non ci sta (sotto il video Instagram mette nome e caption).")
             if overlay:
                 shutil.copy(cornice, cartella / f"overlay-reel-{'4x5' if alto == 864 else '16x9'}.png")
             if anteprima:

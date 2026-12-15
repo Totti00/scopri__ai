@@ -14,3 +14,4 @@ assets/generated/*-check.png
 carousels/**/media/*.mp4
 carousels/**/exports/*-completo.mp4
 carousels/**/*-completo.mp4
+carousels/*/exports/invio/

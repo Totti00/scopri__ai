@@ -1,0 +1,53 @@
+{
+  "carosello": [
+    {
+      "tipo": "copertina",
+      "titolo": "Skydive: gli parli e ChatGPT *muove il mouse*",
+      "media": "media/spot.mp4",
+      "inizio": 53.5,
+      "durata": 10,
+      "verticale": 0.45
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Cosa ha fatto l'AI",
+      "testo": "Skydive è la nuova funzione di ChatGPT, non un nuovo modello. Gli parli e lui usa il Mac al posto tuo: nel video di OpenAI apre le app, clicca e scrive *in tempo reale*.",
+      "media": "media/spot.mp4",
+      "inizio": 75,
+      "durata": 12,
+      "adatta": "contain"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Ti mostra dove cliccare",
+      "testo": "Se vuoi imparare, non fa da solo: ti *disegna sullo schermo* dove cliccare. Qui, in Photoshop, una freccia indica lo strumento giusto.",
+      "media": "media/photoshop.mp4",
+      "inizio": 8,
+      "durata": 7.5,
+      "adatta": "contain"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Più di 10 volte più veloce",
+      "testo": "Lo dice OpenAI. In una prova di clic, il vecchio ChatGPT ne fa 12 al minuto, Skydive fino a *322*.",
+      "media": "media/eval.mp4",
+      "inizio": 44,
+      "adatta": "contain",
+      "durata": 18
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Il freno e l'Italia",
+      "testo": "Si ferma prima di mandare messaggi o cancellare file. Per ora, dice OpenAI, in Italia c'è solo su Mac e con l'abbonamento aziendale *Business Premium*.",
+      "media": "media/spot.mp4",
+      "inizio": 131,
+      "durata": 8.7,
+      "adatta": "contain"
+    },
+    {
+      "tipo": "chiusura",
+      "titolo": "Lo lasceresti usare *il tuo Mac*?",
+      "pulsante": "📩 Mandalo a chi vive al computer"
+    }
+  ]
+}
