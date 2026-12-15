@@ -111,12 +111,12 @@ SEGUI_SOTTO = "Ogni giorno l'AI che funziona davvero"
 def invito_segui(r, sotto):
     """Invito a seguire la pagina nella parte scura sotto il video del Reel (scelto dal proprietario il 15/12/2026):
     «🔔 Segui Scopri AI» Google Sans Flex Bold 44 bianco, centrato, senza pulsante intorno; sotto, a 18 px,
-    «Ogni giorno l'AI che funziona davvero» Medium 32 grigio. Parte 56 px sotto il video: è la zona che Instagram
+    «Ogni giorno l'AI che funziona davvero» Medium 32 grigio. Parte 120 px sotto il video (abbassato dal proprietario lo stesso giorno; finisce verso y 1530): è la zona che Instagram
     lascia libera (più in basso ci sono nome e caption, a destra le icone). Con la finestra 4:5 sotto il video
     non c'è posto, quindi l'invito non si mette. "segui": false lo toglie; "segui_sotto" cambia la riga grigia."""
     if r.get("segui") is False or sotto > 1400:
         return ""
-    return (f'<div class="abs" style="left:0;top:{sotto + 56}px;width:1080px;display:flex;flex-direction:column;align-items:center;gap:18px">'
+    return (f'<div class="abs" style="left:0;top:{sotto + 120}px;width:1080px;display:flex;flex-direction:column;align-items:center;gap:18px">'
             f'<div style="font:700 44px Google Sans Flex;color:#fff">{html.escape(SEGUI)}</div>'
             f'<div style="font:500 32px Google Sans Flex;color:{GRIGIO}">{html.escape(r.get("segui_sotto", SEGUI_SOTTO))}</div></div>')
 
