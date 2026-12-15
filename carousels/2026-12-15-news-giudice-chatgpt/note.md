@@ -1,3 +1,9 @@
+# Cambio di copertina (15/12/2026, dopo la consegna)
+- Il proprietario ha mandato un'immagine sua e ha chiesto di rifare la copertina d con quella. Ora la **slide 1 è la nuova d** (titolo «27 SENTENZE A TORINO: / CHI LE HA SCRITTE / *DAVVERO*?» + l'illustrazione di ChatGPT giudice a Torino); la copertina 3D di prima resta come `exports/copertina-f.png`.
+- L'immagine è fatta con l'AI ma è chiaramente un'illustrazione (non sembra una foto e non c'è una persona vera): l'etichetta «Info sull'AI» di Instagram non è obbligatoria, si può attivare per trasparenza.
+- La targa dice «Tribunale di Torino»: la giudice era della **Corte d'appello** di Torino (che sta nello stesso Palazzo di Giustizia). La slide 2 lo scrive giusto; la targa nella copertina è sfumata e piccola.
+- Testo alternativo della slide 1 aggiornato in `publish.json`; pacchetto rifatto con `publish-pack.py`.
+
 # Note — Il Csm censura una giudice di Torino per ChatGPT (finale, 15/12/2026)
 
 ## Correzioni del proprietario applicate

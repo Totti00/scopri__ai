@@ -24,3 +24,7 @@ In caption: «Fonti: Il Sole 24 Ore, ANSA, La Stampa, Euronews».
 - `exports/copertina-e.png`: «Consiglio Superiore della Magistratura.jpg», autore sconosciuto, licenza «Attribution», Wikimedia Commons.
 
 Nota CC BY-SA: l'attribuzione completa della foto del Palazzo dei Marescialli è qui; in caption resta solo «Fonti: …» (regola 4).
+
+## Copertina (slide 1 e copertina d), cambiata il 15/12/2026
+- `media/chatgpt-giudice-torino.png`: illustrazione data dal proprietario il 15/12/2026 (un pupazzo con la testa a forma del simbolo di ChatGPT, vestito da giudice, al banco «Tribunale di Torino», con la Mole alla finestra). È fatta con un generatore di immagini AI: eccezione scelta dal proprietario alla regola «niente generatori esterni». File originale 1536×1024, ridotto a 1080 di larghezza e sfumato in basso verso il nero.
+- La copertina 3D fatta da noi (ChatGPT con tocco e toga) resta in `exports/copertina-f.png`.

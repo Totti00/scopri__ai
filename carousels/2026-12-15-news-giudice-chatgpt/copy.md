@@ -7,7 +7,7 @@ _File: `tweet.json` (copertina + 4 slide interne + chiusura) → `exports/slide-
 
 ### 01 — Copertina (scelta finale: f)
 - **Titolo (3 righe, maiuscolo):** 27 SENTENZE A TORINO: / CHI LE HA SCRITTE / *DAVVERO*? (accento lilla su «davvero»)
-- **Media:** oggetto 3D fatto da noi (`media/chatgpt-giudice.png`): il simbolo di ChatGPT in cromo con tocco, toga e martelletto, su fondo nero con alone blu. Alternativa pronta: copertina d (Palazzo dei Marescialli), `exports/copertina-d.png`.
+- **Media:** illustrazione data dal proprietario (`media/chatgpt-giudice-torino.png`, 15/12/2026): pupazzo con la testa a forma del simbolo di ChatGPT, vestito da giudice, al banco del «Tribunale di Torino», con la Mole alla finestra. Alternativa pronta: l'oggetto 3D fatto da noi, `exports/copertina-f.png`.
 
 ### 02 — SECONDO L'ACCUSA, *CHATGPT*
 - **Testo:** Una giudice della Corte d'appello di Torino l'avrebbe usato per scrivere 27 sentenze, tra giugno e dicembre 2024, senza controllarle davvero.
