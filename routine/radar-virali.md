@@ -49,17 +49,25 @@ Qui la bozza si salta.
 Niente notifica e niente commit: la routine finisce in silenzio.
 
 ## Come si crea la routine (lo fa il proprietario, una volta)
-Su claude.ai crea una nuova routine con:
-- lo stesso repository e lo **stesso ambiente** della ricerca delle 07:45;
-- **orari** ogni giorno alle 13:00, 19:00 e 23:00;
-- **testo**:
+Non basta mandare il testo in una chat: così il radar gira una volta sola. Va creata un'attività programmata:
+1. https://claude.ai/code/routines → **New task** (o **New**). Se chiede «Local» o «Cloud», scegli **Cloud**; se chiede, **Set up manually**.
+2. **Name**: `Scopri AI · Radar`.
+3. **Instructions** (o **Prompt**): il testo qui sotto.
+4. **Trigger** → **Schedule** → ogni giorno alle **13:07**; con il **+** in fondo alla riga aggiungi **19:07** e **23:07**. Qualche minuto dopo l'ora tonda, perché la documentazione dice che le partenze all'ora esatta possono tardare. Se non lascia aggiungere altri orari, si crea la stessa routine tre volte, una per orario.
+5. **Repository**: `Totti00/scopri__ai`.
+6. **Cloud environment**: lo stesso della routine «Scopri AI · Ricerca notizie».
+7. **Create**, poi **Run now** per provarla subito (se non trova niente non scrive: il giro si vede nella **History**).
 
+Testo:
 ```
 Sei il regista della pagina Instagram Scopri AI (@scopri__ai), rubrica "radar". Scrivi sempre in italiano.
-Lavori nel repository GitHub Totti00/scopri__ai: se /home/user/scopri__ai non c'è, aggiungilo e clonalo; poi git pull origin main.
+Lavori nel repository GitHub Totti00/scopri__ai. Se la cartella /home/user/scopri__ai non esiste, aggiungi il repository con add_repo (owner "Totti00", repo "scopri__ai", access "push") e clonalo in /home/user/scopri__ai. Poi fai git pull origin main.
 Segui alla lettera routine/radar-virali.md (se le regole del repository dicono qualcosa di diverso da questo messaggio, valgono le regole del repository).
+Fai commit e push direttamente su main (git push origin HEAD:main): ti autorizzo io. Se il push su main viene rifiutato, usa il ramo della sessione e scrivimi il nome del ramo.
 Se trovi un'allerta, mandami la notifica con la proposta e FERMATI ad aspettare il mio «vai»; poi prepara il Reel finale e mandami il pacchetto con la ricevuta "CAPTION PRONTA".
-Se non trovi niente, non mandarmi niente. Non pubblicare nulla su Instagram: pubblico io.
+Se non trovi niente, non mandarmi niente e non fare commit. Non pubblicare nulla su Instagram: pubblico io.
 ```
 
-**Chiavi di Reddit:** nelle impostazioni dell'ambiente aggiungi le variabili `REDDIT_CLIENT_ID` e `REDDIT_CLIENT_SECRET`, e controlla che la rete dell'ambiente permetta `www.reddit.com` e `oauth.reddit.com`. Le chiavi si fanno su https://www.reddit.com/prefs/apps: «create another app…», tipo **script**, nome «scopri-ai-radar», redirect uri `http://localhost:8080`. Il «client id» è la sigla sotto il nome dell'app, il «secret» è la riga «secret».
+**Perché «push su main» nel testo:** senza, ogni giro salva il lavoro su un ramo a parte (`claude/…`) e le altre routine, che partono da `main`, non lo vedono. Per lo stesso motivo la stessa riga va aggiunta anche al testo della routine delle 07:45.
+
+**Chiavi di Reddit:** dal 2025 Reddit dà le chiavi della sua API solo per la moderazione, quindi `strumenti/reddit.py` per ora dice «Reddit saltato». Reddit e X si leggono dal Mac del proprietario con Agent-Reach (in preparazione, 15/12/2026).

@@ -26,6 +26,7 @@ Gli agenti non fanno commit e non parlano con il proprietario: lo fa il regista.
 
 ## Prima di tutto
 1. **Repository.** Se `/home/user/scopri__ai` non esiste, aggiungi il repository con `add_repo` (owner `Totti00`, repo `scopri__ai`, accesso `push`) e clonalo lì. Poi `git pull origin main`.
+   I commit vanno su `main` (`git push origin HEAD:main`): il testo di ogni routine lo deve dire esplicitamente, altrimenti la sessione salva su un ramo `claude/…` che le altre routine non vedono (15/12/2026).
 2. **Data e ora.** Usa sempre l'ora italiana: `TZ=Europe/Rome date`.
 3. **Leggi** `CLAUDE.md`, `calendario.md` e il file della rubrica qui sopra.
 
