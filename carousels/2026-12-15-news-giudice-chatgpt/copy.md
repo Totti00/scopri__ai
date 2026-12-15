@@ -1,13 +1,13 @@
-# Il Csm censura una giudice di Torino per ChatGPT — STILE TWEET (BOZZA del 15/12/2026)
+# Il Csm censura una giudice di Torino per ChatGPT — STILE TWEET (FINALE del 15/12/2026)
 
 _Scelta del proprietario: notizia 1, titolo b, schema **scoperte**, stile **tweet**. Invito: 📩 Mandalo a …_
 _File: `tweet.json` (copertina + 4 slide interne + chiusura) → `exports/slide-01…06.png`, `exports/contact-sheet.jpg`. Copertine alternative: `tweet-b.json` … `tweet-e.json` → `exports/copertina-b…e.png`. Niente Reel (nessun video)._
 
 **In una frase:** per la prima volta in Italia il Csm punisce (censura) una giudice di Torino accusata di aver scritto 27 sentenze con ChatGPT senza controllarle; tutto è partito da un avvocato che ha trovato citato un precedente della Cassazione inesistente. Per te: l'AI può inventare le fonti, controllale sempre.
 
-### 01 — Copertina
+### 01 — Copertina (scelta finale: f)
 - **Titolo (3 righe, maiuscolo):** 27 SENTENZE A TORINO: / CHI LE HA SCRITTE / *DAVVERO*? (accento lilla su «davvero»)
-- **Media:** foto vera del Palazzo di Giustizia di Torino (Wikimedia Commons, CC0), a colori, inquadrata sulla torre (`posizione` 0.22).
+- **Media:** oggetto 3D fatto da noi (`media/chatgpt-giudice.png`): il simbolo di ChatGPT in cromo con tocco, toga e martelletto, su fondo nero con alone blu. Alternativa pronta: copertina d (Palazzo dei Marescialli), `exports/copertina-d.png`.
 
 ### 02 — SECONDO L'ACCUSA, *CHATGPT*
 - **Testo:** Una giudice della Corte d'appello di Torino l'avrebbe usato per scrivere 27 sentenze, tra giugno e dicembre 2024, senza controllarle davvero.
@@ -33,6 +33,7 @@ _File: `tweet.json` (copertina + 4 slide interne + chiusura) → `exports/slide-
 - **b** (`exports/copertina-b.png`): PRIMA GIUDICE / PUNITA IN ITALIA / PER *CHATGPT* (titolo a del menu) · Palazzo di Giustizia di Torino
 - **c** (`exports/copertina-c.png`): LA SENTENZA CITA / UN PRECEDENTE CHE / *NON ESISTE* (titolo c del menu, adattato senza riga piccola) · Palazzo di Giustizia di Torino
 - **d** (`exports/copertina-d.png`): titolo b · Palazzo dei Marescialli, sede del Csm (seconda idea di immagine del menu)
+- **f** (`exports/copertina-f.png`, = slide-01): titolo b · ChatGPT vestito da giudice, oggetto 3D nostro
 - **e** (`exports/copertina-e.png`): titolo b · l'aula del plenum del Csm (Commons, foto d'archivio a bassa risoluzione: si vede un po' sgranata; ci sono persone vere, nessuna è la giudice)
 
 ### Hook alternativi (per la prima riga della caption o per un rifacimento)
@@ -40,7 +41,7 @@ _File: `tweet.json` (copertina + 4 slide interne + chiusura) → `exports/slide-
 - «ChatGPT in tribunale: la prima giudice punita in Italia.»
 - «Se usi ChatGPT al lavoro, questa storia ti riguarda.»
 
-### Caption (stile tweet · `caption_check.py --tipo notizia --stile tweet --parole "chatgpt,csm"`: ✅ CAPTION PRONTA, 755 caratteri, 5 hashtag)
+### Caption (stile tweet · `caption_check.py --tipo notizia --stile tweet --parole "chatgpt,csm"`: ✅ CAPTION PRONTA, 737 caratteri, 5 hashtag)
 > ⚖️🤖 ChatGPT in tribunale: per la prima volta in Italia il Csm punisce una giudice per l'uso dell'intelligenza artificiale.
 >
 > Tutto parte da un avvocato: in una sentenza trova citato un precedente della Cassazione che non esiste. Quella sentenza era già stata annullata.
@@ -53,7 +54,7 @@ _File: `tweet.json` (copertina + 4 slide interne + chiusura) → `exports/slide-
 >
 > Fonti: Il Sole 24 Ore, ANSA, La Stampa, Euronews
 >
-> 📩 Mandalo a chi copia da ChatGPT senza controllare
+> 📩 Mandalo a chi copia da ChatGPT
 >
 > #intelligenzaartificiale #chatgpt #giustizia #torino #ai
 
