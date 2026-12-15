@@ -122,8 +122,10 @@ def problema(fonte, cosa, r):
 
 def leggi_x():
     visti, post, guai, domande = set(), [], [], ricerche("x")
-    for q in domande:
-        r = chiedi("twitter", "search", q, "--limit", "10")
+    for numero_ricerca, q in enumerate(domande):
+        if numero_ricerca:
+            time.sleep(15)  # X limita le ricerche: meglio piano
+        r = chiedi("twitter", "search", q, "--limit", "20")
         if not r.get("ok"):
             guai.append(problema("X", q, r))
             if (r.get("error") or {}).get("code") in STOP:
@@ -208,17 +210,18 @@ def leggi_youtube():
                 visti.add(chiave)
                 video.append({"it": it, "raw": raw, "q": q, "viste": numero(raw.get("view_count")) or 0})
     video.sort(key=lambda v: v["viste"], reverse=True)
-    for v in video[:5]:  # la data c'è solo leggendo il singolo video
+    for v in video[:10]:  # la data c'è solo leggendo il singolo video
         r = chiedi("youtube", "read", v["it"].get("url"))
         dati = ((r.get("items") or [{}])[0]) if r.get("ok") else {}
         extra = dati.get("raw") or {}
         v["d"] = quando(dati.get("published_at") or extra.get("upload_date") or extra.get("timestamp")
                         or extra.get("published_at"))
-    righe = [f"## YouTube — {len(domande)} ricerche, {len(video)} video (i più visti prima; la data solo per i primi 5)", *guai]
-    for v in video[:12]:
+    freschi = [v for v in video[:10] if v.get("d") and (ADESSO - v["d"]).total_seconds() <= 72 * 3600]
+    righe = [f"## YouTube — {len(domande)} ricerche, {len(freschi)} video degli ultimi 3 giorni (i più visti prima)", *guai]
+    for v in freschi:
         it, raw = v["it"], v["raw"]
         minuti = str(round((numero(raw.get("duration")) or 0) / 60, 1)).replace(".", ",")
-        righe.append(f"- **{leggibile(v['viste'])}** visualizzazioni · {ora_italiana(v.get('d')) if v.get('d') else 'data ?'} · "
+        righe.append(f"- **{leggibile(v['viste'])}** visualizzazioni · caricato il {v['d'].strftime('%d/%m')} · "
                      f"{it.get('author')} — {una_riga(it.get('title'), 140)} — {it.get('url')} ({minuti} min)")
     return righe
 

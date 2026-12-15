@@ -20,4 +20,4 @@ Le fanno l'`analista` e il `selezionatore` (vedi `.claude/agents/`), con queste 
 - orari consigliati: carosello 12:30; Reel (solo se c'è un video bomba, `format/5-reel.md`) alle 20:00 dello stesso giorno.
 
 ## 3. Dopo la ricerca: aggiorna le parole del radar
-Nel blocco «momento» di `strumenti/mac/ricerche.txt` metti 1–3 ricerche sui modelli e prodotti di cui si parla in questi giorni (es. `"GPT-6.3 Astra" min_faves:2000 within_time:12h`) e togli quelle vecchie di più di una settimana. Il Mac le usa dal giro successivo.
+Nei due blocchi «momento» di `strumenti/mac/ricerche.txt` (sotto `[x]` e sotto `[youtube]`) metti i modelli e i prodotti di cui si parla in questi giorni e togli quelli vecchi di più di una settimana. Per X **una sola riga** che li unisce con OR (es. `("GPT-6.3 Astra" OR Skydive) min_faves:1500 within_time:12h`): X limita il numero di ricerche. Il Mac le usa dal giro successivo.

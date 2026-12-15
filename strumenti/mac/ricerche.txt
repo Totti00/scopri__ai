@@ -5,15 +5,12 @@
 # Il blocco «momento» lo aggiorna la ricerca delle 07:45 (routine/ricerca-notizie.md) con i modelli e i prodotti di questi giorni.
 
 [x]
-(ChatGPT OR OpenAI OR GPT) filter:videos min_faves:2000 within_time:12h
-(Gemini OR "Google AI" OR Veo OR NotebookLM) filter:videos min_faves:1500 within_time:12h
-(Claude OR Anthropic OR Grok OR Midjourney OR Kling OR Sora) filter:videos min_faves:1500 within_time:12h
-("made with AI" OR "AI-generated" OR "I asked ChatGPT" OR "I asked Claude" OR "I asked Gemini") filter:videos min_faves:3000 within_time:12h
-("hecho con IA" OR "fait avec l'IA" OR "feito com IA" OR "mit KI" OR "AIで" OR "用AI") filter:videos min_faves:3000 within_time:12h
+# Poche ricerche larghe: X limita il numero di ricerche (prova del 15/12/2026: errore 429 alla seconda di otto).
+(ChatGPT OR OpenAI OR GPT OR Gemini OR Veo OR Claude OR Anthropic OR Grok OR Midjourney OR Kling OR Sora) filter:videos min_faves:2000 within_time:12h
+("made with AI" OR "AI-generated" OR "I asked ChatGPT" OR "I asked Claude" OR "I asked Gemini" OR "hecho con IA" OR "fait avec l'IA" OR "feito com IA" OR "mit KI") filter:videos min_faves:3000 within_time:12h
 ("intelligenza artificiale" OR ChatGPT OR Gemini OR Claude) min_faves:300 within_time:12h lang:it
 # momento
-"GPT-6.3 Astra" min_faves:2000 within_time:12h
-Skydive (ChatGPT OR OpenAI) min_faves:1000 within_time:12h
+("GPT-6.3 Astra" OR Skydive) min_faves:1500 within_time:12h
 
 [reddit]
 singularity
@@ -23,5 +20,7 @@ artificial
 technology
 
 [youtube]
+# YouTube non ordina per data: si cercano solo i nomi del momento e si tengono i video degli ultimi 3 giorni.
+# momento
 GPT-6.3 Astra
-AI viral video
+OpenAI Skydive
