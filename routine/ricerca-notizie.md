@@ -4,6 +4,7 @@ Il regista segue `routine/README.md`. Qui ci sono le indicazioni per questa rubr
 
 ## 1. Cerca (notizie delle ultime 24–48 ore)
 Nell'ordine:
+0. **Elenco dal Mac delle 07:00** (`notizie/mac/AAAA-MM-GG-0700.md`, se c'è; `routine/radar-mac.md`): post di X di tutte le lingue delle ultime 12 ore con visualizzazioni, like e video, più Reddit e YouTube. Sono segnali: ogni voce si verifica come le altre (`strumenti/numeri-x.py` per i numeri e l'autore originale).
 1. **Sale stampa ufficiali:** Google (blog.google e gemini.google/release-notes), OpenAI (openai.com/news/rss.xml), Anthropic (anthropic.com/news), Meta (about.fb.com/news), Apple (apple.com/newsroom), Microsoft, NVIDIA, Amazon, xAI, Mistral, DeepSeek.
 2. **Newsletter:** TLDR AI e TLDR Tech di oggi e di ieri (`https://tldr.tech/ai/AAAA-MM-GG`, `https://tldr.tech/tech/AAAA-MM-GG`), The Rundown AI (`https://rss.beehiiv.com/feeds/2R3C6Bt5wj.xml`).
 3. **Testate:** The Verge (rss AI), TechCrunch (feed AI), ANSA Tecnologia, Wired Italia, Google News in italiano (`https://news.google.com/rss/search?q=intelligenza+artificiale&hl=it&gl=IT&ceid=IT:it`).
@@ -17,3 +18,6 @@ Le fanno l'`analista` e il `selezionatore` (vedi `.claude/agents/`), con queste 
 - tutto finisce in `notizie/AAAA-MM-GG.md`, anche le notizie con voto basso: servono per le news del lunedì;
 - news lampo solo con voto **4 o 5**, al massimo una al giorno, cartella `carousels/AAAA-MM-GG-news-<argomento>/` (stile tweet o skill `scopri-carousel`: sceglie il proprietario);
 - orari consigliati: carosello 12:30; Reel (solo se c'è un video bomba, `format/5-reel.md`) alle 20:00 dello stesso giorno.
+
+## 3. Dopo la ricerca: aggiorna le parole del radar
+Nei due blocchi «momento» di `strumenti/mac/ricerche.txt` (sotto `[x]` e sotto `[youtube]`) metti i modelli e i prodotti di cui si parla in questi giorni e togli quelli vecchi di più di una settimana. Per X **una sola riga** che li unisce con OR (es. `("GPT-6.3 Astra" OR Skydive) min_faves:1500 within_time:12h`): X limita il numero di ricerche. Il Mac le usa dal giro successivo.

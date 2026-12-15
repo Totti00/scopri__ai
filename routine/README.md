@@ -5,7 +5,8 @@ Le routine sono sessioni di Claude che partono da sole a un orario fisso. Ogni r
 | Quando (ora italiana) | Rubrica | File della rubrica |
 |---|---|---|
 | Ogni giorno 07:45 | `news` (news lampo, se c'è una notizia da 4–5) | `ricerca-notizie.md` |
-| Ogni giorno 13:00, 19:00, 23:00 | `radar` (video e notizie che esplodono in giornata; avvisa solo se c'è qualcosa: 15/12/2026) | `radar-virali.md` |
+| Ogni giorno 13:07, 19:07, 23:07 | `radar` (video e notizie che esplodono in giornata; avvisa solo se c'è qualcosa: 15/12/2026) | `radar-virali.md` |
+| Mac del proprietario 07:00, 12:30, 18:30, 22:30 | elenco da X, Reddit e YouTube con Agent-Reach, mezz'ora prima delle routine | `radar-mac.md` |
 | Venerdì 08:50 | `prompt` (uscita 15:30) | `prompt-venerdi.md` |
 | Domenica 14:50 | `curiosita` (uscita 21:00) | `curiosita-domenica.md` |
 | Domenica 17:50 | `settimana` (uscita lunedì 08:00) | `news-settimana.md` |
@@ -26,6 +27,7 @@ Gli agenti non fanno commit e non parlano con il proprietario: lo fa il regista.
 
 ## Prima di tutto
 1. **Repository.** Se `/home/user/scopri__ai` non esiste, aggiungi il repository con `add_repo` (owner `Totti00`, repo `scopri__ai`, accesso `push`) e clonalo lì. Poi `git pull origin main`.
+   I commit vanno su `main` (`git push origin HEAD:main`): il testo di ogni routine lo deve dire esplicitamente, altrimenti la sessione salva su un ramo `claude/…` che le altre routine non vedono (15/12/2026).
 2. **Data e ora.** Usa sempre l'ora italiana: `TZ=Europe/Rome date`.
 3. **Leggi** `CLAUDE.md`, `calendario.md` e il file della rubrica qui sopra.
 

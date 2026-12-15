@@ -8,13 +8,18 @@ Gli orari seguono X: i post di AI esplodono soprattutto con gli orari americani 
 Il regista lavora **da solo, senza agenti**, per essere veloce e consumare poco. Da `routine/README.md` segue solo "Prima di tutto" (repository, ora italiana con `TZ=Europe/Rome date`, `CLAUDE.md`).
 
 ## 1. Cerca solo ciò che è nuovo (ultime 12 ore)
+0. **Elenco dal Mac** (`routine/radar-mac.md`): il file più recente in `notizie/mac/`, fatto mezz'ora prima con Agent-Reach. È la fonte principale per X (post di tutte le lingue, già con visualizzazioni, like, ora e link del video), poi Reddit e YouTube.
+   - Se ci sono righe «⚠️» con NEED_LOGIN (login scaduto), mettilo nella notifica anche se non ci sono allerte, una volta al giorno.
+   - Se il file più recente ha più di 24 ore, il Mac è spento o fermo: scrivilo nella notifica del giro delle 13:07, una volta al giorno.
 1. **Reddit**, con l'API ufficiale: `python3 strumenti/reddit.py 12 300`. Se dice "Reddit saltato" (mancano le chiavi), si va avanti con il resto.
 2. **Hacker News**: `python3 strumenti/hacker-news.py 12 150`.
 3. **Sale stampa**: le novità uscite da stamattina (OpenAI `openai.com/news/rss.xml`, blog.google, Anthropic, Meta, Apple, Microsoft, NVIDIA, xAI, Mistral, DeepSeek). Un lancio grosso nel pomeriggio (la mattina americana) è proprio quello su cui arrivare primi.
 4. **Ricerca web** in modo `extended` (quello fresco): 3–5 ricerche sui virali delle ultime ore. Esempi: «<modello o prodotto uscito in questi giorni> viral demo», «AI video viral today», «x.com <prodotto> demo». I modelli e i prodotti del momento sono nel file `notizie/` di oggi o di ieri.
 5. **Ogni post di X trovato** passa da `python3 strumenti/numeri-x.py <link>`: numeri veri, ora, video. Se il post cita un altro post, l'originale è quello. Se è una pagina che raccoglie notizie o un concorrente (es. @ai__facile), si risale all'autore.
 
-X da qui non si cerca (chiede il login) e non si legge da siti che lo copiano: i post di X arrivano da Reddit, Hacker News, le testate e la ricerca web.
+X dal cloud non si cerca (chiede il login) e non si legge da siti che lo copiano: i post di X arrivano dall'elenco del Mac, da Hacker News, dalle testate e dalla ricerca web.
+
+**Lingue:** si cerca in tutte le lingue; la notifica, le proposte e i post sono sempre in italiano (deciso il 15/12/2026). I testi dei post stranieri si traducono e si adattano, mai copiati.
 
 ## 2. Quando scatta l'allerta (servono tutte e tre)
 - **È fresca:** uscita da meno di 12 ore (meglio meno di 6).
@@ -49,17 +54,29 @@ Qui la bozza si salta.
 Niente notifica e niente commit: la routine finisce in silenzio.
 
 ## Come si crea la routine (lo fa il proprietario, una volta)
-Su claude.ai crea una nuova routine con:
-- lo stesso repository e lo **stesso ambiente** della ricerca delle 07:45;
-- **orari** ogni giorno alle 13:00, 19:00 e 23:00;
-- **testo**:
+Non basta mandare il testo in una chat: così il radar gira una volta sola. Va creata un'attività programmata:
+1. https://claude.ai/code/routines → **New task** (o **New**). Se chiede «Local» o «Cloud», scegli **Cloud**; se chiede, **Set up manually**.
+2. **Name**: `Scopri AI · Radar`.
+3. **Instructions** (o **Prompt**): il testo qui sotto.
+4. **Trigger** → **Schedule** → ogni giorno alle **13:07** (qualche minuto dopo l'ora tonda: le partenze all'ora esatta possono tardare). Il **+** aggiunge solo altri tipi di avvio, non altri orari: gli altri due orari si mettono dopo, al punto 8.
+5. **Repository**: `Totti00/scopri__ai`.
+6. **Cloud environment**: lo stesso della routine «Scopri AI · Ricerca notizie».
+7. **Create**, poi **Run now** per provarla subito (se non trova niente non scrive: il giro si vede nella **History**).
+8. **Tre orari in una routine:** apri la routine → menu accanto al nome → **Edit** → nello **Schedule** scegli **Custom**.
+   - Se la riga comincia con `CRON_TZ=Europe/Rome`, cambia solo le ore: `CRON_TZ=Europe/Rome 7 13,19,23 * * *`.
+   - Se ci sono solo cinque campi (ore in UTC), prova prima `CRON_TZ=Europe/Rome 7 13,19,23 * * *`; se non lo accetta, scrivi `7 12,18,22 * * *` (13:07, 19:07, 23:07 con l'ora solare) e dal 28/03/2027, con l'ora legale, cambialo in `7 11,17,21 * * *`.
+   - Salva con **Save changes** e controlla che il prossimo giro mostrato sia giusto. Se proprio non va, si crea la routine tre volte, una per orario.
 
+Testo:
 ```
 Sei il regista della pagina Instagram Scopri AI (@scopri__ai), rubrica "radar". Scrivi sempre in italiano.
-Lavori nel repository GitHub Totti00/scopri__ai: se /home/user/scopri__ai non c'è, aggiungilo e clonalo; poi git pull origin main.
+Lavori nel repository GitHub Totti00/scopri__ai. Se la cartella /home/user/scopri__ai non esiste, aggiungi il repository con add_repo (owner "Totti00", repo "scopri__ai", access "push") e clonalo in /home/user/scopri__ai. Poi fai git pull origin main.
 Segui alla lettera routine/radar-virali.md (se le regole del repository dicono qualcosa di diverso da questo messaggio, valgono le regole del repository).
+Fai commit e push direttamente su main (git push origin HEAD:main): ti autorizzo io. Se il push su main viene rifiutato, usa il ramo della sessione e scrivimi il nome del ramo.
 Se trovi un'allerta, mandami la notifica con la proposta e FERMATI ad aspettare il mio «vai»; poi prepara il Reel finale e mandami il pacchetto con la ricevuta "CAPTION PRONTA".
-Se non trovi niente, non mandarmi niente. Non pubblicare nulla su Instagram: pubblico io.
+Se non trovi niente, non mandarmi niente e non fare commit. Non pubblicare nulla su Instagram: pubblico io.
 ```
 
-**Chiavi di Reddit:** nelle impostazioni dell'ambiente aggiungi le variabili `REDDIT_CLIENT_ID` e `REDDIT_CLIENT_SECRET`, e controlla che la rete dell'ambiente permetta `www.reddit.com` e `oauth.reddit.com`. Le chiavi si fanno su https://www.reddit.com/prefs/apps: «create another app…», tipo **script**, nome «scopri-ai-radar», redirect uri `http://localhost:8080`. Il «client id» è la sigla sotto il nome dell'app, il «secret» è la riga «secret».
+**Perché «push su main» nel testo:** senza, ogni giro salva il lavoro su un ramo a parte (`claude/…`) e le altre routine, che partono da `main`, non lo vedono. Per lo stesso motivo la stessa riga va aggiunta anche al testo della routine delle 07:45.
+
+**Chiavi di Reddit:** dal 2025 Reddit dà le chiavi della sua API solo per la moderazione, quindi `strumenti/reddit.py` per ora dice «Reddit saltato». X, Reddit e YouTube si leggono dal Mac del proprietario con Agent-Reach: `routine/radar-mac.md`.

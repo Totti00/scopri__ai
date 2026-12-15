@@ -53,7 +53,7 @@ A volte la notizia è il post stesso: per esempio l'utente che annulla l'ordine 
 ## Cosa Claude riesce a leggere da qui
 - **Siti, sale stampa e feed delle testate:** sì.
 - **Reddit:** con l'API ufficiale, `strumenti/reddit.py` (dal 15/12/2026, con le chiavi dell'app Reddit del proprietario nell'ambiente). Senza chiavi, con il browser automatico, ma spesso chiede il login.
-- **X:** no, chiede il login. I post di X si trovano tramite le testate che li citano, tramite Reddit (che spesso li riprende) oppure grazie al proprietario, che manda link o screenshot. Quando il link c'è, `strumenti/numeri-x.py` dà ora, visualizzazioni, like e video del post. Mai leggere X da siti che lo copiano (nitter e simili): aggira il login.
+- **X:** no, chiede il login. I post di X si trovano tramite le testate che li citano, tramite Reddit (che spesso li riprende) oppure grazie al proprietario, che manda link o screenshot. Quando il link c'è, `strumenti/numeri-x.py` dà ora, visualizzazioni, like e video del post. Mai leggere X da siti che lo copiano (nitter e simili): aggira il login. Dal 15/12/2026 X (e Reddit, YouTube) si leggono anche dal Mac del proprietario con Agent-Reach e i suoi login: l'elenco arriva in `notizie/mac/` (`routine/radar-mac.md`).
 
 ## Curiosità senza scadenza (rubrica "Lo sapevi?")
 - Riviste: Nature, Science, New Scientist, Scientific American, Quanta Magazine, Le Scienze, Focus.

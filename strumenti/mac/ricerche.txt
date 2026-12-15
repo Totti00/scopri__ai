@@ -1,0 +1,26 @@
+# Ricerche del radar dal Mac (strumenti/mac/radar-mac.sh, dal 15/12/2026). Una per riga; le righe con # si saltano.
+# X: si possono usare i filtri di X dentro la ricerca: min_faves:N (almeno N like), within_time:12h (ultime 12 ore),
+#    filter:videos (solo video), lang:it (solo italiano). Si cerca in tutte le lingue (deciso il 15/12/2026): lang solo per la riga italiana.
+#    Evitare la parola «AI» da sola: prende anche il portoghese «ai».
+# Il blocco «momento» lo aggiorna la ricerca delle 07:45 (routine/ricerca-notizie.md) con i modelli e i prodotti di questi giorni.
+
+[x]
+# Poche ricerche larghe: X limita il numero di ricerche (prova del 15/12/2026: errore 429 alla seconda di otto).
+(ChatGPT OR OpenAI OR GPT OR Gemini OR Veo OR Claude OR Anthropic OR Grok OR Midjourney OR Kling OR Sora) filter:videos min_faves:2000 within_time:12h
+("made with AI" OR "AI-generated" OR "I asked ChatGPT" OR "I asked Claude" OR "I asked Gemini" OR "hecho con IA" OR "fait avec l'IA" OR "feito com IA" OR "mit KI") filter:videos min_faves:3000 within_time:12h
+("intelligenza artificiale" OR ChatGPT OR Gemini OR Claude) min_faves:300 within_time:12h lang:it
+# momento
+("GPT-6.3 Astra" OR Skydive) min_faves:1500 within_time:12h
+
+[reddit]
+singularity
+OpenAI
+ChatGPT
+artificial
+technology
+
+[youtube]
+# YouTube non ordina per data: si cercano solo i nomi del momento e si tengono i video degli ultimi 3 giorni.
+# momento
+GPT-6.3 Astra
+OpenAI Skydive
