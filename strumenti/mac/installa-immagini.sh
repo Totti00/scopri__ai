@@ -105,6 +105,18 @@ mkdir -p "$HOME/.config"; echo "$TLS" > "$HOME/.config/scopri-immagini.tls"
 echo "✓ prova riuscita in $(( $(date +%s) - INIZIO )) secondi: controlla che sia una lampadina di vetro, non rumore"
 open "$PROVA" 2>/dev/null
 
+# Se era stata disinstallata, si toglie l'avviso alle routine (immagini/SPENTA su GitHub)
+if (cd "$REPO" && git fetch -q origin main && git cat-file -e origin/main:immagini/SPENTA) 2>/dev/null; then
+  LAVORO=$(mktemp -d "${TMPDIR:-/tmp}/scopri-accesa.XXXXXX")
+  if (cd "$REPO" && git worktree add -q --detach "$LAVORO" origin/main) 2>/dev/null; then
+    ( cd "$LAVORO" && git rm -q immagini/SPENTA && git commit -q -m "Fabbrica di immagini di nuovo installata sul Mac" && git push -q origin HEAD:main ) \
+      && echo "✓ le routine possono di nuovo chiedere immagini (tolto immagini/SPENTA)" \
+      || echo "✗ non sono riuscito a togliere immagini/SPENTA da GitHub: chiedi a Claude di cancellarlo"
+    (cd "$REPO" && git worktree remove --force "$LAVORO" >/dev/null 2>&1; git worktree prune 2>/dev/null)
+  fi
+  rm -rf "$LAVORO"
+fi
+
 # 5. Ogni minuto con launchd
 mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
 cat > "$PLIST" <<EOF

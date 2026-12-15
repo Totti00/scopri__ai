@@ -163,6 +163,10 @@ def chiedi(a):
         sys.exit("Larghezza e altezza devono essere multipli di 64")
     if not aggiorna(repo):
         sys.exit("GitHub non risponde: richiesta non salvata")
+    if su_github(repo, "immagini/SPENTA"):
+        print("La fabbrica di immagini è spenta (immagini/SPENTA su GitHub: disinstallata dal Mac).")
+        print("Vai avanti senza immagini dal Mac (oggetti 3D o schede di interfaccia).")
+        sys.exit(2)
 
     ora = datetime.now(ROMA)
     base_nome = f"{pulito(a.nome)}-{ora:%H%M%S}"

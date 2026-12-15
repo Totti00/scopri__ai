@@ -131,6 +131,18 @@ Nel Terminale (Cmd+Spazio, «Terminale»), una riga alla volta.
 ## Impostazioni di generazione
 Stanno in `strumenti/mac/impostazioni-immagini.json`: 16 passi, CFG 1, campionatore DDIM Trailing (`"sampler": 16`), shift 16, le stesse dell'app Draw Things per FLUX.3 [klein] distillato. **Servono:** il programma da riga di comando non trova questo modello nel catalogo delle impostazioni consigliate e, senza il file, genera solo rumore colorato (provato il 15/12/2026). Si cambiano lì, su GitHub: il Mac le legge ogni volta dall'ultima versione.
 
+## Disinstallare tutto
+Nel Terminale:
+```
+cd ~/Desktop/Claude/scopri__ai
+git pull
+bash strumenti/mac/disinstalla-immagini.sh
+```
+Toglie il servizio che parte ogni minuto, la configurazione, il diario, il programma `draw-things-cli` con i suoi cataloghi, e salva su GitHub il file `immagini/SPENTA`: da lì in poi `strumenti/immagine.py` esce subito con esito 2 e le routine non chiedono più immagini al Mac. Alla fine chiede se spostare nel Cestino anche i dati dell'app Draw Things (i modelli, circa 10 GB).
+L'**app Draw Things** si toglie a parte: con **AppCleaner** (toglie anche i suoi dati) oppure trascinandola nel Cestino. Trascinarla soltanto lascia i modelli in `~/Library/Containers/com.liuliu.draw-things`.
+Non vengono toccati il radar, Homebrew, il repository e le immagini salvate a mano in `imm_generate_local`. Le regole su GitHub (`CLAUDE.md`, `costruttore-post`) restano: con `immagini/SPENTA` non fanno danni, e se la fabbrica non torna si possono togliere.
+Per **reinstallare**: `bash strumenti/mac/installa-immagini.sh`, che toglie da solo `immagini/SPENTA`.
+
 ## Se qualcosa non va
 - **Diario:** `~/Library/Logs/scopri-immagini.log` (si apre con `open ~/Library/Logs/scopri-immagini.log`). Scrive solo quando c'è da lavorare.
 - **«l'app Draw Things è chiusa» o «il suo server è spento»:** apri l'app e accendi API Server con il protocollo gRPC (installazione, passo 2). Succede dopo ogni riavvio dell'app o del Mac.
