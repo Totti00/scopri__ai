@@ -4,5 +4,9 @@
   "larghezza": 768,
   "altezza": 1024,
   "creata": 1797346552,
-  "creata_alle": "2026-12-15T15:55:52+01:00"
+  "creata_alle": "2026-12-15T15:55:52+01:00",
+  "modello": "flux_3_klein_i8x.ckpt",
+  "seed": 921351798,
+  "secondi": 59,
+  "fatta": "2026-12-15T15:57:11+0100"
 }
