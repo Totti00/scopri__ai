@@ -1,4 +1,13 @@
-# Note — Skydive: ChatGPT usa il Mac al posto tuo (finale carosello, 15/12/2026)
+# Note — Skydive (15/12/2026)
+
+## Decisione finale del proprietario (15/12/2026)
+- **Niente carosello**: si pubblica **solo il Reel A tweet**. Le slide del carosello (`exports/`, `pubblicazione/`) restano come bozza non pubblicata.
+- **Reel A tweet** (`reel-tweet.json` → `reel.mp4`, `reel-copertina.jpg`): lo spot di OpenAI **intero** (2:20) **con l'audio originale**. L'audio è stato preso dal flusso ufficiale Vimeo dello spot (1255049710) e unito al video in `media/spot-audio.mp4` (il primo download era senza audio). Copertina del Reel al secondo 110,7 (lo schermo con il codice e la sfera colorata).
+- **Invito a seguire sotto il video** (nuovo, deciso il 15/12/2026 e messo in `strumenti/tweet.py`): «🔔 Segui Scopri AI» in grassetto 44 px, bianco, centrato, senza pulsante; sotto «Ogni giorno l'AI che funziona davvero» in grigio, 32 px.
+- Il video intero non è tagliato, quindi non c'è `reel-completo.mp4`. Per l'invio al proprietario c'è una copia ricompressa con l'audio (`exports/invio/reel.mp4`, sotto i 30 MB).
+- I primi secondi dello spot sono lenti (lui che scende le scale); il momento più forte è verso 1:48. Lo ha scelto intero il proprietario.
+
+# Carosello (finale, poi scartato dal proprietario)
 
 ## Correzioni del proprietario applicate
 1. **Nome nel titolo di copertina:** «SKYDIVE: GLI PARLI / E CHATGPT / *MUOVE IL MOUSE*» (3 righe, come l'esempio del proprietario). In `tweet.json` ci sono spazi unificatori tra «e ChatGPT» e dentro «muove il mouse», altrimenti il programma andava a capo dopo «E».
