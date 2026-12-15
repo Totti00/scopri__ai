@@ -188,6 +188,10 @@ def chiedi(a):
             r["seed"] = a.seed + k
         if a.passi:
             r["passi"] = a.passi
+        if a.diagnosi:
+            r["diagnosi"] = True
+        if a.modello:
+            r["modello"] = a.modello
         if base_repo:
             r["base"] = base_repo
             r["forza"] = a.forza
@@ -321,6 +325,9 @@ def main():
         s.add_argument("--passi", type=int, help="lascia vuoto: valgono quelli consigliati dal modello (16)")
         s.add_argument("--base", help="immagine da modificare: percorso su GitHub o file locale")
         s.add_argument("--forza", type=float, default=1.0, help="con --base: 1.0 per i modelli di modifica")
+        s.add_argument("--diagnosi", action="store_true",
+                       help="il Mac rimanda anche versione del programma, modelli e diario (per capire un problema)")
+        s.add_argument("--modello", help="un altro modello già scaricato sul Mac, solo per prove (es. flux_3_klein_q8p.ckpt)")
         s.add_argument("--prompt-del-post", action="store_true",
                        help="rubrica prompt: manda il prompt pubblicato così com'è (salta il controllo della lunghezza)")
 

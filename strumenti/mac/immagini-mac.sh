@@ -137,12 +137,14 @@ out = {
     "PASSI": numero("passi", 0, 0, 50) if d.get("passi") else "",
     "BASE": str(d.get("base") or ""),
     "FORZA": d.get("forza", 1.0) if d.get("base") else "",
+    "DIAGNOSI": "1" if d.get("diagnosi") else "",
+    "MODELLO_RICHIESTA": str(d.get("modello") or ""),
 }
 for k, v in out.items():
     print(f"{k}={shlex.quote(str(v))}")
 PY
 )
-  ERRORE=""; PROMPT=""; LARG=768; ALT=1024; SEME=""; PASSI=""; BASE=""; FORZA=""
+  ERRORE=""; PROMPT=""; LARG=768; ALT=1024; SEME=""; PASSI=""; BASE=""; FORZA=""; DIAGNOSI=""; MODELLO_RICHIESTA=""
   eval "$CAMPI"
   [ -n "$ERRORE" ] && { errore "$ID" "$ERRORE"; continue; }
   [ -n "$PROMPT" ] || { errore "$ID" "richiesta senza prompt"; continue; }
@@ -151,7 +153,8 @@ PY
   [ -n "$SEME" ] || SEME=$(( (RANDOM << 15 | RANDOM) % 2147483647 ))
 
   printf '%s' "$PROMPT" > "$PEZZI/$ID.txt"
-  ARGS=(generate --model "$MODELLO" --prompt-file "$PEZZI/$ID.txt"
+  case "$MODELLO_RICHIESTA" in ""|*/*|*..*) MODELLO_GIRO="$MODELLO" ;; *) MODELLO_GIRO="$MODELLO_RICHIESTA" ;; esac
+  ARGS=(generate --model "$MODELLO_GIRO" --prompt-file "$PEZZI/$ID.txt"
         --seed "$SEME" --no-download-missing --disable-preview --output "$PEZZI/$ID.png")
   [ -f "$LAVORO/strumenti/mac/impostazioni-immagini.json" ] && ARGS+=(--config-file "$LAVORO/strumenti/mac/impostazioni-immagini.json")
   [ -n "$LARG" ] && ARGS+=(--width "$LARG" --height "$ALT")
@@ -195,9 +198,32 @@ PY
     || { errore "$ID" "conversione in JPG non riuscita"; continue; }
   LARG=$(sips -g pixelWidth "$PNG" 2>/dev/null | awk '/pixelWidth/ {print $2}')
   ALT=$(sips -g pixelHeight "$PNG" 2>/dev/null | awk '/pixelHeight/ {print $2}')
-  python3 - "$F" "immagini/uscite/$ID.json" "$MODELLO" "$SEME" "$SECONDI" "$LARG" "$ALT" <<'PY'
-import json, sys, time
+  if [ -n "$DIAGNOSI" ]; then
+    CARTELLA_DT="${CARTELLA_MODELLI:-$HOME/Library/Containers/com.liuliu.draw-things/Data/Documents/Models}"
+    {
+      echo "comando: draw-things-cli ${ARGS[*]}"
+      echo "brew: $(brew list --versions draw-things-cli 2>/dev/null)"
+      echo "mac: $(sysctl -n hw.model 2>/dev/null) · $(sysctl -n machdep.cpu.brand_string 2>/dev/null) · macOS $(sw_vers -productVersion 2>/dev/null) · RAM $(( $(sysctl -n hw.memsize 2>/dev/null || echo 0) / 1073741824 )) GB"
+      echo "app Draw Things: $(defaults read /Applications/Draw\ Things.app/Contents/Info CFBundleShortVersionString 2>/dev/null)"
+      echo "file nella cartella dei modelli ($CARTELLA_DT):"
+      ls -la "$CARTELLA_DT" 2>&1 | grep -iE 'flux_3|qwen|klein|vae|ae_' | head -30
+      echo "modelli flux_3 secondo il programma:"
+      draw-things-cli models list 2>&1 | grep -iE 'flux_3' | head
+    } > "$PEZZI/$ID.diagnosi" 2>&1
+  fi
+  python3 - "$F" "immagini/uscite/$ID.json" "$MODELLO_GIRO" "$SEME" "$SECONDI" "$LARG" "$ALT" "$PEZZI/$ID.log" "$PEZZI/$ID.diagnosi" <<'PY'
+import json, os, re, sys, time
 richiesta = json.load(open(sys.argv[1], encoding="utf-8"))
+def coda(percorso, quanti=3000):
+    if not os.path.exists(percorso):
+        return ""
+    testo = open(percorso, encoding="utf-8", errors="replace").read()
+    testo = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]|\r", "\n", testo)   # niente codici del terminale
+    testo = "\n".join(r for r in testo.splitlines() if r.strip())
+    return testo[-quanti:]
+richiesta["registro"] = coda(sys.argv[8])
+if os.path.exists(sys.argv[9]):
+    richiesta["diagnosi"] = coda(sys.argv[9], 6000)
 richiesta.update({
     "modello": sys.argv[3], "seed": int(sys.argv[4]), "secondi": int(sys.argv[5]),
     "larghezza": int(sys.argv[6] or 0), "altezza": int(sys.argv[7] or 0),
