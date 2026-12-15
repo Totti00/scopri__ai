@@ -19,29 +19,68 @@ Un'immagine 768×1024 arriva di solito in **2–3 minuti** dalla richiesta (fino
 - **Etichetta:** se un'immagine sembra una **foto vera**, nel messaggio al proprietario va scritto di attivare "Info sull'AI" su Instagram, e in `note.md` del post. Per le illustrazioni chiaramente disegnate non serve.
 - In `fonti.md` del post: "Immagine creata da noi con FLUX.3 [klein] (Draw Things, in locale)". In caption non si scrive niente.
 
-## Come si scrive il prompt
-FLUX.3 [klein] è addestrato su **descrizioni complete della scena**: un prompt corto dà immagini generiche.
-- **In inglese**, 40–90 parole, una sola scena: soggetto, ambiente, luce, inquadratura o obiettivo, stile, colori.
-- **Niente scritte nell'immagine**: chiudi con `no text, no letters, no logos`. Titoli e testi li mettono le slide.
-- **Colori del brand** per le immagini di concetto: fondi scuri o blu notte, luce e accenti blu elettrico (`#2340FF`), niente giallo. Per gli esempi dei prompt di immagini, il prompt è quello del post e i colori sono i suoi.
-- **Oggetti concreti descritti bene**: forma, materiale, colore. Esempio: non "cornetto" (per il modello è il gelato) ma "a flaky golden crescent-shaped croissant".
-- Niente nomi di persone reali, marchi, loghi, personaggi protetti.
+## Come si scrive il prompt (regole ufficiali di Black Forest Labs, verificate il 15/12/2026)
+Draw Things non allunga i prompt da solo: quello che scrivi è tutto quello che il modello sa. Il programma ufficiale con cui BFL riscrive i prompt per FLUX.3 [klein] produce **un paragrafo in prosa di 100–350 parole**: si scrive così, come una didascalia completa dell'immagine finita. Lo strumento rifiuta i prompt troppo corti, in italiano o con frasi in negativo.
 
-Esempio (concetto "l'AI che legge i documenti per te"):
-> A translucent glass robot hand gently turning the pages of a thick paper document on a dark navy desk, electric blue rim light from the left, soft reflections on the glass, shallow depth of field, editorial studio photography, minimal and clean, no text, no letters, no logos
+**Forma:** in **inglese**, **100–250 parole**, **un solo paragrafo** di frasi complete (non un elenco di parole chiave), una sola scena.
+
+**Ordine** (quello del riscrittore ufficiale):
+1. **Mezzo e stile, come prima parola:** `Studio photograph`, `Editorial photograph`, `Product photograph`, `3D render`, `Isometric illustration`, `Flat vector illustration`…
+2. **Inquadratura e obiettivo:** `shot on a 50mm lens at eye level, vertical composition`. Sfocatura e bokeh solo se servono davvero.
+3. **Soggetto principale** con la sua **posizione nel fotogramma** (`in the center`, `in the lower third`, `on the left side`) e i dettagli che si possono indicare col dito: forma, materiale, colore, superficie, quantità esatte (`three glass cubes`, non `some cubes`).
+4. **Elementi secondari**, ognuno con la sua posizione e il rapporto con gli altri (chi tiene cosa, cosa sta dietro a cosa).
+5. **Luce:** da dove arriva, di che colore, che ombre fa (`a narrow cool white key light from the upper left, long soft shadows toward the right`).
+6. **Colori** in parole. Per le immagini di concetto, quelli del brand: `deep navy`, `near-black`, `electric cobalt blue (#2340FF)`; niente giallo né oro.
+7. **Uno o due dettagli normali e imperfetti** (solo per l'aspetto da foto): un po' di polvere, una piega nella carta, un graffio sul metallo, una goccia di caffè. Rendono l'immagine credibile.
+8. **Sfondo**, breve: circa un sesto del testo.
+
+**Regole:**
+- **Solo cose che si vedono.** Niente lodi (`beautiful`, `stunning`, `masterpiece`, `8k`, `best quality`, `award-winning`), niente emozioni (`a feeling of hope`), niente frase finale sull'atmosfera.
+- **Mai frasi in negativo** (`no text`, `without people`, `no logos`): FLUX non ha il prompt negativo e una negazione può richiamare proprio la cosa da evitare. **Si descrive cosa c'è:** `blank unmarked pages`, `an empty street`, `a smooth plain wall`, `a matte cover with a clean surface`.
+- **Scritte:** di solito nessuna (le mettono le slide), quindi superfici vuote descritte come tali. Se una scritta serve davvero (per esempio un prompt del post che la chiede), il testo esatto va **tra virgolette**, con carattere, grandezza e posizione.
+- **Persone:** solo inventate, mai reali. Per ognuna in primo piano: età indicativa, aspetto, capelli, vestiti, posa.
+- Niente nomi di marchi, loghi, personaggi protetti, celebrità.
+- **Composizione pensata per il formato** (di solito verticale 3:4): di' dove sta ogni cosa, così il modello non sceglie da solo il taglio.
+- Oggetti nominati in modo che non si possano fraintendere: non `cornetto` (per il modello è il gelato) ma `a flaky golden crescent-shaped croissant`.
+- Ogni prompt si salva in `carousels/<slug>/prompt-immagini/<nome>.txt` e si passa con `--prompt-file`: così si può rifare uguale e il proprietario lo vede se lo chiede.
+
+**Esempio 1: concetto** ("l'AI che legge i documenti per te", formato verticale)
+> Studio photograph in a clean editorial style, shot on a 50mm lens at eye level, vertical composition. A dark navy desk fills the lower third of the frame, its matte surface catching faint reflections. In the center, a sculpted hand made of translucent glass rests on a thick stack of cream-colored paper documents, its index finger lifting the corner of the top page as if turning it. The glass is perfectly clear, with thin cobalt blue refractions along the knuckles and fingertips. The pages are blank and unmarked, slightly curled at the edges, and one sheet near the bottom sticks out at a soft angle. A narrow strip of cool white key light falls from the upper left, while an electric cobalt blue rim light (#2340FF) outlines the hand and the paper edges from behind on the right. A thin film of dust is visible on the desk next to the stack, and a small steel paper clip lies near the bottom right corner. The background is a smooth gradient from deep navy to near black, empty and softly out of focus.
+
+**Esempio 2: risultato di un prompt della rubrica `prompt`** (foto di cibo per un bar)
+> Editorial food photograph taken in natural window light, shot on an 85mm lens from a 45-degree angle, vertical composition. A round white marble café table occupies the lower half of the frame. On its left side sits a white porcelain cup of cappuccino on a matching saucer, the milk foam shaped into a small heart, a silver teaspoon resting on the right edge of the saucer and a thin coffee drip running down the side of the cup. To the right of the cup, on a small white plate, lies a flaky golden crescent-shaped croissant lightly dusted with powdered sugar, with a few crumbs scattered on the marble beside it. Warm late-afternoon sunlight enters from the left and casts long soft shadows of the cup and the croissant toward the right edge of the frame. Behind the table, softly blurred, a cobblestone street in Rome with ochre and terracotta facades, a green wooden shutter half open and two empty wicker chairs. The palette is warm and natural: honey tones on the pastry, creamy whites, cool grey stones.
+
+**Le modifiche** (con `--base`): 30–150 parole, in inglese.
+- **Una sola modifica per giro**, in forma di ordine (`Replace…`, `Remove…`, `Change…`).
+- Descrivi **lo stato finale concreto** e le conseguenze: ombre, riflessi, luce.
+- Per togliere qualcosa, di' **cosa riempie lo spazio**.
+- **Chiudi elencando cosa resta uguale** (il modello tiene ferme solo le cose che nomini).
+- Se cambia **tutta la scena** (notte, inverno, un'altra luce), non dare un ordine di una riga: scrivi la descrizione completa del risultato, come un prompt nuovo, e chiudi con `Keep the framing and composition exactly the same.`
+
+> Replace the bread roll on the small white plate with a flaky golden crescent-shaped croissant lightly dusted with powdered sugar, lying in the same position and casting a matching soft shadow toward the right. Keep the cappuccino cup, the spoon, the marble table, the chairs, the street, the warm light from the left and the framing exactly the same.
+
+> Remove the parked white car in the background and continue the cobblestone street and the ochre building facade where it stood, with the same soft blur. Keep everything else in the image exactly the same.
+
+**Controllo prima di mandare** (lo strumento controlla i primi quattro punti):
+1. Almeno 100 parole (30 per una modifica)?
+2. In inglese?
+3. Niente frasi in negativo e niente lodi?
+4. Una modifica chiude dicendo cosa resta uguale?
+5. Comincia con il mezzo e lo stile? Ogni cosa ha la sua posizione? La luce ha una direzione? Materiali e colori sono detti? C'è un dettaglio imperfetto (per le foto)?
+
+Eccezione: nella rubrica `prompt`, per mostrare cosa produce **il prompt pubblicato così com'è**, si manda quel prompt con `--prompt-del-post` (lo strumento non controlla la lunghezza).
 
 ## Il giro: genera → valuta → migliora (massimo 2 giri)
 1. **Chiedi presto.** Nel modo `bozza`, chiedi le immagini appena sai cosa serve (`chiedi`), così il Mac lavora mentre scrivi i testi; poi `attendi`.
 2. **Due varianti** per ogni immagine importante (`--varianti 2`), una per le altre.
-3. **Guardale tutte** (Read sul JPG) e dai un voto da 1 a 5 su ognuno di questi punti:
+3. **Guardale tutte** (Read sul JPG), con il prompt accanto, e dai un voto da 1 a 5 su ognuno di questi punti:
    - fa vedere quello che serve alla slide (si capisce in un secondo, anche piccola nel riquadro);
    - niente difetti: mani e dita, oggetti fusi o doppi, scritte o lettere storte, facce strane;
    - nello stile del brand (colori, pulizia, niente giallo) e diversa dalle immagini dei post precedenti;
    - rispetta i limiti qui sopra (niente persone, prodotti o loghi reali).
 4. **Decidi:** voto più basso **4 o 5** → si usa. **3** → un giro di correzione. **1–2** → nuovo prompt.
-   - **Correzione** di un difetto o di un dettaglio: `--base immagini/uscite/<id>.jpg` e il prompt diventa un'istruzione che dice **solo cosa cambia** ed elenca **cosa resta fermo** (il modello tiene ferme le cose che nomini):
-     `Replace the bread roll on the plate with a flaky golden crescent-shaped croissant. Keep the cup, the table, the chairs, the street, the lighting and the composition exactly the same.`
-   - **Nuovo prompt** se è sbagliata la scena: più dettagli concreti, e un altro seme.
+   - **Correzione** di un difetto o di un dettaglio: `--base immagini/uscite/<id>.jpg` e un'istruzione di modifica scritta come dice "Le modifiche" qui sopra (una sola cosa per giro, chiusa da cosa resta uguale).
+   - **Nuovo prompt** se è sbagliata la scena: riscrivilo partendo da quello che non andava (più dettagli concreti sul punto sbagliato, posizioni più precise), e un altro seme.
 5. Dopo **2 giri** senza un 4, lascia perdere: oggetti 3D o schede di interfaccia, e scrivilo nelle note.
 6. Copia l'immagine scelta in `carousels/<slug>/media/` (con `--cartella` ci arriva già) e scrivi in `note.md` il prompt e il seme (sono nel JSON accanto al JPG): servono per rifarla uguale.
 

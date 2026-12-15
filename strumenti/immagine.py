@@ -12,9 +12,15 @@ Uso, dalla cartella del repository:
   python3 strumenti/immagine.py chiedi  ...stessi argomenti...   (solo la richiesta: stampa gli id e torna subito)
   python3 strumenti/immagine.py attendi <id> [<id> ...] [--cartella ...] [--max 540]
   python3 strumenti/immagine.py stato
+  python3 strumenti/immagine.py controlla --prompt-file prompt.txt [--modifica]   (controlla senza mandare)
 
 Con --base l'immagine non nasce da zero: il prompt diventa un'istruzione di modifica
-("Change only …, keep everything else exactly the same").
+("Replace …, keep … exactly the same").
+
+Il prompt si controlla prima di mandarlo (regole ufficiali di Black Forest Labs, routine/immagini-mac.md):
+in inglese, almeno 100 parole (30 per una modifica), niente frasi in negativo ("no text") e niente lodi
+("masterpiece", "8k"); una modifica chiude dicendo cosa resta uguale. Se non va, la richiesta non parte.
+--prompt-del-post salta il controllo della lunghezza: solo per mostrare cosa fa un prompt pubblicato così com'è.
 
 Esiti (codice di uscita):
   0  tutte pronte, scaricate nella --cartella (JPG + JSON con prompt e seme)
@@ -89,6 +95,42 @@ def elenco(repo, cartella):
     return [Path(x).name for x in r.stdout.split()] if r.returncode == 0 else []
 
 
+PAROLE_IT = ("il", "lo", "gli", "della", "delle", "dello", "dei", "con", "per", "che", "una", "uno",
+             "sono", "nel", "nella", "sul", "sulla", "del", "di", "come", "molto")
+PAROLE_EN = ("the", "of", "with", "on", "in", "and", "is", "at", "from", "by", "to", "its", "into", "over")
+NEGAZIONI = re.compile(r"\b(no|without|not|never|avoid(?:ing)?)\s+(any\s+)?(text|texts|lettering|letters?|words?|"
+                       r"logos?|watermarks?|captions?|labels?|people|persons?|humans?|blur|signs?|writing)\b", re.I)
+LODI = re.compile(r"\b(masterpiece|best quality|high quality|highly detailed|ultra[- ]?detailed|hyper[- ]?realistic|"
+                  r"[48]k|award[- ]winning|trending on \w+|stunning|breathtaking|beautiful|gorgeous|amazing)\b", re.I)
+
+
+def controlla_prompt(prompt, modifica, del_post=False):
+    """Restituisce l'elenco dei problemi (vuoto = va bene). Regole: routine/immagini-mac.md"""
+    problemi = []
+    parole = re.findall(r"[A-Za-zÀ-ÿ'’-]+", prompt)
+    minimo = 30 if modifica else 100
+    if not del_post and len(parole) < minimo:
+        problemi.append(f"troppo corto: {len(parole)} parole, ne servono almeno {minimo}. "
+                        "Descrivi mezzo e stile, inquadratura, soggetto con posizione e materiali, luce, colori, sfondo")
+    if len(parole) > 400:
+        problemi.append(f"troppo lungo: {len(parole)} parole (oltre 350 il modello comincia a ignorare dei pezzi)")
+    testo = " " + " ".join(w.lower() for w in parole) + " "
+    it = sum(testo.count(f" {w} ") for w in PAROLE_IT)
+    en = sum(testo.count(f" {w} ") for w in PAROLE_EN)
+    if it > en:
+        problemi.append("sembra scritto in italiano: il prompt va in inglese")
+    neg = sorted({m.group(0).lower() for m in NEGAZIONI.finditer(prompt)})
+    if neg and not del_post:
+        problemi.append("frasi in negativo (" + ", ".join(neg) + "): FLUX non le capisce, descrivi cosa c'è "
+                        "(es. 'blank unmarked pages', 'an empty street', 'a smooth plain wall')")
+    lodi = sorted({m.group(0).lower() for m in LODI.finditer(prompt)})
+    if lodi and not del_post:
+        problemi.append("parole di lode che il modello ignora (" + ", ".join(lodi) + "): mettici dettagli che si vedono")
+    if modifica and not re.search(r"\b(keep|keeping|unchanged|same|preserve|preserving|untouched)\b", prompt, re.I):
+        problemi.append("una modifica deve chiudere dicendo cosa resta uguale (es. 'Keep … exactly the same.')")
+    return problemi
+
+
 def pulito(testo):
     testo = re.sub(r"[^a-z0-9-]+", "-", testo.lower()).strip("-")
     return re.sub(r"-{2,}", "-", testo)[:60] or "immagine"
@@ -104,6 +146,13 @@ def chiedi(a):
         prompt = (a.prompt or "").strip()
     if not prompt:
         sys.exit("Serve il prompt (--prompt-file oppure --prompt)")
+    problemi = controlla_prompt(prompt, modifica=bool(a.base), del_post=a.prompt_del_post)
+    if problemi:
+        print("Prompt da sistemare, richiesta NON mandata:")
+        for x in problemi:
+            print(f"  - {x}")
+        print("Regole ed esempi: routine/immagini-mac.md, «Come si scrive il prompt».")
+        sys.exit(1)
     larg, alt = FORMATI[a.formato]
     if a.larghezza or a.altezza:
         larg, alt = a.larghezza or larg, a.altezza or alt
@@ -268,6 +317,8 @@ def main():
         s.add_argument("--passi", type=int, help="lascia vuoto: valgono quelli consigliati dal modello (16)")
         s.add_argument("--base", help="immagine da modificare: percorso su GitHub o file locale")
         s.add_argument("--forza", type=float, default=1.0, help="con --base: 1.0 per i modelli di modifica")
+        s.add_argument("--prompt-del-post", action="store_true",
+                       help="rubrica prompt: manda il prompt pubblicato così com'è (salta il controllo della lunghezza)")
 
     s = sub.add_parser("chiedi"); argomenti_richiesta(s)
     s = sub.add_parser("genera"); argomenti_richiesta(s)
@@ -278,6 +329,10 @@ def main():
     s.add_argument("--cartella", default="immagini/scaricate")
     s.add_argument("--max", type=int, default=540)
     sub.add_parser("stato")
+    s = sub.add_parser("controlla", help="controlla un prompt senza mandarlo")
+    s.add_argument("--prompt-file")
+    s.add_argument("--prompt")
+    s.add_argument("--modifica", action="store_true", help="è un'istruzione di modifica (con --base)")
 
     a = p.parse_args()
     if a.comando == "chiedi":
@@ -287,6 +342,14 @@ def main():
         sys.exit(attendi(ids, a.cartella, a.max))
     elif a.comando == "attendi":
         sys.exit(attendi(a.ids, a.cartella, a.max))
+    elif a.comando == "controlla":
+        testo = Path(a.prompt_file).read_text(encoding="utf-8") if a.prompt_file else (a.prompt or "")
+        problemi = controlla_prompt(testo.strip(), modifica=a.modifica)
+        n = len(re.findall(r"[A-Za-zÀ-ÿ'’-]+", testo))
+        print(f"{n} parole: " + ("va bene" if not problemi else "da sistemare"))
+        for x in problemi:
+            print(f"  - {x}")
+        sys.exit(1 if problemi else 0)
     else:
         stato(a)
 
