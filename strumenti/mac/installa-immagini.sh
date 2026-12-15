@@ -23,11 +23,17 @@ if ! command -v draw-things-cli >/dev/null 2>&1; then
 fi
 echo "✓ draw-things-cli $(draw-things-cli --version 2>/dev/null | head -1)"
 
-# 2. Il modello: prima cerca nella cartella del programma, poi in quella dell'app Draw Things
-cerca() {   # stampa il nome del file del modello FLUX.3 klein scaricato (prima l'8-bit, mai il Base)
-  draw-things-cli models list --downloaded-only 2>/dev/null | awk '{print $1}' \
-    | grep -iE 'flux[._-]?3' | grep -i 'klein' | grep -viE 'base|lora' \
-    | awk '{ n = tolower($0); p = (n ~ /q8|8bit|8_bit|8-bit/) ? 0 : (n ~ /f16|bf16|exact/) ? 1 : (n ~ /q[3-6]|[3-6]bit|[3-6]_bit/) ? 3 : 2; print p "\t" $0 }' \
+# 2. Il modello: prima cerca nella cartella del programma, poi in quella dell'app Draw Things.
+# «models list» ha una colonna yes/no (scaricato sì o no): si leggono le righe con «yes»
+# (provato il 15/12/2026: --downloaded-only non funziona con tutte le versioni del programma).
+scaricati() {   # nomi dei file dei modelli scaricati, uno per riga
+  draw-things-cli models list 2>/dev/null \
+    | grep -E '[[:space:]](official|community|custom|local|imported)[[:space:]]+yes([[:space:]]|$)' | awk '{print $1}'
+  draw-things-cli models list --downloaded-only 2>/dev/null | awk '$1 ~ /\.(ckpt|safetensors)$/ {print $1}'
+}
+cerca() {   # il modello FLUX.3 klein scaricato: prima l'8-bit (i8x, q8p), poi l'esatto, mai il Base
+  scaricati | sort -u | grep -iE 'flux[._-]?3' | grep -i 'klein' | grep -viE 'base|lora' \
+    | awk '{ n = tolower($0); p = (n ~ /i8x|q8|8bit|8_bit|8-bit/) ? 0 : (n ~ /f16|bf16|exact/) ? 1 : (n ~ /i4x|i6x|q[3-6]|[3-6]bit|[3-6]_bit/) ? 3 : 2; print p "\t" $0 }' \
     | sort | head -1 | cut -f2
 }
 CARTELLA_MODELLI=""
@@ -38,7 +44,8 @@ if [ -z "$MODELLO" ]; then
     MODELLO=$(DRAWTHINGS_MODELS_DIR="$CONTENITORE" cerca)
     [ -n "$MODELLO" ] && CARTELLA_MODELLI="$CONTENITORE"
   fi
-elif ! draw-things-cli models list --downloaded-only 2>/dev/null | grep -q "$MODELLO" && [ -d "$CONTENITORE" ]; then
+elif ! scaricati | grep -qxF "$MODELLO" && [ -d "$CONTENITORE" ] \
+     && DRAWTHINGS_MODELS_DIR="$CONTENITORE" scaricati | grep -qxF "$MODELLO"; then
   CARTELLA_MODELLI="$CONTENITORE"
 fi
 if [ -z "$MODELLO" ]; then
