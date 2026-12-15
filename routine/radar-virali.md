@@ -53,10 +53,14 @@ Non basta mandare il testo in una chat: così il radar gira una volta sola. Va c
 1. https://claude.ai/code/routines → **New task** (o **New**). Se chiede «Local» o «Cloud», scegli **Cloud**; se chiede, **Set up manually**.
 2. **Name**: `Scopri AI · Radar`.
 3. **Instructions** (o **Prompt**): il testo qui sotto.
-4. **Trigger** → **Schedule** → ogni giorno alle **13:07**; con il **+** in fondo alla riga aggiungi **19:07** e **23:07**. Qualche minuto dopo l'ora tonda, perché la documentazione dice che le partenze all'ora esatta possono tardare. Se non lascia aggiungere altri orari, si crea la stessa routine tre volte, una per orario.
+4. **Trigger** → **Schedule** → ogni giorno alle **13:07** (qualche minuto dopo l'ora tonda: le partenze all'ora esatta possono tardare). Il **+** aggiunge solo altri tipi di avvio, non altri orari: gli altri due orari si mettono dopo, al punto 8.
 5. **Repository**: `Totti00/scopri__ai`.
 6. **Cloud environment**: lo stesso della routine «Scopri AI · Ricerca notizie».
 7. **Create**, poi **Run now** per provarla subito (se non trova niente non scrive: il giro si vede nella **History**).
+8. **Tre orari in una routine:** apri la routine → menu accanto al nome → **Edit** → nello **Schedule** scegli **Custom**.
+   - Se la riga comincia con `CRON_TZ=Europe/Rome`, cambia solo le ore: `CRON_TZ=Europe/Rome 7 13,19,23 * * *`.
+   - Se ci sono solo cinque campi (ore in UTC), prova prima `CRON_TZ=Europe/Rome 7 13,19,23 * * *`; se non lo accetta, scrivi `7 12,18,22 * * *` (13:07, 19:07, 23:07 con l'ora solare) e dal 28/03/2027, con l'ora legale, cambialo in `7 11,17,21 * * *`.
+   - Salva con **Save changes** e controlla che il prossimo giro mostrato sia giusto. Se proprio non va, si crea la routine tre volte, una per orario.
 
 Testo:
 ```
