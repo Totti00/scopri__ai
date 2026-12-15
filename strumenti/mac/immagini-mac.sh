@@ -10,10 +10,15 @@
 #
 # Come il radar, usa la copia del repository che il proprietario ha già senza toccarla:
 # lavora in una cartella temporanea presa da origin/main (git worktree), poi la cancella.
+# Le impostazioni di generazione stanno in strumenti/mac/impostazioni-immagini.json (16 passi, CFG 1,
+# DDIM Trailing = sampler 16, shift 16, come nell'app): il programma da riga di comando non le trova nel
+# catalogo della community e senza quel file fa solo rumore (provato il 15/12/2026).
+# Si aggiorna da solo: se su GitHub c'è una versione nuova di questo file, usa quella (niente git pull a mano).
 # Lo fa partire launchd ogni minuto (strumenti/mac/installa-immagini.sh). Se non c'è niente da fare
 # esce subito e non scrive niente nel diario. A mano:
 #     bash ~/Desktop/Claude/scopri__ai/strumenti/mac/immagini-mac.sh
 set -u
+SE_STESSO="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
 REPO="${SCOPRI_REPO:-$(cd "$(dirname "$0")/../.." && pwd)}"
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 
@@ -44,6 +49,17 @@ trap pulisci EXIT
 cd "$REPO" || { echo "Repository non trovato in $REPO"; exit 1; }
 # Niente rete: si riprova al prossimo minuto, senza riempire il diario
 git fetch -q origin main 2>/dev/null || exit 0
+
+# Versione nuova su GitHub? Si usa quella (una volta sola per giro)
+if [ -z "${SCOPRI_AGGIORNATO:-}" ]; then
+  NUOVO="${TMPDIR:-/tmp}/scopri-immagini-nuovo.sh"
+  if git show origin/main:strumenti/mac/immagini-mac.sh > "$NUOVO" 2>/dev/null && [ -s "$NUOVO" ] && ! cmp -s "$NUOVO" "$SE_STESSO"; then
+    rmdir "$BLOCCO" 2>/dev/null
+    trap - EXIT
+    SCOPRI_AGGIORNATO=1 SCOPRI_REPO="$REPO" exec /bin/bash "$NUOVO"
+  fi
+fi
+
 RICHIESTE=$(git ls-tree --name-only origin/main immagini/richieste/ 2>/dev/null | grep '\.json$')
 [ -n "$RICHIESTE" ] || exit 0
 
@@ -112,10 +128,11 @@ def numero(k, base, minimo, massimo):
         v = base
     v = max(minimo, min(massimo, v))
     return v - v % 64 if k in ("larghezza", "altezza") else v
+misure = "larghezza" in d or "altezza" in d or not d.get("base")
 out = {
     "PROMPT": str(d.get("prompt", "")).strip(),
-    "LARG": numero("larghezza", 768, 256, 2048),
-    "ALT": numero("altezza", 1024, 256, 2048),
+    "LARG": numero("larghezza", 768, 256, 2048) if misure else "",
+    "ALT": numero("altezza", 1024, 256, 2048) if misure else "",
     "SEME": d.get("seed") if isinstance(d.get("seed"), int) else "",
     "PASSI": numero("passi", 0, 0, 50) if d.get("passi") else "",
     "BASE": str(d.get("base") or ""),
@@ -134,12 +151,25 @@ PY
   [ -n "$SEME" ] || SEME=$(( (RANDOM << 15 | RANDOM) % 2147483647 ))
 
   printf '%s' "$PROMPT" > "$PEZZI/$ID.txt"
-  ARGS=(generate --model "$MODELLO" --prompt-file "$PEZZI/$ID.txt" --width "$LARG" --height "$ALT"
+  ARGS=(generate --model "$MODELLO" --prompt-file "$PEZZI/$ID.txt"
         --seed "$SEME" --no-download-missing --disable-preview --output "$PEZZI/$ID.png")
+  [ -f "$LAVORO/strumenti/mac/impostazioni-immagini.json" ] && ARGS+=(--config-file "$LAVORO/strumenti/mac/impostazioni-immagini.json")
+  [ -n "$LARG" ] && ARGS+=(--width "$LARG" --height "$ALT")
   [ -n "$PASSI" ] && ARGS+=(--steps "$PASSI")
-  [ -n "$BASE" ] && ARGS+=(--image "$LAVORO/$BASE" --strength "$FORZA")
+  MISURE="${LARG}×${ALT}"
+  if [ -n "$BASE" ]; then
+    # Immagine di partenza: al massimo 1280 px per lato (una foto grande farebbe un'immagine enorme e lentissima)
+    PARTENZA="$LAVORO/$BASE"
+    LATO=$(sips -g pixelWidth -g pixelHeight "$PARTENZA" 2>/dev/null | awk '/pixel(Width|Height)/ {if ($2 > m) m = $2} END {print m + 0}')
+    if [ "${LATO:-0}" -gt 1280 ]; then
+      PARTENZA="$PEZZI/base-$ID.png"
+      sips -s format png -Z 1280 "$LAVORO/$BASE" --out "$PARTENZA" >/dev/null 2>&1 || PARTENZA="$LAVORO/$BASE"
+    fi
+    ARGS+=(--image "$PARTENZA" --strength "$FORZA")
+    [ -n "$LARG" ] || MISURE="misure dell'originale"
+  fi
 
-  echo "  → $ID (${LARG}×${ALT}, seme $SEME${BASE:+, modifica di $BASE})"
+  echo "  → $ID ($MISURE, seme $SEME${BASE:+, modifica di $BASE})"
   INIZIO=$(date +%s)
   draw-things-cli "${ARGS[@]}" > "$PEZZI/$ID.log" 2>&1 &
   PID=$!
@@ -163,12 +193,14 @@ PY
 
   sips -s format jpeg -s formatOptions 92 "$PNG" --out "immagini/uscite/$ID.jpg" >/dev/null 2>&1 \
     || { errore "$ID" "conversione in JPG non riuscita"; continue; }
+  LARG=$(sips -g pixelWidth "$PNG" 2>/dev/null | awk '/pixelWidth/ {print $2}')
+  ALT=$(sips -g pixelHeight "$PNG" 2>/dev/null | awk '/pixelHeight/ {print $2}')
   python3 - "$F" "immagini/uscite/$ID.json" "$MODELLO" "$SEME" "$SECONDI" "$LARG" "$ALT" <<'PY'
 import json, sys, time
 richiesta = json.load(open(sys.argv[1], encoding="utf-8"))
 richiesta.update({
     "modello": sys.argv[3], "seed": int(sys.argv[4]), "secondi": int(sys.argv[5]),
-    "larghezza": int(sys.argv[6]), "altezza": int(sys.argv[7]),
+    "larghezza": int(sys.argv[6] or 0), "altezza": int(sys.argv[7] or 0),
     "fatta": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
 })
 json.dump(richiesta, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=2)

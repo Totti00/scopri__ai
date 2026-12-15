@@ -153,10 +153,13 @@ def chiedi(a):
             print(f"  - {x}")
         print("Regole ed esempi: routine/immagini-mac.md, «Come si scrive il prompt».")
         sys.exit(1)
-    larg, alt = FORMATI[a.formato]
+    # Con --base e senza misure, Draw Things tiene quelle dell'immagine di partenza: se le misure non hanno
+    # le stesse proporzioni, la userebbe solo come ispirazione invece di modificarla
+    misure = not a.base or a.formato or a.larghezza or a.altezza
+    larg, alt = FORMATI[a.formato or "verticale"]
     if a.larghezza or a.altezza:
         larg, alt = a.larghezza or larg, a.altezza or alt
-    if larg % 64 or alt % 64:
+    if misure and (larg % 64 or alt % 64):
         sys.exit("Larghezza e altezza devono essere multipli di 64")
     if not aggiorna(repo):
         sys.exit("GitHub non risponde: richiesta non salvata")
@@ -177,10 +180,10 @@ def chiedi(a):
 
     richieste = {}
     for k, i in enumerate(ids):
-        r = {
-            "id": i, "prompt": prompt, "larghezza": larg, "altezza": alt,
-            "creata": int(time.time()), "creata_alle": ora.isoformat(timespec="seconds"),
-        }
+        r = {"id": i, "prompt": prompt}
+        if misure:
+            r.update({"larghezza": larg, "altezza": alt})
+        r.update({"creata": int(time.time()), "creata_alle": ora.isoformat(timespec="seconds")})
         if a.seed is not None:
             r["seed"] = a.seed + k
         if a.passi:
@@ -219,7 +222,8 @@ def chiedi(a):
         git("worktree", "prune", cwd=repo, check=False)
         shutil.rmtree(lavoro, ignore_errors=True)
     aggiorna(repo)
-    print(f"Richiesta salvata: {len(ids)} immagin{'e' if len(ids) == 1 else 'i'} {larg}×{alt}"
+    print(f"Richiesta salvata: {len(ids)} immagin{'e' if len(ids) == 1 else 'i'} "
+          + (f"{larg}×{alt}" if misure else "con le misure dell'originale")
           + (f", modifica di {base_repo}" if base_repo else ""))
     for i in ids:
         print(f"ID {i}")
@@ -309,7 +313,7 @@ def main():
         s.add_argument("--nome", required=True, help="di solito <slug>-<cosa>, es. 2026-12-18-prompt-ufficio-copertina")
         s.add_argument("--prompt-file")
         s.add_argument("--prompt")
-        s.add_argument("--formato", choices=FORMATI, default="verticale")
+        s.add_argument("--formato", choices=FORMATI, help="predefinito: verticale; con --base, le misure dell'originale")
         s.add_argument("--larghezza", type=int)
         s.add_argument("--altezza", type=int)
         s.add_argument("--varianti", type=int, default=1, choices=range(1, 5), metavar="1-4")

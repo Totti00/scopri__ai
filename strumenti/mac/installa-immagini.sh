@@ -68,6 +68,7 @@ echo "… immagine di prova (la prima volta ci mette un po': carica il modello)"
 INIZIO=$(date +%s)
 [ -n "$CARTELLA_MODELLI" ] && export DRAWTHINGS_MODELS_DIR="$CARTELLA_MODELLI"
 draw-things-cli generate --model "$MODELLO" --width 768 --height 1024 --seed 42 \
+  --config-file "$REPO/strumenti/mac/impostazioni-immagini.json" \
   --no-download-missing --disable-preview --output "$PROVA" \
   --prompt "Studio product photograph, shot on a 70mm lens at eye level, vertical composition. In the center of the frame stands a sculpture of a classic lightbulb made of clear glass and polished chrome, about the size of a hand, resting upright on a low square plinth of brushed dark steel. Inside the glass, a thin coiled filament glows a soft electric cobalt blue, and the chrome screw base reflects a stretched strip of white light. A small chip on the front edge of the plinth catches a highlight. A narrow cool white key light comes from the upper left and draws a crisp highlight along the curve of the glass, while a cobalt blue rim light from behind on the right outlines the bulb and casts a faint blue glow on the plinth. Long soft shadows fall toward the lower right. The plinth and the surfaces are plain and unmarked. The background is a smooth seamless gradient from deep navy at the top to near black at the bottom." \
   > "${TMPDIR:-/tmp}/scopri-prova-immagine.log" 2>&1

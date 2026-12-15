@@ -102,6 +102,7 @@ python3 strumenti/immagine.py genera --nome <slug>-copertina-v2 --base immagini/
 python3 strumenti/immagine.py stato      # cosa c'è in coda e in lavorazione
 ```
 Formati (`--formato`): `verticale` 768×1024 (3:4, il solito per i riquadri delle slide), `post` 1024×1280 (4:5), `quadrato` 1024×1024, `orizzontale` 1024×768, `storia` 768×1344.
+**Con `--base` non mettere il formato**: l'immagine nuova tiene le misure di quella di partenza (al massimo 1280 px per lato). Se le proporzioni fossero diverse, Draw Things userebbe la foto solo come ispirazione invece di modificarla.
 
 **Esiti:** `0` pronte · `3` il Mac ci sta ancora lavorando, rilancia `attendi` con gli stessi id · `2` **il Mac non risponde** (spento, addormentato, senza rete): vai avanti senza (oggetti 3D o schede) e scrivilo al proprietario nel messaggio della fermata · `1` errore, il motivo è scritto (per esempio Draw Things da sistemare sul Mac): stessa cosa, avanti senza e diglielo.
 
@@ -121,10 +122,15 @@ Nel Terminale (Cmd+Spazio, «Terminale»), una riga alla volta.
    bash strumenti/mac/installa-immagini.sh
    ```
    Controlla il programma e il modello, fa un'**immagine di prova** e te la apre, poi fa partire la fabbrica ogni minuto. Deve finire con «✅ Fabbrica di immagini installata».
+   **Dopo, si aggiorna da sola:** a ogni giro guarda se su GitHub c'è una versione nuova di `immagini-mac.sh` e usa quella, quindi non serve più il `git pull` a mano per la fabbrica.
 4. Il Mac deve restare acceso e sveglio come per il radar (`radar-mac.md`, passi 4–6: permesso per la Scrivania a `/bin/bash`, accensione alle 6:55, corrente e coperchio aperto). Se il radar funziona, è già tutto a posto.
+
+## Impostazioni di generazione
+Stanno in `strumenti/mac/impostazioni-immagini.json`: 16 passi, CFG 1, campionatore DDIM Trailing (`"sampler": 16`), shift 16, le stesse dell'app Draw Things per FLUX.3 [klein] distillato. **Servono:** il programma da riga di comando non trova questo modello nel catalogo delle impostazioni consigliate e, senza il file, genera solo rumore colorato (provato il 15/12/2026). Si cambiano lì, su GitHub: il Mac le legge ogni volta dall'ultima versione.
 
 ## Se qualcosa non va
 - **Diario:** `~/Library/Logs/scopri-immagini.log` (si apre con `open ~/Library/Logs/scopri-immagini.log`). Scrive solo quando c'è da lavorare.
+- **Immagine fatta solo di rumore colorato:** Draw Things non ha usato le impostazioni giuste. Controlla che `strumenti/mac/impostazioni-immagini.json` ci sia e sia quello descritto qui sopra.
 - **«modello non impostato» o «Draw Things non ha prodotto l'immagine»:** rilancia `bash strumenti/mac/installa-immagini.sh` e guarda cosa dice. Per usare un'altra versione del modello: `MODELLO=<nome del file> bash strumenti/mac/installa-immagini.sh` (i nomi con `draw-things-cli models list | grep -i klein`).
 - **Lentezza:** mentre la fabbrica lavora, meglio non generare anche a mano nell'app Draw Things (due modelli insieme riempiono i 24 GB).
 - **Richieste vecchie:** se il Mac resta spento più di 3 ore, al risveglio le richieste rimaste vengono scartate (finiscono in errore "scaduta"), così non lavora per niente.
