@@ -102,8 +102,32 @@ def maschera(W, H, x, y, w, h):
             f'<div id="finestra" class="abs" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"></div>')
 
 
+SEGUI_TESTO = "Ogni giorno l'AI che funziona davvero"
+
+
+def invito_segui(r, sotto):
+    """Invito a seguire la pagina nella parte scura sotto il video del Reel (15/12/2026).
+    Sta subito sotto il video (zona che Instagram non copre) e lontano dalle icone a destra.
+    "segui": "pulsante" (pillola blu centrata), "testo" (frase centrata), "sinistra" (allineata al testo), false = niente."""
+    stile = r.get("segui", "pulsante")
+    if not stile:
+        return ""
+    y = sotto + 56
+    if stile == "pulsante":
+        return (f'<div class="abs" style="left:0;top:{y}px;width:1080px;display:flex;flex-direction:column;align-items:center;gap:18px">'
+                f'<div style="display:flex;align-items:center;gap:14px;background:#2340FF;color:#fff;border-radius:999px;'
+                f'padding:20px 44px 22px;font:700 44px Google Sans Flex;box-shadow:0 0 40px rgba(35,64,255,.45)">'
+                f'<span style="font-weight:800;font-size:50px;line-height:1">+</span>Segui Scopri AI</div>'
+                f'<div style="font:500 32px Google Sans Flex;color:{GRIGIO}">{html.escape(r.get("segui_sotto", SEGUI_TESTO))}</div></div>')
+    if stile == "testo":
+        return (f'<div class="abs" style="left:110px;top:{y}px;width:860px;text-align:center;font:600 46px/1.25 Google Sans Flex;color:#fff">'
+                f'{marca(r.get("segui_frase", "Vuoi altre novità così? *Segui Scopri AI*"))}</div>')
+    return (f'<div class="abs" style="left:60px;top:{y}px;width:860px;font:500 42px/1.27 Google Sans Flex;color:#fff">'
+            f'{marca(r.get("segui_frase", "🔔 Segui *@scopri__ai*: ogni giorno l'AI che funziona davvero"))}</div>')
+
+
 def pagina_reel(r, alto):
-    return documento(1080, 1920, maschera(1080, 1920, 0, 690, 1080, alto) +
+    return documento(1080, 1920, maschera(1080, 1920, 0, 690, 1080, alto) + invito_segui(r, 690 + alto) +
                      f'<div class="abs" style="left:60px;top:300px">{testa(104, 40, 34, 22)}</div>' +
                      (f'<div class="abs" data-max="3" data-nome="testo del Reel" style="left:60px;top:440px;width:960px;'
                       f'font:500 48px/1.27 Google Sans Flex;color:#fff;letter-spacing:-0.3px">{marca(r["testo"])}</div>' if r.get("testo") else ""))
