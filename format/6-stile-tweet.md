@@ -19,6 +19,7 @@ Il formato del JSON è in cima a `strumenti/tweet.py`. Escono gli stessi file de
 - Fondo nero `#000000`, font **Google Sans Flex** (dal 23/10/2026, come in tutti i post; prima Inter).
 - In alto il "profilo": la **foto profilo vera** (`brand/logo/ufficiale/foto-profilo.png`), "Scopri AI" Google Sans Flex Bold bianco, "@scopri__ai" Google Sans Flex Regular `#71767B`. Niente spunta blu.
 - Accento **`#8FA3FF` in grassetto** solo su 1–2 parole chiave (`*così*` nel JSON). Su nero puro si vede bene: qui resta il lilla, non il riquadro blu dei caroselli.
+- **Evidenziato come testo selezionato** (deciso il 16/12/2026, idea presa da un formato visto su Instagram e rifatta coi nostri colori): `==così==` nel JSON → parole in grassetto bianco su un riquadro `#8FA3FF` trasparente al 40%, con due barrette `#8FA3FF` ai lati. Si usa al posto dell'accento, non insieme: una sola evidenziazione per testo.
 - Foto e video veri, **sempre a colori**. Le slide sono senza audio (la musica la mette il proprietario); **il Reel tiene l'audio originale del video** (22/10/2026, ribadito dal proprietario il 15/12/2026: se il video ufficiale ha l'audio, va scaricato con l'audio).
 
 ## 1) Reel 1080×1920

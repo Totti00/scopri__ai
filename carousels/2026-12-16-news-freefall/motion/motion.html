@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<!-- Motion graphics del Reel Freefall (16/12/2026). Finestra del video dello stile tweet: 1080×608.
+     Il tempo lo decide window.render(t): render.cjs lo chiama per ogni fotogramma (30 fps).
+     I segnaposto {{...}} li riempie build.py. -->
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700;800;900&amp;display=block" rel="stylesheet">
+<style>
+  html,body{margin:0;width:1080px;height:608px;overflow:hidden;background:#000;-webkit-font-smoothing:antialiased}
+  *{box-sizing:border-box}
+  #scena{position:relative;width:1080px;height:608px;overflow:hidden;font-family:'Google Sans Flex',sans-serif;color:#fff}
+  .abs{position:absolute}
+  .hl{color:#8FA3FF;font-weight:700}
+  #alone{left:0;top:0;width:1080px;height:608px;
+    background:radial-gradient(520px 300px at var(--gx,50%) var(--gy,55%),rgba(35,64,255,.30),rgba(35,64,255,0) 70%)}
+  /* 1 · Skydive */
+  #s1{left:110px;top:94px;width:860px;height:420px;border-radius:36px;background:linear-gradient(160deg,#111735,#090C1C);
+    border:2px solid rgba(143,163,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+  #s1 .titolo{display:flex;align-items:center;gap:26px;font:800 96px/1 'Google Sans Flex';letter-spacing:-2px}
+  #s1 .titolo svg{width:86px;height:86px}
+  #s1 .riga{font:500 42px/1.2 'Google Sans Flex';color:rgba(255,255,255,.92)}
+  #s1 .di{font:600 30px/1 'Google Sans Flex';color:#9AA0A6;letter-spacing:4px;text-transform:uppercase;margin-bottom:-8px}
+  #onde{display:flex;align-items:center;gap:9px;height:56px}
+  #onde i{display:block;width:10px;border-radius:5px;background:#8FA3FF}
+  /* 2 · il rifacimento */
+  .frase{left:0;width:1080px;text-align:center}
+  #s2a,#s2b{font:700 60px/1.15 'Google Sans Flex';letter-spacing:-0.5px}
+  #s2a{top:150px} #s2b{top:236px}
+  #s2c{top:362px;font:500 40px/1.2 'Google Sans Flex';color:#9AA0A6}
+  /* 3 · il video del creatore */
+  #s3{left:252px;top:16px;width:576px;height:576px;border-radius:28px;overflow:hidden;
+    box-shadow:0 0 0 2px rgba(255,255,255,.16),0 20px 80px rgba(35,64,255,.45)}
+  #s3 img{position:absolute;left:0;top:0;width:576px;height:576px;display:none}
+  .lato{top:250px;width:220px;font:800 40px/1.15 'Google Sans Flex';color:#8FA3FF}
+  #s3l{left:16px;text-align:center} #s3r{left:844px;text-align:center}
+  /* 4 · tre card */
+  .card{left:60px;width:960px;height:158px;display:flex;align-items:center;gap:30px;padding:0 30px;border-radius:30px;
+    background:linear-gradient(160deg,#111735,#0A0D1F);border:2px solid rgba(143,163,255,.22)}
+  .card .tile{flex:none;width:96px;height:96px;border-radius:24px;background:#2340FF;display:flex;align-items:center;justify-content:center;
+    font:800 40px/1 'Google Sans Flex';color:#fff}
+  .card .testi{display:flex;flex-direction:column;gap:8px}
+  .card .su{font:700 44px/1.1 'Google Sans Flex';letter-spacing:-0.3px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .card .giu{font:500 30px/1.15 'Google Sans Flex';color:#9AA0A6;white-space:nowrap}
+  .card .su svg{width:36px;height:36px;flex:none}
+  #c3 .su{font-size:40px}
+  #c1{top:30px} #c2{top:225px} #c3{top:420px}
+  /* 5 · chiusura */
+  #s5logo{left:250px;top:150px;width:580px}
+  #s5a{top:330px;font:700 46px/1.2 'Google Sans Flex';display:flex;justify-content:center;align-items:center;gap:14px}
+  #s5a svg{width:40px;height:40px;margin:-6px -6px 0 0}
+  #s5b{top:404px;font:500 32px/1.2 'Google Sans Flex';color:#9AA0A6}
+</style></head>
+<body><div id="scena">
+  <div id="alone" class="abs"></div>
+
+  <div id="s1" class="abs">
+    <div class="di">OpenAI</div>
+    <div class="titolo"><svg fill="#ffffff" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title hidden>OpenAI</title><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><span>Skydive</span></div>
+    <div class="riga">Gli parli e <span class="hl">usa il Mac</span> al posto tuo</div>
+    <div id="onde"></div>
+  </div>
+
+  <div id="s2a" class="abs frase">Un programmatore l'ha rifatto…</div>
+  <div id="s2b" class="abs frase">…usando proprio <span class="hl">Skydive</span></div>
+  <div id="s2c" class="abs frase">«In 30 minuti», racconta lui</div>
+
+  <div id="s3" class="abs"><img src="gif/001.png"><img src="gif/002.png"><img src="gif/003.png"><img src="gif/004.png"><img src="gif/005.png"><img src="gif/006.png"><img src="gif/007.png"><img src="gif/008.png"><img src="gif/009.png"><img src="gif/010.png"><img src="gif/011.png"><img src="gif/012.png"><img src="gif/013.png"><img src="gif/014.png"><img src="gif/015.png"><img src="gif/016.png"><img src="gif/017.png"><img src="gif/018.png"><img src="gif/019.png"><img src="gif/020.png"><img src="gif/021.png"><img src="gif/022.png"><img src="gif/023.png"><img src="gif/024.png"><img src="gif/025.png"><img src="gif/026.png"><img src="gif/027.png"><img src="gif/028.png"><img src="gif/029.png"><img src="gif/030.png"><img src="gif/031.png"><img src="gif/032.png"><img src="gif/033.png"><img src="gif/034.png"><img src="gif/035.png"><img src="gif/036.png"><img src="gif/037.png"><img src="gif/038.png"><img src="gif/039.png"><img src="gif/040.png"><img src="gif/041.png"><img src="gif/042.png"><img src="gif/043.png"><img src="gif/044.png"><img src="gif/045.png"><img src="gif/046.png"><img src="gif/047.png"><img src="gif/048.png"><img src="gif/049.png"><img src="gif/050.png"><img src="gif/051.png"><img src="gif/052.png"><img src="gif/053.png"><img src="gif/054.png"><img src="gif/055.png"><img src="gif/056.png"><img src="gif/057.png"><img src="gif/058.png"><img src="gif/059.png"><img src="gif/060.png"><img src="gif/061.png"><img src="gif/062.png"><img src="gif/063.png"><img src="gif/064.png"><img src="gif/065.png"><img src="gif/066.png"><img src="gif/067.png"><img src="gif/068.png"><img src="gif/069.png"><img src="gif/070.png"><img src="gif/071.png"><img src="gif/072.png"><img src="gif/073.png"><img src="gif/074.png"><img src="gif/075.png"><img src="gif/076.png"><img src="gif/077.png"><img src="gif/078.png"><img src="gif/079.png"><img src="gif/080.png"><img src="gif/081.png"><img src="gif/082.png"><img src="gif/083.png"><img src="gif/084.png"><img src="gif/085.png"><img src="gif/086.png"><img src="gif/087.png"><img src="gif/088.png"><img src="gif/089.png"><img src="gif/090.png"><img src="gif/091.png"><img src="gif/092.png"><img src="gif/093.png"><img src="gif/094.png"><img src="gif/095.png"><img src="gif/096.png"><img src="gif/097.png"><img src="gif/098.png"><img src="gif/099.png"><img src="gif/100.png"><img src="gif/101.png"><img src="gif/102.png"><img src="gif/103.png"><img src="gif/104.png"><img src="gif/105.png"><img src="gif/106.png"><img src="gif/107.png"><img src="gif/108.png"><img src="gif/109.png"><img src="gif/110.png"><img src="gif/111.png"><img src="gif/112.png"><img src="gif/113.png"></div>
+  <div id="s3l" class="abs lato">Tu<br>parli…</div>
+  <div id="s3r" class="abs lato">…e lui<br>clicca</div>
+
+  <div id="c1" class="abs card"><div class="tile">&lt;/&gt;</div><div class="testi">
+    <div class="su"><span>Gratis e <span class="hl">open source</span></span></div>
+    <div class="giu">Codice aperto: chiunque può vederlo e usarlo</div></div></div>
+  <div id="c2" class="abs card"><div class="tile">★</div><div class="testi">
+    <div class="su"><span><span class="hl" id="conta">14 mila</span> stelle su GitHub</span></div>
+    <div class="giu">I "mi piace" dei programmatori, in meno di 2 giorni</div></div></div>
+  <div id="c3" class="abs card"><div class="tile">AI</div><div class="testi">
+    <div class="su">Con <svg fill="#ffffff" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title hidden>OpenAI</title><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>ChatGPT, <svg fill="#D97757" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title hidden>Claude</title><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude o <svg fill="#8FA3FF" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title hidden>Google Gemini</title><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg>Gemini</div>
+    <div class="giu">oppure con un'AI che gira sul tuo Mac</div></div></div>
+
+  <img id="s5logo" class="abs" src="assets/freefall-logo.png">
+  <div id="s5a" class="abs frase">Gratis · solo <svg fill="#ffffff" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title hidden>Apple</title><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Mac con chip Apple</div>
+  <div id="s5b" class="abs frase">M1 o successivi, macOS 14 o più recente</div>
+</div>
+<script>
+const N_GIF = 113, FPS_GIF = 15;
+// Scaletta (secondi)
+const T = {s1: [0, 2.8], s2: [2.8, 5.0], s3: [5.0, 5.0 + N_GIF / FPS_GIF], s4: [12.6, 17.6], s5: [17.6, 20.0]};
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+const eOut = x => 1 - Math.pow(1 - x, 3);
+const eInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eBack = x => { const c = 1.5; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function stile(el, o, x = 0, y = 0, s = 1) {
+  el.style.opacity = o; el.style.visibility = o <= 0.001 ? 'hidden' : 'visible';
+  el.style.transform = `translate(${x}px,${y}px) scale(${s})`;
+}
+// entra (da a, per d secondi) ed esce (da b, per d2 secondi)
+function inOut(t, a, d, b, d2) { return Math.min(eOut(lin(t, a, a + d)), 1 - eInOut(lin(t, b, b + d2))); }
+
+const onde = $('onde');
+for (let i = 0; i < 15; i++) onde.appendChild(document.createElement('i'));
+const gif = [...document.querySelectorAll('#s3 img')];
+
+window.render = function (t) {
+  // alone blu che si muove piano
+  $('alone').style.setProperty('--gx', (50 + 12 * Math.sin(t * 0.5)) + '%');
+  $('alone').style.setProperty('--gy', (55 + 8 * Math.cos(t * 0.4)) + '%');
+
+  // 1 · Skydive: già visibile al primo fotogramma, si assesta e poi esce a sinistra
+  {
+    const a = eOut(lin(t, 0, 0.6)), u = eInOut(lin(t, 2.55, 2.95));
+    stile($('s1'), 1 - u, -320 * u, 18 * (1 - a), (0.96 + 0.04 * a) * (1 - 0.15 * u));
+    [...onde.children].forEach((b, i) => {
+      const h = 12 + 44 * Math.abs(Math.sin(t * 5.2 + i * 0.7) * Math.sin(t * 2.3 + i * 1.3));
+      b.style.height = h.toFixed(1) + 'px';
+    });
+  }
+  // 2 · il rifacimento
+  {
+    const fine = 4.75;
+    [['s2a', 2.85], ['s2b', 3.35], ['s2c', 3.9]].forEach(([id, a]) => {
+      const o = inOut(t, a, 0.45, fine, 0.35);
+      const y = 36 * (1 - eOut(lin(t, a, a + 0.45))) - 30 * eInOut(lin(t, fine, fine + 0.35));
+      stile($(id), o, 0, y);
+    });
+  }
+  // 3 · il video del creatore, intero, dentro il riquadro
+  {
+    const [a, b] = T.s3, g = t - a;
+    const o = inOut(t, a - 0.05, 0.4, b - 0.3, 0.3);
+    const s = 0.86 + 0.14 * eBack(lin(t, a - 0.05, a + 0.5)) - 0.06 * eInOut(lin(t, b - 0.3, b));
+    stile($('s3'), o, 0, 0, s);
+    const k = clamp(Math.floor(g * FPS_GIF), 0, N_GIF - 1);
+    gif.forEach((im, i) => im.style.display = i === k ? 'block' : 'none');
+    // traduzione di "You talk." / "It clicks." ai lati
+    stile($('s3l'), inOut(t, a + 0.4, 0.35, a + 2.25, 0.3), -20 * (1 - eOut(lin(t, a + 0.4, a + 0.75))));
+    stile($('s3r'), inOut(t, a + 2.5, 0.35, a + 4.75, 0.3), 20 * (1 - eOut(lin(t, a + 2.5, a + 2.85))));
+  }
+  // 4 · tre card in sequenza (restano tutte e tre)
+  {
+    const fine = 17.3;
+    [['c1', 12.75], ['c2', 14.0], ['c3', 15.25]].forEach(([id, a]) => {
+      const p = eOut(lin(t, a, a + 0.5));
+      stile($(id), inOut(t, a, 0.5, fine, 0.3), 70 * (1 - p), 0, 1 - 0.04 * eInOut(lin(t, fine, fine + 0.3)));
+    });
+    const n = Math.round(14 * eOut(lin(t, 14.15, 15.15)));
+    $('conta').textContent = n + ' mila';
+  }
+  // 5 · chiusura: il logo "cade" dall'alto (freefall) e si ferma
+  {
+    const a = T.s5[0];
+    const p = lin(t, a, a + 0.7);
+    stile($('s5logo'), eOut(lin(t, a, a + 0.3)), 0, -140 * (1 - eBack(p)));
+    stile($('s5a'), eOut(lin(t, a + 0.45, a + 0.85)), 0, 24 * (1 - eOut(lin(t, a + 0.45, a + 0.85))));
+    stile($('s5b'), eOut(lin(t, a + 0.75, a + 1.15)), 0, 24 * (1 - eOut(lin(t, a + 0.75, a + 1.15))));
+  }
+};
+window.DURATA = T.s5[1];
+window.render(0);
+</script>
+</body></html>

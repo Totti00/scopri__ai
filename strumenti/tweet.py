@@ -34,7 +34,7 @@ Escono:
   reel      → <cartella>/reel.mp4 (+ reel-completo.mp4 se tagliato) e reel-copertina.jpg; con --anteprima reel-anteprima.png
   carosello → <cartella>/exports/slide-01.png … (le slide con un video anche slide-NN.mp4 e, se tagliato, slide-NN-completo.mp4)
               e exports/contact-sheet.jpg
-Regole del disegno (format/6-stile-tweet.md): accento #8FA3FF in grassetto solo su 1–2 parole (*così*); titolo della
+Regole del disegno (format/6-stile-tweet.md): accento #8FA3FF in grassetto solo su 1–2 parole (*così*), oppure parole evidenziate come testo selezionato (==così==, 16/12/2026); titolo della
 copertina in MAIUSCOLO, al massimo 3 righe; testo del Reel al massimo 3 righe; testo della slide al massimo 4 righe.
 Se un testo è troppo lungo il programma si ferma. Foto e video sempre a colori. Le slide sono senza audio; il Reel tiene l'audio originale del video (22/10/2026).
 """
@@ -75,9 +75,11 @@ def info_media(f):
 
 
 def marca(testo, maiuscolo=False):
-    """*parola* → parola chiave in #8FA3FF grassetto."""
+    """*parola* → parola chiave in #8FA3FF grassetto; ==parole== → evidenziate come testo selezionato
+    (riquadro blu chiaro con le due barrette ai lati, deciso il 16/12/2026)."""
     t = testo.upper() if maiuscolo else testo
-    return re.sub(r"\*([^*]+)\*", r'<b class="hl">\1</b>', html.escape(t))
+    t = re.sub(r"\*([^*]+)\*", r'<b class="hl">\1</b>', html.escape(t))
+    return re.sub(r"==([^=]+)==", r'<mark class="ev">\1</mark>', t)
 
 
 def testa(av, nome, handle, gap):
@@ -93,7 +95,8 @@ def documento(W, H, interno):
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700;800;900&amp;display=block" rel="stylesheet">
 <style>html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden;background:transparent;-webkit-font-smoothing:antialiased}}
 .abs{{position:absolute}} b.hl{{color:{ACCENTO};font-weight:inherit}} .hl{{font-weight:700}}
-.nero{{position:absolute;inset:0}}</style></head>
+.nero{{position:absolute;inset:0}}
+mark.ev{{color:#fff;font-weight:700;background:rgba(143,163,255,.4);padding:0 8px;margin:0 2px;border-left:4px solid {ACCENTO};border-right:4px solid {ACCENTO};-webkit-box-decoration-break:clone;box-decoration-break:clone}}</style></head>
 <body><div style="position:relative;width:{W}px;height:{H}px;font-family:'Google Sans Flex','Noto Color Emoji',sans-serif">{interno}</div></body></html>'''
 
 
