@@ -1,6 +1,6 @@
 🖱️🎙️ Freefall, l'alternativa gratis a Skydive di OpenAI: gli parli e l'intelligenza artificiale usa il Mac al posto tuo.
 
-L'autore dice di averlo rifatto in una notte.
+L'autore racconta di averlo rifatto in 30 minuti con Skydive.
 
 Solo per Mac con chip Apple. L'AI la scegli tu: a consumo o sul tuo computer.
 

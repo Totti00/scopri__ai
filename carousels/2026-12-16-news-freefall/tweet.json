@@ -1,7 +1,11 @@
 {
-  "reel": {
-    "testo": "Skydive di OpenAI ha già un *rivale gratis*: si chiama Freefall e il suo autore dice di averlo rifatto in una notte.",
-    "video": "media/freefall-walid.mp4", "inizio": 0.4,
-    "finestra": "4:5", "zoom": 1.0, "posizione": 0.5, "copertina": 4.0
-  }
+ "reel": {
+  "testo": "Il suo autore racconta di aver usato Skydive di OpenAI per rifarlo gratis in 30 minuti. Si chiama *Freefall*.",
+  "video": "media/freefall-walid.mp4",
+  "inizio": 0.4,
+  "finestra": "4:5",
+  "zoom": 1.0,
+  "posizione": 0.5,
+  "copertina": 4.0
+ }
 }

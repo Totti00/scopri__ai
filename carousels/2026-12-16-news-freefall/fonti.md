@@ -15,3 +15,6 @@
 
 ## Video
 - `media/freefall-walid.mp4` — l'animazione del post originale di @WalidBou07 (GIF di X, 600×600, 7,6 s, **senza audio**), MP4 da https://video.twimg.com/tweet_video/HZilPeqWMAA4E5_.mp4 (via api.fxtwitter.com). Stessa animazione della GIF nel README (`assets/freefall-hook-talk-small.gif`). Autore: Walid Boulanouar.
+
+## Identità dell'autore (verificata il 16/12)
+@WalidBou07 (bio: "CEO AY", sito looot.ai) è lo stesso Walid Boulanouar del repository walidboulanouar/freefall: il post linka il repository nel giorno in cui il repository è stato creato (15/12); la GIF del post è la stessa del README (assets/freefall-hook-talk-small.gif); Cybernews attribuisce la frase del post a "Walid Boulanouar"; l'articolo su ayautomate.com (AY Automate, la società della bio) parla di Freefall. Il README non linka l'account X: legame forte ma indiretto.
