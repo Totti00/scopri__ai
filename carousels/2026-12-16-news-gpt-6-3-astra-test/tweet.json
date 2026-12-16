@@ -10,7 +10,9 @@
       "tipo": "slide",
       "titolo": "Da una sola *foto* dei pezzetti",
       "testo": "In un test pubblicato su X, un ragazzo passa 4 fogli nel distruggidocumenti. Ad Astra dà solo una foto dall'alto dei coriandoli: in *20 minuti* li rimette insieme.",
-      "media": "media/distruggidocumenti.mp4"
+      "media": "media/distruggidocumenti.mp4",
+      "inizio": 0,
+      "durata": 60
     },
     {
       "tipo": "slide",
@@ -27,7 +29,7 @@
     {
       "tipo": "chiusura",
       "titolo": "Conosci qualcuno *fissato con la privacy*?",
-      "pulsante": "📩 Mandalo a lui"
+      "pulsante": "📩 Mandalo a chi è fissato con la privacy"
     }
   ]
 }

@@ -21,10 +21,11 @@
 - «Ricostruisce in 20 minuti, perfettamente»: dichiarazione dell'autore; nei fotogrammi finali i fogli sono davvero leggibili, ma con i tagli visibili. Scriviamo «li rimette insieme», non «perfettamente».
 - Prima riga della caption con «distruggidocumenti» e «OpenAI»: «ChatGPT» compare solo dopo (lo strumento ha trovato «openai» nella parte visibile).
 
-## Musica consigliata (strumentali, mai usati, artisti diversi dal Reel password)
-- Trent Reznor & Atticus Ross – «In Motion» (The Social Network)
-- Ólafur Arnalds – «Saman»
-- Jon Hopkins – «Light Through the Veins» (prime battute)
+## Musica consigliata (strumentali, mai usati, artisti diversi dagli ultimi post)
+- Trent Reznor & Atticus Ross – «In Motion» (The Social Network): tesa, da indagine.
+- Jon Hopkins – «Light Through the Veins» (prime battute).
+- Tycho – «Awake» (più leggera).
+(Tolto Ólafur Arnalds – «Saman»: era già consigliato per il post Skydive del 15/12.)
 
 ## Orario
 Domani 17/12 alle 12:30 (oggi escono già i Reel di Lyria 4 e del codice del telefono); in alternativa 17/12 alle 18:30.
@@ -32,3 +33,11 @@ Domani 17/12 alle 12:30 (oggi escono già i Reel di Lyria 4 e del codice del tel
 ## Revisione 16/12
 - Copertina generata sul Mac (2 varianti, semi 96174869 e 505973642): è un'illustrazione 3D chiaramente non reale, ma per prudenza il proprietario può attivare "Info sull'AI".
 - Video interi nelle slide 2–4. Il video del distruggidocumenti dura 61,5 s: Instagram nei caroselli accetta video fino a 60 s, quindi nel finale va tagliato di 1,5 s (la fine, il cartello) o lo taglia il proprietario dal -completo.
+
+## Finale 16/12
+- Slide 2: video del distruggidocumenti tagliato a 60,0 s (tolto l'ultimo 1,5 s, la pagina già ricomposta: non si perde niente); intero in `exports/slide-02-completo.mp4` (61,5 s, oltre il limite dei 60 s dei caroselli).
+- Slide 3 (29,7 s) e 4 (9,8 s) intere. Tutte le MP4 senza audio, 1080×1350, 30 fps, sotto i 30 MB.
+- Chiusura: pulsante cambiato in «📩 Mandalo a chi è fissato con la privacy», uguale alla caption. Ci sta su una riga, ma largo (margini di 42 px): ripete anche il titolo sopra.
+- Copertina generata con l'AI (con il logo OpenAI): attivare «Info sull'AI».
+- Nessun commento fissato.
+- Orario: 17/12 alle 12:30 (oggi escono già i Reel di Lyria 4 e del codice del telefono, che usa lo stesso video della slide 3); in alternativa 17/12 alle 18:30.

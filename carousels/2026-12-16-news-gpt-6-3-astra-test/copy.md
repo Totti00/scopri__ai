@@ -76,4 +76,5 @@ Vedi `fonti.md`.
 - Tolta la slide "Cos'è GPT-6.3 Astra" (il consiglio pratico resta in caption).
 - Slide 2–4 con i video interi (distruggidocumenti 61,5 s, codice 29,7 s, penna 9,75 s).
 - Ordine: 1 copertina · 2 distruggidocumenti · 3 codice del telefono · 4 penna · 5 chiusura.
+- **Finale (16/12):** pulsante della chiusura «📩 Mandalo a chi è fissato con la privacy» (uguale alla caption); slide 2 tagliata a 60 s.
 - **Copertina scelta dal proprietario (16/12):** titolo a) GPT-6.3 ASTRA VEDE *ANCHE QUELLO CHE NASCONDI*, con l'immagine generata dal proprietario (`media/copertina-proprietario.jpg`: occhio con il logo OpenAI e la scritta GPT-6.3 ASTRA).

@@ -21,5 +21,5 @@
 
 ## In caption
 «Fonti: OpenAI, MacRumors, CNBC, HDblog; test su X di @thijs, @Intelligence_ai, @skalskip92»
-- Copertina: immagine creata da noi con FLUX.3 [klein] (Draw Things, in locale), prompt in prompt-immagini/copertina.txt. Concetto, nessun prodotto o logo reale.
-- Copertina definitiva: immagine generata e fornita dal proprietario (16/12/2026), con il logo di OpenAI (loghi ammessi dal 16/12/2026). Nessun volto.
+- Copertine di prova (non usate): immagini create da noi con FLUX.3 [klein] (Draw Things, in locale), prompt in prompt-immagini/copertina.txt.
+- **Copertina definitiva (slide 1): immagine generata con l'AI** e fornita dal proprietario (16/12/2026, `media/copertina-proprietario.jpg`), con il logo di OpenAI (loghi ammessi dal 16/12/2026). Nessun volto. Attivare **«Info sull'AI»** su Instagram alla pubblicazione.
