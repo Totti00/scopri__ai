@@ -28,3 +28,7 @@
 
 ## Orario
 Domani 17/12 alle 12:30 (oggi escono già i Reel di Lyria 4 e del codice del telefono); in alternativa 17/12 alle 18:30.
+
+## Revisione 16/12
+- Copertina generata sul Mac (2 varianti, semi 96174869 e 505973642): è un'illustrazione 3D chiaramente non reale, ma per prudenza il proprietario può attivare "Info sull'AI".
+- Video interi nelle slide 2–4. Il video del distruggidocumenti dura 61,5 s: Instagram nei caroselli accetta video fino a 60 s, quindi nel finale va tagliato di 1,5 s (la fine, il cartello) o lo taglia il proprietario dal -completo.

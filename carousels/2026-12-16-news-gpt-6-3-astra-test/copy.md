@@ -67,3 +67,12 @@ _File: `tweet.json` (copertina + 4 slide interne + chiusura) → `exports/slide-
 
 ### Fonti (solo in fondo alla caption)
 Vedi `fonti.md`.
+
+## Revisione del 16/12 (correzioni del proprietario)
+- Copertina: immagine nuova creata da noi (FLUX.3 [klein], Draw Things sul Mac), prompt in `prompt-immagini/copertina.txt`; titolo generale.
+  - a) GPT-6.3 ASTRA VEDE *ANCHE QUELLO CHE NASCONDI* (occhio, variante 2)
+  - b) L'AI DI OPENAI CAPISCE *QUELLO CHE NON VEDE* (occhio, variante 1)
+  - c) 3 COSE CHE GPT-6.3 ASTRA HA SCOPERTO *SENZA VEDERLE* (occhio, variante 2)
+- Tolta la slide "Cos'è GPT-6.3 Astra" (il consiglio pratico resta in caption).
+- Slide 2–4 con i video interi (distruggidocumenti 61,5 s, codice 29,7 s, penna 9,75 s).
+- Ordine: 1 copertina · 2 distruggidocumenti · 3 codice del telefono · 4 penna · 5 chiusura.

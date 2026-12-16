@@ -2,11 +2,9 @@
   "carosello": [
     {
       "tipo": "copertina",
-      "titolo": "IL NUOVO MODELLO DI OPENAI LEGGE *CIÒ CHE NON SI VEDE*",
-      "media": "media/password-astra.mp4",
-      "inizio": 2.0,
-      "durata": 5,
-      "posizione": 0.5
+      "titolo": "3 COSE CHE GPT-6.3 ASTRA HA SCOPERTO *SENZA VEDERLE*",
+      "media": "media/copertina-occhio-2.jpg",
+      "verticale": 0.0
     }
   ]
 }
