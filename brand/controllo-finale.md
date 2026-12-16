@@ -27,7 +27,7 @@ Tabella adattata alle nostre regole; completa la lista di `format/carousel-copy.
 | Stile che cambia da una slide all'altra | Sembra un altro post | Stesso template, font, margini e colore d'accento |
 | Fonti o nomi di autori sulle slide | Regola 2 e regola 4 | Solo in fondo alla caption, in "Fonti: …" |
 | Immagine finta per una cosa reale | Regola 4 | Foto o video veri; disegni solo per concetti e prompt |
-| Immagine dal Mac (Draw Things) con persone, prodotti o loghi reali, scritte storte, mani o oggetti deformi | Regola 4, `routine/immagini-mac.md` | Si corregge (`--base`) o si rifà; se sembra una foto vera, "Info sull'AI" attiva e scritto in `note.md` |
+| Immagine dal Mac (Draw Things) con volti di persone reali, loghi o scritte storte, mani o oggetti deformi | Regola 4, `routine/immagini-mac.md` | Si corregge (`--base`) o si rifà; se sembra una foto vera, "Info sull'AI" attiva e scritto in `note.md` |
 | Video di un concorrente o ripubblicato | Regola 4 e originalità | Si risale al post originale dell'autore |
 | Notizia con una sola fonte | Regola 1 | Non si pubblica |
 | Esagerazioni o indiscrezioni date per certe | Regola 5 | Condizionale, e lo si dichiara |

@@ -16,7 +16,8 @@ Un'immagine 768×1024 arriva di solito in **2–3 minuti** dalla richiesta (fino
 
 ## Quando si usano (regola 4 di `CLAUDE.md`)
 - **Sì:** concetti astratti, consigli, scene ed esempi che non rappresentano niente di reale; gli **esempi veri dei prompt di immagini** nella rubrica `prompt` (il prompt si prova davvero, come dice la regola 3); copertine e slide dei post di prompt, guide e curiosità quando non c'è una foto vera da mostrare. Prendono il posto degli oggetti 3D di vetro e cromo quando servono una scena o un'atmosfera; gli oggetti 3D e le schede di interfaccia restano validi.
-- **Mai:** per mostrare una persona, un prodotto, un'azienda o un fatto reali (lì ci vogliono foto e video veri); mai loghi o marchi veri; mai al posto della foto vera in una notizia; mai fotomontaggi di persone vere (per quelli valgono le regole dei fotomontaggi).
+- **Loghi e marchi veri: sì** (deciso dal proprietario il 16/12/2026): un'immagine di concetto può avere il logo o il nome di un'azienda o di un prodotto (es. il logo di OpenAI, la scritta «GPT-6.3 Astra»). Il nome si scrive tra virgolette nel prompt, con posizione, carattere e materiale; il logo si descrive com'è fatto (FLUX lo disegna spesso male: si controlla e, se è storto, si rifà o si mette il logo vero sopra con il codice).
+- **Mai:** il volto di persone reali; per mostrare una persona o un fatto reali (lì ci vogliono foto e video veri); mai al posto della foto vera in una notizia; mai fotomontaggi di persone vere (per quelli valgono le regole dei fotomontaggi).
 - **Reel:** si fanno sempre partendo da un video vero (`format/5-reel.md`). Un'immagine dal Mac in un Reel solo se il proprietario lo chiede.
 - **Etichetta:** se un'immagine sembra una **foto vera**, nel messaggio al proprietario va scritto di attivare "Info sull'AI" su Instagram, e in `note.md` del post. Per le illustrazioni chiaramente disegnate non serve.
 - In `fonti.md` del post: "Immagine creata da noi con FLUX.3 [klein] (Draw Things, in locale)". In caption non si scrive niente.
@@ -41,7 +42,7 @@ Draw Things non allunga i prompt da solo: quello che scrivi è tutto quello che 
 - **Mai frasi in negativo** (`no text`, `without people`, `no logos`): FLUX non ha il prompt negativo e una negazione può richiamare proprio la cosa da evitare. **Si descrive cosa c'è:** `blank unmarked pages`, `an empty street`, `a smooth plain wall`, `a matte cover with a clean surface`.
 - **Scritte:** di solito nessuna (le mettono le slide), quindi superfici vuote descritte come tali. Se una scritta serve davvero (per esempio un prompt del post che la chiede), il testo esatto va **tra virgolette**, con carattere, grandezza e posizione.
 - **Persone:** solo inventate, mai reali. Per ognuna in primo piano: età indicativa, aspetto, capelli, vestiti, posa.
-- Niente nomi di marchi, loghi, personaggi protetti, celebrità.
+- Marchi e loghi ammessi (16/12/2026); niente celebrità né volti di persone reali, niente personaggi protetti.
 - **Composizione pensata per il formato** (di solito verticale 3:4): di' dove sta ogni cosa, così il modello non sceglie da solo il taglio.
 - Oggetti nominati in modo che non si possano fraintendere: non `cornetto` (per il modello è il gelato) ma `a flaky golden crescent-shaped croissant`.
 - Ogni prompt si salva in `carousels/<slug>/prompt-immagini/<nome>.txt` e si passa con `--prompt-file`: così si può rifare uguale e il proprietario lo vede se lo chiede.
@@ -79,7 +80,7 @@ Eccezione: nella rubrica `prompt`, per mostrare cosa produce **il prompt pubblic
    - fa vedere quello che serve alla slide (si capisce in un secondo, anche piccola nel riquadro);
    - niente difetti: mani e dita, oggetti fusi o doppi, scritte o lettere storte, facce strane;
    - nello stile del brand (colori, pulizia, niente giallo) e diversa dalle immagini dei post precedenti;
-   - rispetta i limiti qui sopra (niente persone, prodotti o loghi reali).
+   - rispetta i limiti qui sopra (niente volti di persone reali; loghi ammessi e disegnati bene).
 4. **Decidi:** voto più basso **4 o 5** → si usa. **3** → un giro di correzione. **1–2** → nuovo prompt.
    - **Correzione** di un difetto o di un dettaglio: `--base immagini/uscite/<id>.jpg` e un'istruzione di modifica scritta come dice "Le modifiche" qui sopra (una sola cosa per giro, chiusa da cosa resta uguale).
    - **Nuovo prompt** se è sbagliata la scena: riscrivilo partendo da quello che non andava (più dettagli concreti sul punto sbagliato, posizioni più precise), e un altro seme.
