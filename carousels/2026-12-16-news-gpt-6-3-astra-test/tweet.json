@@ -1,0 +1,46 @@
+{
+  "carosello": [
+    {
+      "tipo": "copertina",
+      "titolo": "GPT-6.3 ASTRA HA RICOMPOSTO *4 FOGLI TRITATI*",
+      "media": "media/distruggidocumenti.mp4",
+      "inizio": 0.5,
+      "durata": 14,
+      "posizione": 0.42
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Da una sola *foto* dei pezzetti",
+      "testo": "In un test pubblicato su X, un ragazzo passa 4 fogli nel distruggidocumenti. Ad Astra dà solo una foto dall'alto dei coriandoli: in *20 minuti* li rimette insieme.",
+      "media": "media/distruggidocumenti.mp4",
+      "inizio": 25,
+      "durata": 22
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Il codice del telefono, *dal video*",
+      "testo": "Altro test: si filma solo il retro del telefono, lo schermo non si vede. Guardando la mano, Astra trova il codice in *4 video su 5*, entro 10 tentativi.",
+      "media": "media/password-astra.mp4",
+      "inizio": 4.4,
+      "durata": 23
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Legge la penna, *non il foglio*",
+      "testo": "Nel video non si legge cosa scrive: si vede solo la mano che muove la penna. Da quel movimento Astra ricostruisce le parole: *TOP SECRET*.",
+      "media": "media/penna.mp4",
+      "inizio": 9.2
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Cos'è GPT-6.3 *Astra*",
+      "testo": "Il nuovo modello di OpenAI, uscito l'11 dicembre: per la prima volta *guarda e ascolta i video*. È in ChatGPT da Plus in su. Per te: copri la mano col PIN e trita fine i fogli importanti.",
+      "media": "media/astra-openai.jpg"
+    },
+    {
+      "tipo": "chiusura",
+      "titolo": "Conosci qualcuno *fissato con la privacy*?",
+      "pulsante": "📩 Mandalo a lui"
+    }
+  ]
+}
