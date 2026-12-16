@@ -28,3 +28,4 @@ Non serve: il Reel tiene l'audio originale (effetti). Se il proprietario vuole u
 
 ## Orario
 Oggi 16/12 alle **20:00** (Reel da solo), a distanza dal Reel di Lyria 4 se esce anche quello oggi; in alternativa domani 17/12 alle 12:30.
+- 16/12: il proprietario ha deciso di NON pubblicare questo Reel (il test è dentro il carosello carousels/2026-12-16-news-gpt-6-3-astra-test/, slide 3).
