@@ -7,5 +7,6 @@ Il `costruttore-post` la legge **prima** di suggerire i brani e non ripropone ni
 | 14/10/2026 | `2026-10-14-news-lampo-gemini-4-argon` | Daft Punk – Derezzed |
 | 15/10/2026 | `2026-10-15-news-lampo-google-play-app-ai` | da confermare (consigliato: Justice – Genesis) |
 | 19/10/2026 | `2026-10-19-reel-uovo-sei-ai` (Reel) | da confermare (consigliato: M83 – Outro) |
+| 16/12/2026 | `2026-12-16-news-astra-roulette` (Reel) | da confermare (consigliato: David Holmes – 69 Police) |
 
 Regole: nessun brano si ripete, né lo stesso brano né lo stesso artista di fila; solo strumentali (regole in `brand/crescita.md`).
