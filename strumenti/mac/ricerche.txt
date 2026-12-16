@@ -10,7 +10,7 @@
 ("made with AI" OR "AI-generated" OR "I asked ChatGPT" OR "I asked Claude" OR "I asked Gemini" OR "hecho con IA" OR "fait avec l'IA" OR "feito com IA" OR "mit KI") filter:videos min_faves:3000 within_time:12h
 ("intelligenza artificiale" OR ChatGPT OR Gemini OR Claude) min_faves:300 within_time:12h lang:it
 # momento
-("GPT-6.3 Astra" OR Skydive) min_faves:1500 within_time:12h
+("GPT-6.3 Astra" OR Skydive OR "Gemini agent" OR "Lyria 4" OR "Kling 4.5" OR "Google Flow" OR hotd0g OR "DeepSeek V4.1") min_faves:1500 within_time:12h
 
 [reddit]
 singularity
@@ -24,3 +24,7 @@ technology
 # momento
 GPT-6.3 Astra
 OpenAI Skydive
+Lyria 4
+Kling 4.5
+Gemini agent
+Google Flow agent
