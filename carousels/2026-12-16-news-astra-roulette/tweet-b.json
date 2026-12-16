@@ -1,12 +1,11 @@
 {
   "reel": {
-    "testo": "In un video GPT-6.3 Astra ==indovina la roulette== 4 secondi prima. Può davvero *battere il banco*?",
+    "testo": "Nel video del giorno GPT-6.3 Astra azzecca il ==34 rosso== 4 secondi prima. Peccato che il croupier abbia già detto *«rien ne va plus»*.",
     "video": "media/roulette-astra.mp4",
-    "inizio": 3.2,
-    "durata": 10.3,
+    "inizio": 0,
     "finestra": "16:9",
     "zoom": 1.0,
     "posizione": 0.5,
-    "copertina": 2.5
+    "copertina": 5.7
   }
 }

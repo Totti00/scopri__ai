@@ -2,6 +2,18 @@
 
 Solo Reel in stile tweet, niente carosello. Viene dal radar delle 19:07 (`notizie/2026-12-16.md`, prima allerta). Il proprietario ha detto «vai» e voleva un titolo più d'effetto ("frega il casinò"). La bozza è saltata per arrivare primi (`routine/radar-virali.md`, punto 4).
 
+## Versione finale (16/12/2026, dopo la risposta del proprietario)
+Il proprietario: «"Questo video dice che" non mi piace per niente! Sii più intelligente, su Instagram c'è la gente adulta, non i bambini. Mi piace il formato reel completo, non tagliato».
+- **Testo (`tweet.json`, 3 righe):** «Il video AI del giorno: GPT-6.3 Astra ==azzecca la roulette== 4 secondi prima. C'è solo *un piccolo problema*.» La cornice del video («Il video AI del giorno») c'è ancora, ma detta in modo naturale. Il "piccolo problema" lo spiega la caption: rien ne va plus, puntate già chiuse, e lo ammette anche l'autore (pasqualepillitteri.it, vedi `fonti.md`).
+- **Video intero, non tagliato:** da 0 s a 13,5 s (`reel.mp4`, 1080×1920, muto). Non c'è più `reel-completo.mp4`, perché coincide con il Reel. Copertina a 5,7 s, su "WILL LAND ON 34 RED".
+- **Alternative, solo come anteprima:**
+  - `tweet-b.json` → `reel-tweet-b-anteprima.png`: «Nel video del giorno GPT-6.3 Astra azzecca il ==34 rosso== 4 secondi prima. Peccato che il croupier abbia già detto *«rien ne va plus»*.»
+  - `tweet-c.json` → `reel-tweet-c-anteprima.png`: «GPT-6.3 Astra ==«indovina» la roulette== 4 secondi prima che la pallina si fermi. Può davvero *fregare il casinò*?»
+  - Per usarne una: `python3 strumenti/tweet.py carousels/2026-12-16-news-astra-roulette/tweet-b.json` (o `tweet-c.json`). Sovrascrive `reel.mp4` e la copertina.
+- **Caption:** riscritta per rispondere al "piccolo problema". ✅ CAPTION PRONTA · reel · notizia — 448/2200 caratteri · 4 hashtag · invito: 📩 Mandalo a … · domanda: sì · fonti: sì
+
+_Tutto quello che segue è la prima versione, sostituita: testo «Questo video dice che…» e video tagliato da 3,2 s._
+
 ## Il Reel (`tweet.json`)
 - Testo (3 righe): «Questo video dice che GPT-6.3 Astra ==indovina la roulette== 4 secondi prima. Può davvero *fregare il casinò*?»
   - La proposta del proprietario («GPT-6.3 Astra frega il casinò. Può battere sempre il banco») era falsa: lo dicono la regola 5 e la nota della comunità su X. Il gancio resta, ma come domanda e attribuito al video.
