@@ -2,6 +2,11 @@
 
 Solo Reel in stile tweet, niente carosello. Viene dal radar delle 19:07 (`notizie/2026-12-16.md`, prima allerta). Il proprietario ha detto «vai» e voleva un titolo più d'effetto ("frega il casinò"). La bozza è saltata per arrivare primi (`routine/radar-virali.md`, punto 4).
 
+## Versione pubblicata: titolo c (16/12/2026, scelta del proprietario: «Voglio il video con il titolo c»)
+- `tweet.json` (prima era `tweet-c.json`): «GPT-6.3 Astra ==«indovina» la roulette== 4 secondi prima che la pallina si fermi. Può davvero *fregare il casinò*?» Video intero, 13,5 s, muto. Copertina a 5,7 s ("WILL LAND ON 34 RED").
+- Il titolo "a" («Il video AI del giorno… C'è solo un piccolo problema») ora è in `tweet-a.json`, con l'anteprima `reel-tweet-a-anteprima.png`. La "b" resta in `tweet-b.json`.
+- Caption riscritta per rispondere alla domanda del titolo («Può fregare il casinò? No: …»). ✅ CAPTION PRONTA · reel · notizia — 433/2200 caratteri · 4 hashtag · invito: 📩 Mandalo a … · domanda: sì · fonti: sì
+
 ## Versione finale (16/12/2026, dopo la risposta del proprietario)
 Il proprietario: «"Questo video dice che" non mi piace per niente! Sii più intelligente, su Instagram c'è la gente adulta, non i bambini. Mi piace il formato reel completo, non tagliato».
 - **Testo (`tweet.json`, 3 righe):** «Il video AI del giorno: GPT-6.3 Astra ==azzecca la roulette== 4 secondi prima. C'è solo *un piccolo problema*.» La cornice del video («Il video AI del giorno») c'è ancora, ma detta in modo naturale. Il "piccolo problema" lo spiega la caption: rien ne va plus, puntate già chiuse, e lo ammette anche l'autore (pasqualepillitteri.it, vedi `fonti.md`).
