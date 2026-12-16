@@ -38,3 +38,4 @@ Solo Reel, niente carosello. Scelta del proprietario: notizia 4, testo r2.
 ## Come è stato fatto
 - `reel.py` e `tweet.py` lanciati con `/usr/bin/python3`. `tweet.py --anteprima` scrive `reel-anteprima.png`: rinominata in `reel-tweet-anteprima.png` / `reel-tweet-b-anteprima.png` e rimessa a posto la classica.
 - Cautela: il video dice «Screen images simulated. Sequences shortened.»: le schermate sono una dimostrazione di Google, non registrazioni reali del programma.
+- 16/12, dopo il finale: il proprietario ha scelto il video da 0 a 28,4 s (con il titolo «Lyria 4» di Google all'inizio, prima della traduzione dei testi) e come copertina il fotogramma a 1,5 s con «Lyria 4». tweet.json aggiornato; reel.mp4 tagliato da reel-completo.mp4 con dissolvenza audio di 0,8 s in fondo.
