@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<!-- Motion graphics del Reel Freefall (16/12/2026). Finestra del video dello stile tweet: 1080×608.
+     Il tempo lo decide window.render(t): render.cjs lo chiama per ogni fotogramma (30 fps).
+     I segnaposto {{...}} li riempie build.py. -->
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700;800;900&amp;display=block" rel="stylesheet">
+<style>
+  html,body{margin:0;width:1080px;height:608px;overflow:hidden;background:#000;-webkit-font-smoothing:antialiased}
+  *{box-sizing:border-box}
+  #scena{position:relative;width:1080px;height:608px;overflow:hidden;font-family:'Google Sans Flex',sans-serif;color:#fff}
+  .abs{position:absolute}
+  .hl{color:#8FA3FF;font-weight:700}
+  #alone{left:0;top:0;width:1080px;height:608px;
+    background:radial-gradient(520px 300px at var(--gx,50%) var(--gy,55%),rgba(35,64,255,.30),rgba(35,64,255,0) 70%)}
+  /* 1 · Skydive */
+  #s1{left:110px;top:94px;width:860px;height:420px;border-radius:36px;background:linear-gradient(160deg,#111735,#090C1C);
+    border:2px solid rgba(143,163,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+  #s1 .titolo{display:flex;align-items:center;gap:26px;font:800 96px/1 'Google Sans Flex';letter-spacing:-2px}
+  #s1 .titolo svg{width:86px;height:86px}
+  #s1 .riga{font:500 42px/1.2 'Google Sans Flex';color:rgba(255,255,255,.92)}
+  #s1 .di{font:600 30px/1 'Google Sans Flex';color:#9AA0A6;letter-spacing:4px;text-transform:uppercase;margin-bottom:-8px}
+  #onde{display:flex;align-items:center;gap:9px;height:56px}
+  #onde i{display:block;width:10px;border-radius:5px;background:#8FA3FF}
+  /* 2 · il rifacimento */
+  .frase{left:0;width:1080px;text-align:center}
+  #s2a,#s2b{font:700 60px/1.15 'Google Sans Flex';letter-spacing:-0.5px}
+  #s2a{top:150px} #s2b{top:236px}
+  #s2c{top:362px;font:500 40px/1.2 'Google Sans Flex';color:#9AA0A6}
+  /* 3 · il video del creatore */
+  #s3{left:252px;top:16px;width:576px;height:576px;border-radius:28px;overflow:hidden;
+    box-shadow:0 0 0 2px rgba(255,255,255,.16),0 20px 80px rgba(35,64,255,.45)}
+  #s3 img{position:absolute;left:0;top:0;width:576px;height:576px;display:none}
+  .lato{top:250px;width:220px;font:800 40px/1.15 'Google Sans Flex';color:#8FA3FF}
+  #s3l{left:16px;text-align:center} #s3r{left:844px;text-align:center}
+  /* 4 · tre card */
+  .card{left:60px;width:960px;height:158px;display:flex;align-items:center;gap:30px;padding:0 30px;border-radius:30px;
+    background:linear-gradient(160deg,#111735,#0A0D1F);border:2px solid rgba(143,163,255,.22)}
+  .card .tile{flex:none;width:96px;height:96px;border-radius:24px;background:#2340FF;display:flex;align-items:center;justify-content:center;
+    font:800 40px/1 'Google Sans Flex';color:#fff}
+  .card .testi{display:flex;flex-direction:column;gap:8px}
+  .card .su{font:700 44px/1.1 'Google Sans Flex';letter-spacing:-0.3px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .card .giu{font:500 30px/1.15 'Google Sans Flex';color:#9AA0A6;white-space:nowrap}
+  .card .su svg{width:36px;height:36px;flex:none}
+  #c3 .su{font-size:40px}
+  #c1{top:30px} #c2{top:225px} #c3{top:420px}
+  /* 5 · chiusura */
+  #s5logo{left:250px;top:150px;width:580px}
+  #s5a{top:330px;font:700 46px/1.2 'Google Sans Flex';display:flex;justify-content:center;align-items:center;gap:14px}
+  #s5a svg{width:40px;height:40px;margin:-6px -6px 0 0}
+  #s5b{top:404px;font:500 32px/1.2 'Google Sans Flex';color:#9AA0A6}
+</style></head>
+<body><div id="scena">
+  <div id="alone" class="abs"></div>
+
+  <div id="s1" class="abs">
+    <div class="di">OpenAI</div>
+    <div class="titolo">{{OPENAI_BIANCO}}<span>Skydive</span></div>
+    <div class="riga">Gli parli e <span class="hl">usa il Mac</span> al posto tuo</div>
+    <div id="onde"></div>
+  </div>
+
+  <div id="s2a" class="abs frase">Un programmatore l'ha rifatto…</div>
+  <div id="s2b" class="abs frase">…usando proprio <span class="hl">Skydive</span></div>
+  <div id="s2c" class="abs frase">«In 30 minuti», racconta lui</div>
+
+  <div id="s3" class="abs">{{GIF}}</div>
+  <div id="s3l" class="abs lato">Tu<br>parli…</div>
+  <div id="s3r" class="abs lato">…e lui<br>clicca</div>
+
+  <div id="c1" class="abs card"><div class="tile">&lt;/&gt;</div><div class="testi">
+    <div class="su"><span>Gratis e <span class="hl">open source</span></span></div>
+    <div class="giu">Codice aperto: chiunque può vederlo e usarlo</div></div></div>
+  <div id="c2" class="abs card"><div class="tile">★</div><div class="testi">
+    <div class="su"><span><span class="hl" id="conta">14 mila</span> stelle su GitHub</span></div>
+    <div class="giu">I "mi piace" dei programmatori, in meno di 2 giorni</div></div></div>
+  <div id="c3" class="abs card"><div class="tile">AI</div><div class="testi">
+    <div class="su">Con {{OPENAI_BIANCO}}ChatGPT, {{CLAUDE}}Claude o {{GEMINI}}Gemini</div>
+    <div class="giu">oppure con un'AI che gira sul tuo Mac</div></div></div>
+
+  <img id="s5logo" class="abs" src="assets/freefall-logo.png">
+  <div id="s5a" class="abs frase">Gratis · solo {{APPLE}}Mac con chip Apple</div>
+  <div id="s5b" class="abs frase">M1 o successivi, macOS 14 o più recente</div>
+</div>
+<script>
+const N_GIF = {{N_GIF}}, FPS_GIF = {{FPS_GIF}};
+// Scaletta (secondi)
+const T = {s1: [0, 2.8], s2: [2.8, 5.0], s3: [5.0, 5.0 + N_GIF / FPS_GIF], s4: [12.6, 17.6], s5: [17.6, 20.0]};
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+const eOut = x => 1 - Math.pow(1 - x, 3);
+const eInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eBack = x => { const c = 1.5; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function stile(el, o, x = 0, y = 0, s = 1) {
+  el.style.opacity = o; el.style.visibility = o <= 0.001 ? 'hidden' : 'visible';
+  el.style.transform = `translate(${x}px,${y}px) scale(${s})`;
+}
+// entra (da a, per d secondi) ed esce (da b, per d2 secondi)
+function inOut(t, a, d, b, d2) { return Math.min(eOut(lin(t, a, a + d)), 1 - eInOut(lin(t, b, b + d2))); }
+
+const onde = $('onde');
+for (let i = 0; i < 15; i++) onde.appendChild(document.createElement('i'));
+const gif = [...document.querySelectorAll('#s3 img')];
+
+window.render = function (t) {
+  // alone blu che si muove piano
+  $('alone').style.setProperty('--gx', (50 + 12 * Math.sin(t * 0.5)) + '%');
+  $('alone').style.setProperty('--gy', (55 + 8 * Math.cos(t * 0.4)) + '%');
+
+  // 1 · Skydive: già visibile al primo fotogramma, si assesta e poi esce a sinistra
+  {
+    const a = eOut(lin(t, 0, 0.6)), u = eInOut(lin(t, 2.55, 2.95));
+    stile($('s1'), 1 - u, -320 * u, 18 * (1 - a), (0.96 + 0.04 * a) * (1 - 0.15 * u));
+    [...onde.children].forEach((b, i) => {
+      const h = 12 + 44 * Math.abs(Math.sin(t * 5.2 + i * 0.7) * Math.sin(t * 2.3 + i * 1.3));
+      b.style.height = h.toFixed(1) + 'px';
+    });
+  }
+  // 2 · il rifacimento
+  {
+    const fine = 4.75;
+    [['s2a', 2.85], ['s2b', 3.35], ['s2c', 3.9]].forEach(([id, a]) => {
+      const o = inOut(t, a, 0.45, fine, 0.35);
+      const y = 36 * (1 - eOut(lin(t, a, a + 0.45))) - 30 * eInOut(lin(t, fine, fine + 0.35));
+      stile($(id), o, 0, y);
+    });
+  }
+  // 3 · il video del creatore, intero, dentro il riquadro
+  {
+    const [a, b] = T.s3, g = t - a;
+    const o = inOut(t, a - 0.05, 0.4, b - 0.3, 0.3);
+    const s = 0.86 + 0.14 * eBack(lin(t, a - 0.05, a + 0.5)) - 0.06 * eInOut(lin(t, b - 0.3, b));
+    stile($('s3'), o, 0, 0, s);
+    const k = clamp(Math.floor(g * FPS_GIF), 0, N_GIF - 1);
+    gif.forEach((im, i) => im.style.display = i === k ? 'block' : 'none');
+    // traduzione di "You talk." / "It clicks." ai lati
+    stile($('s3l'), inOut(t, a + 0.4, 0.35, a + 2.25, 0.3), -20 * (1 - eOut(lin(t, a + 0.4, a + 0.75))));
+    stile($('s3r'), inOut(t, a + 2.5, 0.35, a + 4.75, 0.3), 20 * (1 - eOut(lin(t, a + 2.5, a + 2.85))));
+  }
+  // 4 · tre card in sequenza (restano tutte e tre)
+  {
+    const fine = 17.3;
+    [['c1', 12.75], ['c2', 14.0], ['c3', 15.25]].forEach(([id, a]) => {
+      const p = eOut(lin(t, a, a + 0.5));
+      stile($(id), inOut(t, a, 0.5, fine, 0.3), 70 * (1 - p), 0, 1 - 0.04 * eInOut(lin(t, fine, fine + 0.3)));
+    });
+    const n = Math.round(14 * eOut(lin(t, 14.15, 15.15)));
+    $('conta').textContent = n + ' mila';
+  }
+  // 5 · chiusura: il logo "cade" dall'alto (freefall) e si ferma
+  {
+    const a = T.s5[0];
+    const p = lin(t, a, a + 0.7);
+    stile($('s5logo'), eOut(lin(t, a, a + 0.3)), 0, -140 * (1 - eBack(p)));
+    stile($('s5a'), eOut(lin(t, a + 0.45, a + 0.85)), 0, 24 * (1 - eOut(lin(t, a + 0.45, a + 0.85))));
+    stile($('s5b'), eOut(lin(t, a + 0.75, a + 1.15)), 0, 24 * (1 - eOut(lin(t, a + 0.75, a + 1.15))));
+  }
+};
+window.DURATA = T.s5[1];
+window.render(0);
+</script>
+</body></html>
