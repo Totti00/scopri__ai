@@ -2,7 +2,7 @@
   "carosello": [
     {
       "tipo": "copertina",
-      "titolo": "Nature, maggio 2026: il premio Nobel che *chiede scusa*",
+      "titolo": "Un'AI ha letto 1 milione di studi: 500 sospetti, tra cui *un Nobel*",
       "media": "media/baker-uw-2026.jpg",
       "verticale": 0.2
     },
@@ -23,7 +23,7 @@
     {
       "tipo": "slide",
       "titolo": "Il Nobel *chiede scusa*",
-      "testo": "«Sono molto preoccupato. Chiedo scusa ai lettori e alla rivista», scrive Baker. Ringrazia chi ha trovato l'errore e rifà le misure. Non è lo studio premiato col Nobel.",
+      "testo": "«Sono molto preoccupato. Chiedo scusa ai lettori e alla rivista», scrive Baker. Ringrazia chi ha trovato l'errore e rifà le misure.",
       "media": "media/scheda-scuse.png",
       "adatta": "contain"
     },

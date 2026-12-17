@@ -5,8 +5,8 @@ _File: `tweet.json` (copertina + 4 slide interne + chiusura) → `exports/slide-
 
 **In una frase:** Blacklight, una società che controlla gli studi con l'AI, ha passato al setaccio più di un milione di articoli scientifici e ne ha segnalati 500 con numeri identici a quelli di un generatore di numeri casuali. Tra questi uno studio su Nature (20 maggio 2026) del laboratorio del Nobel David Baker, che ha chiesto scusa e ha rifatto le misure. Errore o frode non si sa.
 
-### 01 — Copertina (titolo c)
-- **Titolo (3 righe, maiuscolo):** NATURE, MAGGIO 2026: / IL PREMIO NOBEL / CHE *CHIEDE SCUSA* (accento lilla su «chiede scusa»)
+### 01 — Copertina (copertina e, frase cambiata dal proprietario il 17/12)
+- **Titolo (3 righe, maiuscolo):** UN'AI HA LETTO 1 MILIONE / DI STUDI: 500 SOSPETTI, / TRA CUI *UN NOBEL* (il proprietario aveva scritto «milioni»: la fonte dice «più di un milione», e «un milione» in lettere non ci sta in 3 righe)
 - **Media:** foto vera di David Baker (Wikimedia Commons, «David Baker at UW in 2026 03.jpg», Cmichel67, CC BY-SA 4.0), a colori, volto nella parte alta.
 
 ### 02 — UNO STUDIO SU *NATURE*
@@ -19,7 +19,7 @@ _File: `tweet.json` (copertina + 4 slide interne + chiusura) → `exports/slide-
 - **Media:** confronto. A sinistra la figura 2d pubblicata su Nature; a destra la stessa misura rifatta a mano dal laboratorio Baker (sito IPD, 14/12). Sotto: «**Prima:** pubblicato» / «**Dopo:** rimisurato».
 
 ### 04 — IL NOBEL *CHIEDE SCUSA*
-- **Testo:** «Sono molto preoccupato. Chiedo scusa ai lettori e alla rivista», scrive Baker. Ringrazia chi ha trovato l'errore e rifà le misure. Non è lo studio premiato col Nobel.
+- **Testo:** «Sono molto preoccupato. Chiedo scusa ai lettori e alla rivista», scrive Baker. Ringrazia chi ha trovato l'errore e rifà le misure.
 - **Media:** screenshot nostro della dichiarazione di Baker sul sito dell'Institute for Protein Design (12/12), con le due frasi evidenziate.
 
 ### 05 — ALTRI *500 STUDI* SEGNALATI
