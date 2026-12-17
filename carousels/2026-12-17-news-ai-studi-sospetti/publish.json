@@ -1,0 +1,19 @@
+{
+  "tipo": "notizia",
+  "stile": "tweet",
+  "parole": [
+    "nobel",
+    "studi scientifici",
+    "intelligenza artificiale"
+  ],
+  "caption": "🔬🤖 Un'AI ha controllato un milione di studi scientifici: 500 hanno numeri sospetti, anche uno del Nobel David Baker.\n\nL'ha fatto Blacklight. Il trucco: i programmi che \"tirano a sorte\" i numeri danno sempre la stessa sequenza. Se quella sequenza compare in uno studio come misura vera, qualcosa non torna.\n\nBaker ha chiesto scusa e il suo laboratorio ha rifatto le misure da capo. Su un'altra figura dello stesso studio il controllo è in corso.\n\nAttenzione: non è provato che sia una frode. Possono essere errori, come numeri di prova dimenticati. Ma sono passati sotto gli occhi di revisori e riviste.\n\nTu cosa ne pensi? 🤔💬\n\nFonti: New York Times, STAT, GeekWire, ANSA, Institute for Protein Design\n\n📩 Mandalo a chi lavora nella ricerca\n\n#intelligenzaartificiale #ai #scienza #ricerca #nature",
+  "alt": [
+    "Foto di David Baker, Nobel per la chimica. «Un'AI ha letto 1 milione di studi: 500 sospetti, tra cui un Nobel». Foto: Christopher Michel, CC BY-SA 4.0",
+    "Screenshot di Nature: lo studio del 20 maggio 2026 sulle gabbie di proteine, 24 autori, il nome di David Baker evidenziato.",
+    "Due grafici: la figura pubblicata su Nature e la misura rifatta dal laboratorio. Sotto: «Prima: pubblicato», «Dopo: rimisurato».",
+    "Screenshot della dichiarazione di David Baker del 12 dicembre 2026, con evidenziate le frasi in cui si dice preoccupato e chiede scusa.",
+    "Screenshot del rapporto di Blacklight del 10 dicembre 2026: centinaia di studi riportano come dati numeri generati a caso.",
+    "Logo Scopri AI. «Conosci chi fa ricerca?» Pulsante: mandalo a chi lavora nella ricerca. Sotto: seguici per non perdere le prossime notizie."
+  ],
+  "pinned": []
+}

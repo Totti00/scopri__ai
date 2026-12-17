@@ -1,4 +1,4 @@
-# Un'AI scova 500 studi con numeri sospetti, c'è anche un Nobel — STILE TWEET (BOZZA del 17/12/2026)
+# Un'AI scova 500 studi con numeri sospetti, c'è anche un Nobel — STILE TWEET (FINALE del 17/12/2026, approvato)
 
 _Scelta del proprietario: notizia 1 di `notizie/2026-12-17.md`, titolo c, schema **storia**, stile **tweet**. Invito: 📩 Mandalo a … · Niente Reel (nessun video)._
 _File: `tweet.json` (copertina + 4 slide interne + chiusura) → `exports/slide-01…06.png`, `exports/contact-sheet.jpg`. Copertine alternative: `tweet-b.json` … `tweet-e.json` → `exports/copertina-b…e.png`._
@@ -59,7 +59,7 @@ _File: `tweet.json` (copertina + 4 slide interne + chiusura) → `exports/slide-
 
 ### Note sui contenuti e cautele
 - **Mai «ha falsificato» né «frode» come fatto.** Blacklight stessa dice di non giudicare le intenzioni e cita spiegazioni innocenti (valori di prova lasciati in una figura, simulazioni non dichiarate). Detto nella slide 5 e in caption.
-- **Non è lo studio del Nobel** (il Nobel 2024 è per il design delle proteine al computer): detto nella slide 4.
+- **Non è lo studio del Nobel** (il Nobel 2024 è per il design delle proteine al computer): la frase sulla slide 4 è stata tolta dal proprietario il 17/12; la slide 2 dice «premio Nobel per la chimica nel 2024» e basta.
 - «Quasi 450 numeri»: 150 valori per ciascuno dei 3 design della figura 2d coincidono con NumPy (seed 42), «salvo alcuni valori modificati» (CASRAI, OfficeChai). Per questo «quasi».
 - «Lo firmano in 24»: 24 autori nella pagina di Nature (Baker è l'ultimo, autore corrispondente con Shunzhi Wang).
 - «Dopo: rimisurato»: non è una correzione ufficiale di Nature, è la misura rifatta a mano dal laboratorio da 67 immagini al microscopio, pubblicata sul sito IPD il 14/12.
