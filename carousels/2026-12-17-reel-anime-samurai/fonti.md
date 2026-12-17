@@ -1,4 +1,4 @@
-# Fonti — Reel "anime di samurai fatto con l'AI" (17/12/2026)
+# Fonti — Reel "anime di samurai fatto con Kling e Claude" (17/12/2026)
 
 Consultate il 17/12/2026 alle 11:00 circa (ora italiana).
 

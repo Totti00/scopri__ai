@@ -1,9 +1,9 @@
-# Note — Reel "anime di samurai fatto con l'AI" (17/12/2026, finale)
+# Note — Reel "anime di samurai fatto con Kling e Claude" (17/12/2026, finale)
 
 Solo Reel in stile tweet, niente carosello. Arrivato dal radar con il «vai» del proprietario (bozza saltata, `routine/radar-virali.md` punto 4).
 
 ## Il Reel
-- `tweet.json`: testo «Un anime di samurai fatto con l'AI. Il regista non ha mai aperto il montaggio: *solo note vocali*.» (3 righe).
+- `tweet.json`: testo «Un anime di samurai fatto con Kling e Claude. Il regista non ha mai aperto il montaggio: *solo note vocali*.» (3 righe).
 - `reel.mp4`: **18,3–31,9 s** del video (13,6 s, audio originale): il duello nella neve, dal primo fotogramma (samurai accovacciato e demone sulla porta) fino al demone che brucia.
   - Il regista aveva indicato 0–25 s. Ho spostato l'inizio a 18,3 perché da 0 a 18 s ci sono il cammino nella neve (inizio lento) e la scena della ragazza **decapitata** (testa a terra, schizzi di sangue, 6–18 s): è il gancio voluto dall'autore, ma su Instagram rischia il limite ai contenuti violenti. Il duello nella neve ha solo un po' di sangue stilizzato a terra. Se il proprietario preferisce partire da 0, basta togliere `inizio`/`durata` o cambiarli in `tweet.json` e rilanciare `python3 strumenti/tweet.py <cartella>/tweet.json`.
 - `"adatta": "contain"`: il video (più largo del 16:9) si vede **intero**, con una fascia nera sottile sopra e sotto nella finestra; niente tagli ai lati.
