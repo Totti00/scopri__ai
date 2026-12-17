@@ -1,0 +1,7 @@
+{
+  "reel": {
+    "testo": "Un anime di samurai fatto con Kling e Claude. Il regista non ha mai aperto il montaggio: *solo note vocali*.",
+    "video": "media/anime-samurai.mp4", "inizio": 18.3, "durata": 13.6,
+    "finestra": "16:9", "adatta": "contain", "zoom": 1.0, "posizione": 0.5, "copertina": 1.0
+  }
+}

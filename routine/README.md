@@ -7,6 +7,7 @@ Le routine sono sessioni di Claude che partono da sole a un orario fisso. Ogni r
 | Ogni giorno 07:45 | `news` (news lampo, se c'è una notizia da 4–5) | `ricerca-notizie.md` |
 | Ogni giorno 13:07, 19:07, 23:07 | `radar` (video e notizie che esplodono in giornata; avvisa solo se c'è qualcosa: 15/12/2026) | `radar-virali.md` |
 | Mac del proprietario 07:00, 12:30, 18:30, 22:30 | elenco da X, Reddit e YouTube con Agent-Reach, mezz'ora prima delle routine | `radar-mac.md` |
+| Mac del proprietario, ogni minuto | fabbrica di immagini con Draw Things: genera le immagini che chiedono i costruttori (dal 15/12/2026) | `immagini-mac.md` |
 | Venerdì 08:50 | `prompt` (uscita 15:30) | `prompt-venerdi.md` |
 | Domenica 14:50 | `curiosita` (uscita 21:00) | `curiosita-domenica.md` |
 | Domenica 17:50 | `settimana` (uscita lunedì 08:00) | `news-settimana.md` |
@@ -42,7 +43,7 @@ Non costruire niente finché non risponde. Scrivi la sua scelta in `notizie/AAAA
 ## Fase B — bozza (dopo la scelta)
 1. `costruttore-post` (modo `bozza`, con lo **slug** `AAAA-MM-GG-<rubrica>-<argomento>`) e, **solo se il proprietario ha scelto un Reel**, `costruttore-reel` (modo `bozza`, stessa cartella) **in parallelo**. Se ha scelto "solo Reel", lavora solo il `costruttore-reel`. Il costruttore del post usa lo stile scelto dal proprietario: tweet (`strumenti/tweet.py`, quello che preferisce dal 23/10/2026) oppure la skill `scopri-carousel`. Testi completi in `carousels/<slug>/copy.md`, slide statiche esportate, copertine alternative.
 2. Commit e push.
-3. Manda al proprietario (SendUserFile): `exports/contact-sheet.jpg`, le copertine alternative (`exports/copertina-*.png`), le anteprime del Reel se c'è (sempre tutte e quattro: `reel-anteprima.png`, `reel-b-anteprima.png`, `reel-tweet-anteprima.png`, `reel-tweet-b-anteprima.png`) e i testi di `copy.md` in versione corta (titolo e testo di ogni slide, caption). Chiedi: **"Va bene così? Dimmi quale copertina e quale Reel, e cosa cambiare."**
+3. Manda al proprietario (SendUserFile): `exports/contact-sheet.jpg`, le copertine alternative (`exports/copertina-*.png`), le anteprime del Reel se c'è (sempre tutte e quattro: `reel-anteprima.png`, `reel-b-anteprima.png`, `reel-tweet-anteprima.png`, `reel-tweet-b-anteprima.png`) e i testi di `copy.md` in versione corta (titolo e testo di ogni slide, caption). Se il post usa immagini generate sul Mac, dillo in una riga (e se qualcuna sembra una foto vera, ricorda di attivare "Info sull'AI"); se il Mac non ha risposto, dillo e spiega cosa hai usato al suo posto. Chiedi: **"Va bene così? Dimmi quale copertina e quale Reel, e cosa cambiare."**
 
 ### 🛑 Fermata 2 — aspetta l'approvazione e le correzioni
 Un sì chiaro ("va bene", "approvato") approva tutto quello che non viene citato: applica le modifiche chieste e vai avanti, senza richiedere l'approvazione.

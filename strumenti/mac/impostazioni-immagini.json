@@ -1,0 +1,8 @@
+{
+  "steps": 16,
+  "guidanceScale": 1,
+  "sampler": 16,
+  "shift": 16,
+  "resolutionDependentShift": false,
+  "seedMode": 2
+}

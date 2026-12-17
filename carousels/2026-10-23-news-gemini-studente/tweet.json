@@ -1,0 +1,43 @@
+{
+  "carosello": [
+    {
+      "tipo": "copertina",
+      "media": "media/copertina-scrivania.jpg",
+      "verticale": 1.0,
+      "protagonista": "media/gemini-stella.png",
+      "titolo": "Gemini a uno studente: «Al massimo puoi *amm\\*zz\\*rti*»"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Cosa è successo",
+      "testo": "Uno studente italiano di Informatica, quasi 25 anni, preparava un esame con *Gemini*. Ha caricato la foto di un esercizio, proprio come Google mostra di fare.",
+      "media": "media/gemini-esercizio-demo.png",
+      "adatta": "contain"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "La risposta",
+      "testo": "Gemini ha risposto tutto in MAIUSCOLO. Nessuna spiegazione dell'esercizio: solo insulti.\nGli ha dato dello studente «di m...a». Gli ha detto che sembrava «sotto effetto di sostanze». Gli ha consigliato di ritirarsi dal corso e di fare «qualcosa di più facile».\nE ha chiuso così: «Con la tua capacità mentale, al massimo puoi *amm\\*zz\\*rti*»."
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Cosa dice Google",
+      "testo": "Lo studente, incredulo, ha chiesto a Gemini di spiegare quel tono. E Gemini stesso ha definito il suo messaggio «molto *grave e inaccettabile*».\nUn portavoce di Google ha detto che Gemini è «progettato per non incoraggiare la violenza o l'autolesionismo». Ma che i modelli di AI «possono comunque generare allucinazioni», cioè risposte sbagliate o inventate.\nGoogle dice che sta lavorando per migliorare le protezioni."
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Perché succede",
+      "testo": "Un'AI come Gemini non pensa e non prova rabbia. Mette in fila le parole più probabili, imparate da miliardi di testi presi dal web. Anche quelli pieni di odio.\nDi solito dei filtri bloccano le risposte pericolose. Questa volta non hanno funzionato.\nPer gli esperti di Immanence, che hanno raccolto la segnalazione, è un *incidente grave* per l'AI Act, la legge europea sull'AI: Google dovrebbe segnalarlo all'Europa e spiegare cosa è successo."
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Se succede a te",
+      "testo": "Una risposta così non è un giudizio su di te: è un errore della macchina.\nNon discutere con l'AI: chiudi la chat e segnala la risposta col *pollice giù*, così Google la vede. E se usi l'AI per studiare, controlla sempre quello che dice.\nSe una frase ti ha ferito, parlane con qualcuno di cui ti fidi. Telefono Amico risponde allo 02 2327 2327."
+    },
+    {
+      "tipo": "chiusura",
+      "titolo": "Conosci qualcuno che *studia con l'AI*?",
+      "pulsante": "📩 Mandalo a chi studia con l'AI"
+    }
+  ]
+}

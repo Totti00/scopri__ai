@@ -1,0 +1,12 @@
+{
+  "id": "prova-collegamento-2-160511",
+  "prompt": "Studio photograph in a clean editorial style, shot on a 50mm lens at eye level, vertical composition. A dark navy desk fills the lower third of the frame, its matte surface catching faint reflections. In the center, a sculpted hand made of translucent glass rests on a thick stack of cream-colored paper documents, its index finger lifting the corner of the top page as if turning it. The glass is perfectly clear, with thin cobalt blue refractions along the knuckles and fingertips. The pages are blank and unmarked, slightly curled at the edges, and one sheet near the bottom sticks out at a soft angle. A narrow strip of cool white key light falls from the upper left, while an electric cobalt blue rim light (#2340FF) outlines the hand and the paper edges from behind on the right. A thin film of dust is visible on the desk next to the stack, and a small steel paper clip lies near the bottom right corner. The background is a smooth gradient from deep navy to near black, empty and softly out of focus.",
+  "larghezza": 768,
+  "altezza": 1024,
+  "creata": 1797347111,
+  "creata_alle": "2026-12-15T16:05:11+01:00",
+  "modello": "flux_3_klein_i8x.ckpt",
+  "seed": 626812743,
+  "secondi": 59,
+  "fatta": "2026-12-15T16:06:59+0100"
+}

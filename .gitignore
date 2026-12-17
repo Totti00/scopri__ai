@@ -15,3 +15,7 @@ carousels/**/media/*.mp4
 carousels/**/exports/*-completo.mp4
 carousels/**/*-completo.mp4
 carousels/*/exports/invio/
+
+# Immagini dal Mac (15/12/2026): scaricate dalle routine per guardarle; Draw Things a mano salva in imm_generate_local
+immagini/scaricate/
+imm_generate_local/
