@@ -10,7 +10,7 @@
 ("made with AI" OR "AI-generated" OR "I asked ChatGPT" OR "I asked Claude" OR "I asked Gemini" OR "hecho con IA" OR "fait avec l'IA" OR "feito com IA" OR "mit KI") filter:videos min_faves:3000 within_time:12h
 ("intelligenza artificiale" OR ChatGPT OR Gemini OR Claude) min_faves:300 within_time:12h lang:it
 # momento
-("GPT-6.3 Astra" OR Skydive OR "Gemini Live Duplex" OR "Gemini Titanium" OR "Kling 4.5" OR "Lyria 4" OR "Google Flow" OR "Muse Video" OR "DeepSeek V4.1") min_faves:1500 within_time:12h
+("GPT-Live-1.2" OR "Gemini Helium" OR "Muse Glimmer" OR "Swinnerton-Dyer" OR "GPT-6.3 Astra" OR Skydive OR "Gemini Titanium" OR "Kling 4.5" OR "Claude Conjectures") min_faves:1500 within_time:12h
 
 [reddit]
 singularity
@@ -22,6 +22,9 @@ technology
 [youtube]
 # YouTube non ordina per data: si cercano solo i nomi del momento e si tengono i video degli ultimi 3 giorni.
 # momento
+GPT-Live-1.2
+Gemini Helium
+Muse Glimmer
 GPT-6.3 Astra
 OpenAI Skydive
 Gemini Live Duplex
