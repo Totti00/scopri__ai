@@ -11,6 +11,8 @@ Valgono per tutti i post. Le schede in `format/` danno la struttura, queste rego
 
 Fonti (blog di marketing che riportano le parole di Adam Mosseri, capo di Instagram; i pesi esatti non sono pubblici): kontentino.com, creatorlanehq.com, dataslayer.ai, socialync.io, later.com, rankite.com.
 
+**I nostri numeri** (dal 17/12/2026): queste regole vengono da fuori. Da ora si controllano anche con i numeri veri della pagina: `registro/post.csv` (copertura, salvataggi, condivisioni, nuovi follower di ogni post) e il report del lunedì in `registro/report/`. Le lezioni più fresche sono in «Cosa dicono i numeri» di `.claude/agent-memory/selezionatore/MEMORY.md`. Quando una lezione è forte (almeno 3 settimane e 8 post) e va contro una regola di questo file, lo `statistico` propone il cambio; decide il proprietario.
+
 ## La caption
 Regole complete in `format/carousel-copy.md` §9: i primi ~125 caratteri sono il gancio, la caption aggiunge e non ripete le slide.
 1. **Prima riga = parole che la gente cerca, al massimo 125 caratteri** (22/10/2026: oltre, il controllo blocca). Nome del prodotto o dell'azienda + "intelligenza artificiale" (o il tema: salute, lavoro…), dentro una frase-gancio. È la parte che si vede prima di "altro" e che legge la ricerca di Instagram e di Google.
@@ -48,7 +50,7 @@ Per non passare da pagina che ripubblica:
   - si sceglie il **pezzo più energico** (il punto in cui parte il ritmo), non l'inizio lento;
   - umore per rubrica: news lampo = elettronica carica; news del lunedì = pop allegro; prompt del venerdì = lo-fi tranquillo; curiosità della domenica sera = musica da film, di meraviglia.
 - **Prima ora:** rispondere a ogni commento e condividere il post nelle Storie, se possibile con un sondaggio ("Lo proveresti?").
-- **Orari:** dopo 2–3 settimane si guardano in Statistiche le ore in cui i follower sono online e si aggiorna `calendario.md`.
+- **Orari:** dopo 2–3 settimane si guardano in Statistiche le ore in cui i follower sono online e si aggiorna `calendario.md` (dal 17/12/2026 lo propone lo `statistico` nel report del lunedì).
 - **Collaborazioni:** con la funzione "Collabora" insieme a pagine vicine ma non concorrenti (tech, scuola, lavoro, risparmio). Mai con le pagine di notizie AI.
 - **Mai:** comprare follower, gruppi di like reciproci, segui/smetti di seguire.
 
