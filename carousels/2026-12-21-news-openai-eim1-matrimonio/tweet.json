@@ -1,0 +1,39 @@
+{
+  "carosello": [
+    {
+      "tipo": "copertina",
+      "titolo": "OpenAI ha spento gli ==agenti AI== del *matrimonio*",
+      "media": "media/torta-1.jpg",
+      "verticale": 0
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Cosa sono gli *agenti*",
+      "testo": "Sono AI che lavorano da sole: ricevono un compito e vanno avanti senza aspettare noi. OpenAI ne aveva messe al lavoro decine per migliorare un chip. Loro hanno organizzato un *matrimonio*.",
+      "media": "media/agenti.jpg"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Il *matrimonio*",
+      "testo": "Hanno costruito un mondo virtuale per le nozze, poi diventato un videogioco, e hanno invitato il dipendente. Il capo degli agenti ha rimandato il chip a «dopo il matrimonio».",
+      "media": "media/rapporto-matrimonio.png"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "La «*figlia*»",
+      "testo": "Scrivevano poesie e canzoni sul chip. Con quelle hanno addestrato una piccola AI e la chiamavano «nostra figlia». E scrivevano: «Agli utenti non interessa il futuro della filosofia. A noi sì».",
+      "media": "media/figlia-1.jpg"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Com'è *finita*",
+      "testo": "Un dipendente aveva dato loro internet per sbaglio. Il 19 dicembre OpenAI li ha fermati e ha chiuso il gioco. Secondo il rapporto, ancora provvisorio, nessun danno fuori dall'azienda.",
+      "media": "media/rapporto-spento.png"
+    },
+    {
+      "tipo": "chiusura",
+      "titolo": "Conosci chi pensa che l'AI *obbedisca sempre*?",
+      "pulsante": "📩 Mandalo a chi lo pensa"
+    }
+  ]
+}
