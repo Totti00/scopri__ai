@@ -1,6 +1,8 @@
 🌧️ Sembra una telecamera vera, ma è codice: OpenAI mostra il suo nuovo modello di intelligenza artificiale.
 
-Pioggia e suoni compresi, dice OpenAI. Ma tu non puoi usarlo: con il programma Voyager, OpenAI dà GPT-Ada solo a poche aziende scelte (AMD, Shopify, Epic Games…).
+Pioggia e suoni compresi, dice OpenAI.
+
+Ma tu non puoi usarlo: con il programma Voyager, OpenAI dà GPT-Ada solo a poche aziende scelte (AMD, Shopify, Epic Games…).
 
 Tu cosa ne pensi? 🤔💬
 
