@@ -36,5 +36,10 @@ Una riga per scelta, la più recente in fondo. La aggiunge il regista dopo la fe
 - 17/12 · consiglio 1 c Storia tweet → 1 c Storia tweet (uguale)
 
 ## Cosa dicono i numeri
-La riscrive lo `statistico` ogni lunedì, dai numeri veri di Instagram (`registro/post.csv`).
-- 17/12/2026: ancora nessun dato, il registro parte oggi.
+La riscrive lo `statistico` ogni lunedì, dai numeri veri di Instagram (`registro/post.csv`). Primo report: `registro/report/2026-12-21.md`.
+- 21/12/2026 (10 Reel, 8 caroselli di rubrica): copertura mediana circa 120 per i Reel, 5 per i caroselli (6 contando il post di benvenuto): circa 24 volte. Da confermare.
+- 21/12/2026 (10 Reel): le condivisioni stanno quasi solo nei Reel (roulette 6, Unitree 4, Sagrada Família 2, Skydive 2); i caroselli 0-1.
+- 21/12/2026 (10 Reel): i più raggiunti sono Sagrada Família 205, roulette 132, Unitree 131; i meno Freefall 56 e Lyria 4 83.
+- 21/12/2026 (10 Reel): più copertura va con più tempo di visione medio (Sagrada 19,9 s, Unitree 15,6 s contro Freefall 4,5 s, Lyria 5,8 s, Skydive 6,3 s).
+- 21/12/2026 (8 caroselli): i migliori sono il riepilogo della settimana (51) e lo studio sui 500 articoli sospetti (28); giudice, TeamViewer e Gemini-studente 3-4.
+- 21/12/2026: salvataggi quasi 0, nuovi follower dai caroselli 0. Voto dell'analista, consiglio seguito e stile (tutti tweet) non confrontabili ancora.
