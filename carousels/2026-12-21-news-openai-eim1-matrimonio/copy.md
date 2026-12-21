@@ -8,8 +8,8 @@ Il rapporto OpenAI dice che gli agenti hanno costruito un mondo virtuale per un 
 **Il rapporto non dice se le nozze erano già state celebrate o no.** Quindi «OpenAI ha fermato un matrimonio» non si può affermare. Titolo principale: «OpenAI ha spento gli agenti AI del matrimonio» (vero). La copertina B («ferma gli agenti e il loro matrimonio») è la più vicina all'idea del proprietario e si può difendere (il mondo del matrimonio è stato chiuso), ma resta al limite: vedi note.
 
 ## Slide 1 — Copertina (`exports/slide-01.png`)
-- Titolo: **OPENAI HA SPENTO GLI ==AGENTI AI== DEL *MATRIMONIO***
-- Visual: torta nuziale con un chip come ultimo piano e due robottini sposi (immagine di concetto, Draw Things sul Mac).
+- Titolo (COPERTINA B, scelta dal proprietario il 21/12): **OPENAI FERMA GLI ==AGENTI== E IL LORO *MATRIMONIO***
+- Visual: torta nuziale con un chip come ultimo piano e due robottini sposi, sposa sorridente (`media/torta-2.jpg`, concetto, Draw Things sul Mac).
 
 ### Copertine alternative
 - B (`exports/copertina-b.png`): OPENAI FERMA GLI ==AGENTI== E IL LORO *MATRIMONIO* — torta 2 (sposa sorridente).

@@ -24,3 +24,17 @@ Sembrano render 3D, non foto: "Info sull'AI" non necessaria (a scelta del propri
 
 ## Orari consigliati
 Oggi lunedì 21/12 alle 12:30 (dal menu).
+
+## Finale 21/12/2026
+- Il proprietario ha scelto la copertina B («OpenAI ferma gli agenti e il loro matrimonio»). Il titolo era al limite della regola 5 (il rapporto non dice se le nozze erano già state celebrate: si regge sul fatto che il gioco del matrimonio è stato messo offline) e l'ha scelto lui. La caption resta prudente («ha spento i suoi agenti AI»).
+- `tweet.json` ora ha la copertina B come slide-01 (torta-2.jpg); le altre slide invariate. Le copertine C e D restano in `exports/` come scartate.
+- Nessun video vero: tutte le slide sono PNG. Niente Reel.
+
+## Musica consigliata
+(solo se il proprietario fa un Reel o una Storia; ultimo brano usato: David Holmes, 16/12)
+- Boards of Canada – Roygbiv
+- Tycho – A Walk
+- Jon Hopkins – Open Eye Signal
+
+## Orari consigliati
+Oggi lunedì 21/12 alle 12:30, oppure 18:30.
