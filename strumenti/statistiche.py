@@ -1,0 +1,454 @@
+#!/usr/bin/env python3
+"""Statistiche dei post di Scopri AI (dal 17/12/2026).
+
+Tiene il registro di tutti i post in registro/post.csv e ci scrive i numeri veri di Instagram, così lo
+statistico (.claude/agents/statistico.md) li può confrontare con i voti dell'analista, gli stili e le scelte.
+
+Uso, dalla cartella del repository:
+  python3 strumenti/statistiche.py registro               aggiunge al registro i post nuovi di carousels/ e archivio/
+  python3 strumenti/statistiche.py api [--giorni 60]       legge i numeri dalle API di Instagram (serve IG_ACCESS_TOKEN)
+  python3 strumenti/statistiche.py importa <file.csv>      legge un export CSV di Meta Business Suite o di Instagram
+  python3 strumenti/statistiche.py riepilogo               tabelle per lo statistico (mediane per rubrica, stile, voto…)
+  python3 strumenti/statistiche.py segna <cartella> voto=4 "consiglio_seguito=in parte"
+                                                           scrive voto e consiglio seguito di un post (regista, Fase C)
+
+Il token di Instagram non va MAI nel repository, che è pubblico: sta nel Portachiavi del Mac
+(strumenti/mac/token-instagram.sh) e arriva qui come variabile d'ambiente IG_ACCESS_TOKEN.
+API: Instagram API con login Instagram, host graph.instagram.com (versione in IG_API_VERSION, di base v25.0),
+permessi instagram_business_basic e instagram_business_manage_insights. I numeri arrivano con fino a 48 ore di ritardo.
+Esiti: 0 = fatto · 1 = errore · 2 = numeri non disponibili (manca il token, rete assente o token scaduto).
+Solo libreria standard di Python (3.9 o più nuovo)."""
+import argparse
+import csv
+import difflib
+import io
+import json
+import os
+import re
+import statistics
+import sys
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+try:
+    from zoneinfo import ZoneInfo
+    ROMA = ZoneInfo('Europe/Rome')
+except Exception:  # Python senza zoneinfo: si usa l'ora UTC
+    ROMA = timezone.utc
+
+REPO = Path(__file__).resolve().parents[1]
+REGISTRO = REPO / 'registro' / 'post.csv'
+COLONNE = ['data', 'cartella', 'rubrica', 'argomento', 'formato', 'stile', 'tipo', 'voto', 'consiglio_seguito',
+           'prima_riga', 'pubblicato_il', 'media_id', 'permalink', 'tipo_ig', 'copertura', 'visualizzazioni',
+           'mi_piace', 'commenti', 'salvataggi', 'condivisioni', 'interazioni', 'nuovi_follower', 'visite_profilo',
+           'durata_media_reel_ms', 'letto_il', 'giorni_dopo', 'note']
+NUMERI = ['copertura', 'visualizzazioni', 'mi_piace', 'commenti', 'salvataggi', 'condivisioni', 'interazioni',
+          'nuovi_follower', 'visite_profilo', 'durata_media_reel_ms']
+# nome della metrica nelle API → colonna del registro
+METRICHE = {'reach': 'copertura', 'views': 'visualizzazioni', 'likes': 'mi_piace', 'comments': 'commenti',
+            'saved': 'salvataggi', 'shares': 'condivisioni', 'total_interactions': 'interazioni',
+            'follows': 'nuovi_follower', 'profile_visits': 'visite_profilo',
+            'ig_reels_avg_watch_time': 'durata_media_reel_ms'}
+PER_FEED = ['reach', 'views', 'likes', 'comments', 'saved', 'shares', 'total_interactions', 'follows', 'profile_visits']
+PER_REEL = ['reach', 'views', 'likes', 'comments', 'saved', 'shares', 'total_interactions', 'ig_reels_avg_watch_time']
+RUBRICHE = ['news-lampo', 'news', 'prompt-efficaci', 'prompt', 'curiosita', 'settimana', 'reel']
+
+
+def oggi():
+    return datetime.now(ROMA).date()
+
+
+# ---------- registro ----------
+
+def leggi_registro():
+    if not REGISTRO.exists():
+        return []
+    with REGISTRO.open(encoding='utf-8', newline='') as f:
+        righe = list(csv.DictReader(f))
+    return [{c: r.get(c, '') or '' for c in COLONNE} for r in righe]
+
+
+def scrivi_registro(righe):
+    REGISTRO.parent.mkdir(parents=True, exist_ok=True)
+    righe.sort(key=lambda r: (r['data'] or r['pubblicato_il'] or '', r['cartella']))
+    with REGISTRO.open('w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=COLONNE)
+        w.writeheader()
+        w.writerows(righe)
+
+
+def prima_riga_di(testo):
+    for riga in (testo or '').splitlines():
+        if riga.strip():
+            return riga.strip()
+    return ''
+
+
+def dati_cartella(cartella):
+    """Quello che si capisce da solo guardando la cartella di un post."""
+    nome = cartella.name
+    m = re.match(r'(\d{4}-\d{2}-\d{2})-(.+)$', nome)
+    data, resto = (m.group(1), m.group(2)) if m else ('', nome)
+    rubrica, argomento = '', resto
+    for r in RUBRICHE:
+        if resto == r or resto.startswith(r + '-'):
+            rubrica, argomento = r, resto[len(r) + 1:]
+            break
+    rubrica = {'prompt-efficaci': 'prompt'}.get(rubrica, rubrica)
+    pub = {}
+    if (cartella / 'publish.json').exists():
+        try:
+            pub = json.loads((cartella / 'publish.json').read_text(encoding='utf-8'))
+        except Exception:
+            pub = {}
+    # i post più vecchi (archivio/) hanno nomi diversi: slide e caption anche nella cartella principale o in bozza/
+    carosello = (any((cartella / 'exports').glob('slide-01.*')) or any(cartella.glob('slide-01.*'))
+                 or any(cartella.glob('bozza/*/slide-01.*')) or (cartella / 'publish.json').exists())
+    reel = any((cartella / f).exists() for f in ('reel.mp4', 'caption-reel.txt', 'reel.json'))
+    formato = '+'.join(x for x, si in (('carosello', carosello), ('reel', reel)) if si)
+    stile = pub.get('stile') or ('tweet' if (cartella / 'tweet.json').exists() else
+                                 'carosello' if (cartella / 'index.html').exists() or carosello else '')
+    testo = ''
+    for f in (cartella / 'pubblicazione' / '01-caption.txt', cartella / 'caption-reel.txt',
+              cartella / 'caption.txt', cartella / 'caption-bozza.txt'):
+        if f.exists():
+            testo = f.read_text(encoding='utf-8')
+            break
+    if not testo:
+        testo = pub.get('caption', '')
+    return {'data': data, 'cartella': f'{cartella.parent.name}/{nome}', 'rubrica': rubrica, 'argomento': argomento,
+            'formato': formato, 'stile': stile, 'tipo': pub.get('tipo', ''), 'prima_riga': prima_riga_di(testo)}
+
+
+def comando_registro(_args):
+    righe = leggi_registro()
+    per_cartella = {r['cartella']: r for r in righe if r['cartella']}
+    nuove = 0
+    for base in ('archivio', 'carousels'):
+        for cartella in sorted((REPO / base).glob('*/')):
+            if not re.match(r'\d{4}-\d{2}-\d{2}-', cartella.name):
+                continue
+            d = dati_cartella(cartella)
+            r = per_cartella.get(d['cartella'])
+            if r is None:
+                r = {c: '' for c in COLONNE}
+                righe.append(r)
+                per_cartella[d['cartella']] = r
+                nuove += 1
+            for k, v in d.items():  # completa solo i campi vuoti: non tocca quello che hanno scritto gli agenti
+                if v and not r[k]:
+                    r[k] = v
+    scrivi_registro(righe)
+    print(f'Registro: {len(righe)} post ({nuove} nuovi) → {REGISTRO.relative_to(REPO)}')
+    return 0
+
+
+SEGNABILI = {'voto': {'1', '2', '3', '4', '5'}, 'consiglio_seguito': {'sì', 'in parte', 'no', 'fuori menu'},
+             'stile': {'tweet', 'carosello'}, 'formato': None, 'tipo': None, 'note': None}
+
+
+def comando_segna(args):
+    """Scrive voto, consiglio_seguito (e poco altro) nella riga di un post: lo usa il regista alla consegna."""
+    valori = {}
+    for coppia in args.valori:
+        chiave, uguale, valore_ = coppia.partition('=')
+        chiave, valore_ = chiave.strip(), valore_.strip()
+        if not uguale or chiave not in SEGNABILI:
+            print(f'«{coppia}» non va bene: usa colonna=valore, con colonna tra {", ".join(SEGNABILI)}.')
+            return 1
+        if valore_.lower() == 'si':
+            valore_ = 'sì'
+        ammessi = SEGNABILI[chiave]
+        if ammessi and valore_ not in ammessi:
+            print(f'{chiave}: «{valore_}» non è ammesso (valori: {", ".join(sorted(ammessi))}).')
+            return 1
+        valori[chiave] = valore_
+    nome = args.cartella.strip().rstrip('/').split('/')[-1]
+    for tentativo in (1, 2):
+        righe = leggi_registro()
+        trovate = [r for r in righe if r['cartella'].split('/')[-1] == nome]
+        if trovate or tentativo == 2:
+            break
+        comando_registro(None)  # la cartella è nuova: prima la si aggiunge al registro
+    if not trovate:
+        print(f'Nessun post «{nome}» in carousels/ o archivio/.')
+        return 1
+    for r in trovate:
+        r.update(valori)
+    scrivi_registro(righe)
+    print(f'Segnato {nome}: ' + ', '.join(f'{k}={v}' for k, v in valori.items()))
+    return 0
+
+
+# ---------- abbinamento tra post di Instagram e righe del registro ----------
+
+def normalizza(testo):
+    t = unicodedata.normalize('NFKD', testo or '').encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', ' ', t).strip()
+
+
+def abbina(righe, didascalia, quando, permalink=''):
+    """Trova la riga del registro che corrisponde a un post pubblicato (stesso link, oppure prima riga simile
+    e data vicina). Restituisce la riga o None."""
+    if permalink:
+        for r in righe:
+            if r['permalink'] and r['permalink'].rstrip('/') == permalink.rstrip('/'):
+                return r
+    cerca = normalizza(prima_riga_di(didascalia))
+    if not cerca:
+        return None
+    migliore, punti = None, 0.0
+    for r in righe:
+        if not r['prima_riga']:
+            continue
+        rapporto = difflib.SequenceMatcher(None, cerca, normalizza(r['prima_riga'])).ratio()
+        try:
+            distanza = abs((date.fromisoformat(r['data']) - quando).days) if r['data'] and quando else 0
+        except ValueError:
+            distanza = 0
+        if distanza <= 5 and rapporto > punti:
+            migliore, punti = r, rapporto
+    return migliore if punti >= 0.75 else None
+
+
+def riga_nuova(righe, quando, didascalia, nota):
+    r = {c: '' for c in COLONNE}
+    r.update({'data': quando.isoformat() if quando else '', 'prima_riga': prima_riga_di(didascalia), 'note': nota})
+    righe.append(r)
+    return r
+
+
+# ---------- API di Instagram ----------
+
+def chiama(url, parametri):
+    q = urllib.parse.urlencode(parametri)
+    with urllib.request.urlopen(f'{url}?{q}', timeout=40) as risposta:
+        return json.loads(risposta.read().decode('utf-8'))
+
+
+def errore_api(e):
+    try:
+        corpo = json.loads(e.read().decode('utf-8'))
+        return corpo.get('error', {}).get('message', str(e))
+    except Exception:
+        return str(e)
+
+
+def valore(voce):
+    if 'values' in voce and voce['values']:
+        return voce['values'][0].get('value')
+    if 'total_value' in voce:
+        return voce['total_value'].get('value')
+    return None
+
+
+def metriche_post(base, token, media_id, nomi):
+    """Chiede tutte le metriche insieme; se l'API ne rifiuta una, le richiede una per volta e salta le altre."""
+    try:
+        dati = chiama(f'{base}/{media_id}/insights', {'metric': ','.join(nomi), 'access_token': token})
+        return {v['name']: valore(v) for v in dati.get('data', [])}
+    except urllib.error.HTTPError:
+        risultato = {}
+        for nome in nomi:
+            try:
+                dati = chiama(f'{base}/{media_id}/insights', {'metric': nome, 'access_token': token})
+                for v in dati.get('data', []):
+                    risultato[v['name']] = valore(v)
+            except urllib.error.HTTPError:
+                continue
+        return risultato
+
+
+def comando_api(args):
+    token = os.environ.get('IG_ACCESS_TOKEN', '').strip()
+    if not token:
+        print('Manca IG_ACCESS_TOKEN: i numeri non si possono leggere (vedi registro/README.md).')
+        return 2
+    base = f"https://graph.instagram.com/{os.environ.get('IG_API_VERSION', 'v25.0')}"
+    limite = oggi() - timedelta(days=args.giorni)
+    campi = 'id,caption,media_type,media_product_type,permalink,timestamp'
+    try:
+        pagina = chiama(f'{base}/me/media', {'fields': campi, 'limit': 50, 'access_token': token})
+    except urllib.error.HTTPError as e:
+        print(f'Instagram ha rifiutato la richiesta: {errore_api(e)} (token scaduto o senza permessi?)')
+        return 2
+    except urllib.error.URLError as e:
+        print(f'Rete non raggiungibile ({e.reason}): graph.instagram.com deve essere tra i siti permessi.')
+        return 2
+    media = []
+    while True:
+        finito = False
+        for m in pagina.get('data', []):
+            quando = datetime.fromisoformat(m['timestamp'].replace('+0000', '+00:00')).astimezone(ROMA).date()
+            if quando < limite:
+                finito = True
+                break
+            m['_quando'] = quando
+            media.append(m)
+        prossima = pagina.get('paging', {}).get('next')
+        if finito or not prossima:
+            break
+        with urllib.request.urlopen(prossima, timeout=40) as risposta:
+            pagina = json.loads(risposta.read().decode('utf-8'))
+
+    righe = leggi_registro()
+    letti = abbinati = 0
+    for m in media:
+        r = next((x for x in righe if x['media_id'] == m['id']), None) or \
+            abbina(righe, m.get('caption', ''), m['_quando'], m.get('permalink', ''))
+        if r is None:
+            r = riga_nuova(righe, m['_quando'], m.get('caption', ''), 'pubblicato senza cartella nel repository')
+        else:
+            abbinati += 1
+        reel = m.get('media_product_type') == 'REELS'
+        r.update({'pubblicato_il': m['_quando'].isoformat(), 'media_id': m['id'],
+                  'permalink': m.get('permalink', ''), 'tipo_ig': m.get('media_product_type') or m.get('media_type', '')})
+        numeri = metriche_post(base, token, m['id'], PER_REEL if reel else PER_FEED)
+        for nome, colonna in METRICHE.items():
+            if numeri.get(nome) is not None:
+                r[colonna] = str(numeri[nome])
+        r['letto_il'] = oggi().isoformat()
+        r['giorni_dopo'] = str((oggi() - m['_quando']).days)
+        letti += 1
+    scrivi_registro(righe)
+    print(f'Instagram: {letti} post degli ultimi {args.giorni} giorni letti, {abbinati} abbinati a una cartella.')
+    return 0
+
+
+# ---------- export CSV ----------
+
+SINONIMI = {
+    'permalink': ['permalink', 'link'],
+    'didascalia': ['descrizione', 'description', 'didascalia', 'caption', 'testo'],
+    'quando': ['orario di pubblicazione', 'publish time', 'data di pubblicazione', 'date', 'data'],
+    'copertura': ['copertura', 'reach', 'account raggiunti', 'accounts reached'],
+    'visualizzazioni': ['visualizzazioni', 'views', 'impressions', 'impression'],
+    'mi_piace': ['mi piace', 'likes'],
+    'commenti': ['commenti', 'comments'],
+    'salvataggi': ['salvataggi', 'saves', 'saved'],
+    'condivisioni': ['condivisioni', 'shares'],
+    'nuovi_follower': ['follow', 'follower'],
+    'visite_profilo': ['visite al profilo', 'profile visits'],
+}
+
+
+def comando_importa(args):
+    percorso = Path(args.file)
+    testo = percorso.read_text(encoding='utf-8-sig')
+    try:
+        dialetto = csv.Sniffer().sniff(testo[:4000], delimiters=',;\t')
+    except csv.Error:
+        dialetto = csv.excel
+    tabella = list(csv.DictReader(io.StringIO(testo), dialect=dialetto))
+    if not tabella:
+        print('Il file è vuoto.')
+        return 1
+    colonne = {}
+    for chiave, nomi in SINONIMI.items():
+        for intestazione in tabella[0].keys():
+            h = (intestazione or '').strip().lower()
+            if any(h == n or h.startswith(n) for n in nomi):
+                colonne[chiave] = intestazione
+                break
+    righe = leggi_registro()
+    aggiornati = 0
+    for t in tabella:
+        quando = None
+        grezzo = (t.get(colonne.get('quando', ''), '') or '').strip()
+        for formato in ('%Y-%m-%dT%H:%M:%S%z', '%Y-%m-%d %H:%M', '%m/%d/%Y %H:%M', '%d/%m/%Y %H:%M', '%Y-%m-%d', '%d/%m/%Y'):
+            try:
+                quando = datetime.strptime(grezzo, formato).date()
+                break
+            except ValueError:
+                continue
+        didascalia = t.get(colonne.get('didascalia', ''), '') or ''
+        permalink = t.get(colonne.get('permalink', ''), '') or ''
+        r = abbina(righe, didascalia, quando, permalink) or riga_nuova(righe, quando, didascalia, f'dall\'export {percorso.name}')
+        if permalink:
+            r['permalink'] = permalink
+        if quando and not r['pubblicato_il']:
+            r['pubblicato_il'] = quando.isoformat()
+        for colonna in NUMERI:
+            if colonna in colonne:
+                v = re.sub(r'[^\d]', '', t.get(colonne[colonna], '') or '')
+                if v:
+                    r[colonna] = v
+        r['letto_il'] = oggi().isoformat()
+        if r['pubblicato_il']:
+            r['giorni_dopo'] = str((oggi() - date.fromisoformat(r['pubblicato_il'])).days)
+        aggiornati += 1
+    scrivi_registro(righe)
+    print(f'Importati {aggiornati} post da {percorso.name}. Colonne riconosciute: {", ".join(sorted(colonne))}')
+    return 0
+
+
+# ---------- riepilogo ----------
+
+def numero(r, colonna):
+    try:
+        return float(r[colonna])
+    except (TypeError, ValueError):
+        return None
+
+
+def tabella_per(righe, chiave, misure=('copertura', 'salvataggi', 'condivisioni', 'nuovi_follower')):
+    gruppi = {}
+    for r in righe:
+        gruppi.setdefault(r[chiave] or '(vuoto)', []).append(r)
+    out = [f'| {chiave} | post | ' + ' | '.join(f'{m} (mediana)' for m in misure) + ' |',
+           '|---|---|' + '---|' * len(misure)]
+    for nome, gruppo in sorted(gruppi.items(), key=lambda kv: -len(kv[1])):
+        celle = []
+        for m in misure:
+            valori = [v for v in (numero(r, m) for r in gruppo) if v is not None]
+            celle.append(f'{statistics.median(valori):.0f}' if valori else '–')
+        out.append(f'| {nome} | {len(gruppo)} | ' + ' | '.join(celle) + ' |')
+    return '\n'.join(out)
+
+
+def comando_riepilogo(_args):
+    righe = leggi_registro()
+    con_numeri = [r for r in righe if numero(r, 'copertura') is not None and (numero(r, 'giorni_dopo') or 0) >= 2]
+    print(f'# Riepilogo del registro ({oggi().isoformat()})\n')
+    print(f'Post nel registro: {len(righe)} · con i numeri (almeno 2 giorni di vita): {len(con_numeri)}')
+    ultimo = max((r['letto_il'] for r in righe if r['letto_il']), default='')
+    print(f'Ultima lettura dei numeri: {ultimo or "mai"}\n')
+    if not con_numeri:
+        print('Nessun post ha ancora i numeri: il riepilogo si fa quando arrivano (vedi registro/README.md).')
+        return 0
+    for chiave in ('rubrica', 'stile', 'formato', 'voto', 'consiglio_seguito'):
+        print(tabella_per(con_numeri, chiave) + '\n')
+    ordinati = sorted(con_numeri, key=lambda r: numero(r, 'copertura') or 0, reverse=True)
+    for titolo, lista in (('I 3 che hanno raggiunto più persone', ordinati[:3]),
+                          ('I 3 che ne hanno raggiunte meno', ordinati[-3:][::-1])):
+        print(f'## {titolo}')
+        for r in lista:
+            print(f"- {r['pubblicato_il'] or r['data']} · {r['cartella'] or '(senza cartella)'} · copertura {r['copertura']}"
+                  f" · salvataggi {r['salvataggi'] or '–'} · condivisioni {r['condivisioni'] or '–'} · «{r['prima_riga'][:90]}»")
+        print()
+    return 0
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    sub = p.add_subparsers(dest='comando', required=True)
+    sub.add_parser('registro')
+    a = sub.add_parser('api')
+    a.add_argument('--giorni', type=int, default=60, help='quanti giorni indietro leggere (di base 60)')
+    i = sub.add_parser('importa')
+    i.add_argument('file')
+    sub.add_parser('riepilogo')
+    s = sub.add_parser('segna')
+    s.add_argument('cartella', help='es. carousels/2026-12-17-news-argomento (basta anche il nome della cartella)')
+    s.add_argument('valori', nargs='+', help='es. voto=4 "consiglio_seguito=in parte"')
+    args = p.parse_args()
+    return {'registro': comando_registro, 'api': comando_api, 'importa': comando_importa,
+            'riepilogo': comando_riepilogo, 'segna': comando_segna}[args.comando](args)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

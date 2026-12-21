@@ -81,6 +81,8 @@ Regole complete in `brand/crescita.md` (15/10/2026). In breve:
 
 ## La squadra di agenti
 Il lavoro è diviso in fasi, ognuna con il suo agente in `.claude/agents/` (deciso il 15/10/2026): `ricercatore` → `analista` → `selezionatore` → `costruttore-post` e `costruttore-reel`. Li coordina la routine (il "regista", `routine/README.md`), che si ferma due volte ad aspettare il proprietario: dopo il **menu** (tante notizie, titoli e tipi di carosello tra cui scegliere) e dopo la bozza (testi completi e slide statiche, più copertine, due Reel). Regola generale: **tante soluzioni sul tavolo, poi sceglie il proprietario**. **La pubblicazione la fa il proprietario.**
+- **Imparare dai numeri** (17/12/2026): il lunedì lo `statistico` legge come sono andati i post (`registro/post.csv`, vedi `registro/README.md`) e scrive le lezioni nella memoria del `selezionatore` (`.claude/agent-memory/selezionatore/MEMORY.md`), dove il regista annota anche le scelte del proprietario. Le regole non le cambia da solo: le propone, decide il proprietario.
+- **Un modello per agente** (17/12/2026): Opus per `analista` e `selezionatore`, Sonnet per `ricercatore`, costruttori e `statistico` (intestazione di ogni agente). I costruttori, quando finiscono, passano un controllo automatico della consegna (`.claude/hooks/controllo-consegna.py`).
 
 ## Rubriche e calendario
 - Rubriche: `format/` (una scheda per rubrica, con struttura delle slide e della caption).
