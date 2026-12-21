@@ -43,3 +43,4 @@ La riscrive lo `statistico` ogni lunedì, dai numeri veri di Instagram (`registr
 - 21/12/2026 (10 Reel): più copertura va con più tempo di visione medio (Sagrada 19,9 s, Unitree 15,6 s contro Freefall 4,5 s, Lyria 5,8 s, Skydive 6,3 s).
 - 21/12/2026 (8 caroselli): i migliori sono il riepilogo della settimana (51) e lo studio sui 500 articoli sospetti (28); giudice, TeamViewer e Gemini-studente 3-4.
 - 21/12/2026: salvataggi quasi 0, nuovi follower dai caroselli 0. Voto dell'analista, consiglio seguito e stile (tutti tweet) non confrontabili ancora.
+- 21/12/2026: scelta 1 a (EIM1, OpenAI) in stile tweet, ma il proprietario voleva un titolo più "storia": «OpenAI ha fermato un matrimonio tra agenti», con "agenti" evidenziato e "matrimonio" colorato. Tra le 4 copertine ha preso la B («OpenAI ferma gli agenti e il loro matrimonio»): preferisce il titolo-racconto con due parole evidenziate, anche al limite della regola 5. Ha chiesto anche un Reel in giornata.
