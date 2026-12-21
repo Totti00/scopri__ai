@@ -18,12 +18,16 @@ I numeri: `copertura` (persone raggiunte), `visualizzazioni`, `mi_piace`, `comme
 
 ## Il token di Instagram (una volta sola)
 Le API di Instagram leggono le statistiche solo degli **account professionali** (creator o business). Il token **non va mai nel repository** (è pubblico) né in chat: resta nel Portachiavi del Mac.
-1. Su developers.facebook.com crea un'app (tipo Business) e aggiungi il prodotto **Instagram** con l'**accesso tramite Instagram** (Instagram API with Instagram Login). Servono i permessi `instagram_business_basic` e `instagram_business_manage_insights`.
-2. Nella configurazione dell'API aggiungi il tuo account @scopri__ai e genera il token dal pannello dell'app: quello del pannello è già "lungo" e dura 60 giorni.
-3. Sul Mac, nel Terminale: `bash ~/Desktop/Claude/scopri__ai/strumenti/mac/token-instagram.sh` e incolla il token. Lo script lo prova e lo salva nel Portachiavi.
-4. `bash ~/Desktop/Claude/scopri__ai/strumenti/mac/installa-statistiche.sh` (una volta). Poi prova subito: `bash ~/Desktop/Claude/scopri__ai/strumenti/mac/statistiche-mac.sh` → deve finire con «Salvato: registro/post.csv».
 
-Il Mac **rinnova il token da solo** a ogni giro (dura altri 60 giorni ogni volta). Se il Mac resta spento più di 60 giorni il token scade: si rifà dal punto 2.
+Dal 2026 le app nuove di Meta non possono più usare il «login con Instagram»: si usa l'**Unified login** (verificato il 21/12/2026, quando abbiamo creato l'app).
+1. Su developers.facebook.com, entrando con il tuo profilo Facebook, registrati come sviluppatore e crea un'app con il caso d'uso **«Manage messaging & content on Instagram»** (nome senza «Instagram», per esempio «Scopri Statistiche»).
+2. In **Casi d'uso → Personalizza → Autorizzazioni e funzioni** aggiungi `instagram_basic` e `instagram_manage_insights`.
+3. In **«API setup with Unified login»** collega un **portfolio business** (gratis: nome «Scopri AI», il tuo nome e la tua email), poi crea la **configurazione** con `instagram_manage_insights` tra i permessi e la scadenza più lunga («mai», se c'è).
+4. Sempre lì, in **«Generate access tokens»**: «Add account» invita @scopri__ai come «Instagram Tester»; l'invito si accetta su instagram.com dal computer (Impostazioni → Autorizzazioni dei siti web → App e siti web → Inviti tester). Poi «Generate token» e copia il token: lo mostra una volta sola. Non serve la revisione dell'app (App Review): è il tuo account e l'app resta in modalità sviluppo.
+5. Sul Mac, nel Terminale: `bash ~/Desktop/Claude/scopri__ai/strumenti/mac/token-instagram.sh` e incolla il token. Lo script lo prova (`statistiche.py controlla`: account, post, permesso delle statistiche) e solo se va bene lo salva nel Portachiavi; il tipo di token lo scrive in `~/.config/scopri-statistiche.conf`.
+6. `bash ~/Desktop/Claude/scopri__ai/strumenti/mac/installa-statistiche.sh` (una volta). Poi prova subito: `bash ~/Desktop/Claude/scopri__ai/strumenti/mac/statistiche-mac.sh` → deve finire con «Salvato: registro/post.csv».
+
+**Scadenza:** il token dell'Unified login dura quanto dice la configurazione dell'app. Se scade, lo statistico lo segnala il lunedì («numeri non aggiornati»): si rigenera dal punto 4 e si rilancia il punto 5. I token vecchi del login con Instagram (graph.instagram.com) il Mac li rinnova da solo a ogni giro.
 Diario: `~/Library/Logs/scopri-statistiche.log`.
 
 ## Comandi
@@ -32,6 +36,7 @@ python3 strumenti/statistiche.py registro            # aggiunge i post nuovi
 python3 strumenti/statistiche.py api --giorni 60      # numeri dalle API (serve IG_ACCESS_TOKEN)
 python3 strumenti/statistiche.py importa <file.csv>   # numeri da un export
 python3 strumenti/statistiche.py riepilogo            # tabelle per lo statistico
+python3 strumenti/statistiche.py controlla            # prova il token (serve IG_ACCESS_TOKEN)
 python3 strumenti/statistiche.py segna <cartella> voto=4 "consiglio_seguito=in parte"   # voto e consiglio di un post
 ```
 

@@ -15,18 +15,28 @@ echo "=== $(TZ=Europe/Rome date '+%d/%m/%Y %H:%M') statistiche dal Mac ($REPO)"
 TOKEN=$(security find-generic-password -a "$USER" -s "$SERVIZIO" -w 2>/dev/null) || {
   echo "Token di Instagram non trovato nel Portachiavi: lancia  bash $REPO/strumenti/mac/token-instagram.sh"; exit 2; }
 
-# Il token dura 60 giorni e si rinnova solo se ha almeno 24 ore: lo rinnoviamo a ogni giro (una volta a settimana).
-# Il token passa a curl dallo standard input, così non compare nell'elenco dei processi.
-NUOVO=$(printf '%s' "$TOKEN" | curl -s --max-time 30 -G \
-          --data-urlencode "grant_type=ig_refresh_token" --data-urlencode "access_token@-" \
-          https://graph.instagram.com/refresh_access_token \
-        | python3 -c 'import json,sys
+# Tipo di token, scritto da token-instagram.sh (21/12/2026): graph.facebook.com = Unified login delle app nuove,
+# graph.instagram.com = login con Instagram delle app vecchie.
+IG_API_HOST=$(sed -n 's/^IG_API_HOST=//p' "$HOME/.config/scopri-statistiche.conf" 2>/dev/null | tail -1)
+export IG_API_HOST
+
+if [ "$IG_API_HOST" = "graph.facebook.com" ]; then
+  # Unified login: la scadenza la decide la configurazione dell'app su Meta (per esempio «mai»). Niente da rinnovare.
+  echo "Token Unified login: niente da rinnovare (se scade, rifallo e rilancia token-instagram.sh)"
+else
+  # Login con Instagram: il token dura 60 giorni e si rinnova solo se ha almeno 24 ore: lo rinnoviamo a ogni giro.
+  # Il token passa a curl dallo standard input, così non compare nell'elenco dei processi.
+  NUOVO=$(printf '%s' "$TOKEN" | curl -s --max-time 30 -G \
+            --data-urlencode "grant_type=ig_refresh_token" --data-urlencode "access_token@-" \
+            https://graph.instagram.com/refresh_access_token \
+          | python3 -c 'import json,sys
 try: print(json.load(sys.stdin).get("access_token",""))
 except Exception: print("")')
-if [ -n "$NUOVO" ]; then
-  security add-generic-password -a "$USER" -s "$SERVIZIO" -w "$NUOVO" -U && TOKEN="$NUOVO" && echo "Token rinnovato per altri 60 giorni"
-else
-  echo "Token non rinnovato (normale se ha meno di 24 ore; se è scaduto rifallo e rilancia token-instagram.sh)"
+  if [ -n "$NUOVO" ]; then
+    security add-generic-password -a "$USER" -s "$SERVIZIO" -w "$NUOVO" -U && TOKEN="$NUOVO" && echo "Token rinnovato per altri 60 giorni"
+  else
+    echo "Token non rinnovato (normale se ha meno di 24 ore; se è scaduto rifallo e rilancia token-instagram.sh)"
+  fi
 fi
 
 cd "$REPO" || { echo "Repository non trovato in $REPO"; exit 1; }
@@ -46,11 +56,11 @@ ESITO=$?
 CHI=()
 [ -n "$(git config user.email)" ] || CHI=(-c "user.name=Statistiche dal Mac" -c "user.email=statistiche-mac@users.noreply.github.com")
 git add registro/post.csv
-git "${CHI[@]}" commit -q -m "Statistiche dal Mac: $(TZ=Europe/Rome date +%Y-%m-%d)" || { echo "Niente di nuovo da salvare"; exit 0; }
+git ${CHI[@]+"${CHI[@]}"} commit -q -m "Statistiche dal Mac: $(TZ=Europe/Rome date +%Y-%m-%d)" || { echo "Niente di nuovo da salvare"; exit 0; }
 for PROVA in 1 2 3 4; do
   if git push -q origin HEAD:main; then echo "Salvato: registro/post.csv"; exit 0; fi
   sleep $((PROVA * 5))
-  git fetch -q origin main && git "${CHI[@]}" rebase -q FETCH_HEAD
+  git fetch -q origin main && git ${CHI[@]+"${CHI[@]}"} rebase -q FETCH_HEAD
 done
 echo "Push non riuscito: i numeri non sono arrivati su GitHub"
 exit 1

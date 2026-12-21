@@ -14,9 +14,14 @@ Uso, dalla cartella del repository:
 
 Il token di Instagram non va MAI nel repository, che è pubblico: sta nel Portachiavi del Mac
 (strumenti/mac/token-instagram.sh) e arriva qui come variabile d'ambiente IG_ACCESS_TOKEN.
-API: Instagram API con login Instagram, host graph.instagram.com (versione in IG_API_VERSION, di base v25.0),
-permessi instagram_business_basic e instagram_business_manage_insights. I numeri arrivano con fino a 48 ore di ritardo.
-Esiti: 0 = fatto · 1 = errore · 2 = numeri non disponibili (manca il token, rete assente o token scaduto).
+API (21/12/2026): le app nuove di Meta usano l'«Unified login» → host graph.facebook.com (v27.0), permessi
+instagram_basic e instagram_manage_insights, account preso da /me/assigned_instagram_accounts. Funzionano ancora
+anche i token vecchi del login con Instagram (graph.instagram.com, v25.0) e quelli del login con Facebook
+(account Instagram collegato a una Pagina). Il tipo di token si capisce da solo; per forzarlo: IG_API_HOST,
+IG_API_VERSION, IG_ACCOUNT_ID. I numeri arrivano con fino a 48 ore di ritardo.
+  python3 strumenti/statistiche.py controlla               prova il token (account, permesso delle statistiche)
+Esiti: 0 = fatto · 1 = errore · 2 = numeri non disponibili (manca il token, rete assente o token scaduto)
+· 4 = token buono ma senza il permesso delle statistiche.
 Solo libreria standard di Python (3.9 o più nuovo)."""
 import argparse
 import csv
@@ -25,6 +30,7 @@ import io
 import json
 import os
 import re
+import ssl
 import statistics
 import sys
 import unicodedata
@@ -224,10 +230,37 @@ def riga_nuova(righe, quando, didascalia, nota):
 
 # ---------- API di Instagram ----------
 
-def chiama(url, parametri):
-    q = urllib.parse.urlencode(parametri)
-    with urllib.request.urlopen(f'{url}?{q}', timeout=40) as risposta:
+VERSIONI = {'graph.facebook.com': 'v27.0', 'graph.instagram.com': 'v25.0'}
+_CONTESTO = None
+
+
+def contesto_ssl():
+    """Certificati: quelli di Python più quelli del sistema (sul Mac /etc/ssl/cert.pem), così funziona anche con
+    i Python che non trovano i certificati da soli."""
+    global _CONTESTO
+    if _CONTESTO is None:
+        _CONTESTO = ssl.create_default_context()
+        for f in ('/etc/ssl/cert.pem', '/opt/homebrew/etc/ca-certificates/cert.pem'):
+            if os.path.exists(f):
+                try:
+                    _CONTESTO.load_verify_locations(f)
+                except (ssl.SSLError, OSError):
+                    pass
+        try:
+            import certifi  # se c'è, aiuta; se non c'è, pazienza
+            _CONTESTO.load_verify_locations(certifi.where())
+        except Exception:
+            pass
+    return _CONTESTO
+
+
+def apri(url):
+    with urllib.request.urlopen(url, timeout=40, context=contesto_ssl()) as risposta:
         return json.loads(risposta.read().decode('utf-8'))
+
+
+def chiama(url, parametri):
+    return apri(f'{url}?{urllib.parse.urlencode(parametri)}')
 
 
 def errore_api(e):
@@ -236,6 +269,61 @@ def errore_api(e):
         return corpo.get('error', {}).get('message', str(e))
     except Exception:
         return str(e)
+
+
+class TokenRifiutato(Exception):
+    pass
+
+
+def trova_account(token):
+    """Capisce che token è e dove stanno i post. Prova, in ordine: Unified login (graph.facebook.com,
+    /me/assigned_instagram_accounts), login con Facebook (Pagina con account Instagram), login con Instagram
+    (graph.instagram.com, /me). Restituisce {'base', 'percorso', 'username', 'host', 'modo'}."""
+    scelto = os.environ.get('IG_API_HOST', '').strip()
+    id_scelto = os.environ.get('IG_ACCOUNT_ID', '').strip()
+    errori = []
+    for host in ([scelto] if scelto else ['graph.facebook.com', 'graph.instagram.com']):
+        base = f"https://{host}/{os.environ.get('IG_API_VERSION') or VERSIONI.get(host, 'v27.0')}"
+        if host == 'graph.instagram.com':
+            try:
+                d = chiama(f'{base}/me', {'fields': 'user_id,username', 'access_token': token})
+                return {'base': base, 'percorso': 'me', 'username': d.get('username', ''), 'host': host,
+                        'modo': 'login con Instagram'}
+            except urllib.error.HTTPError as e:
+                errori.append(f'{host} (login con Instagram): {errore_api(e)}')
+            continue
+        # Unified login: gli account Instagram condivisi con l'app
+        conti = []
+        try:
+            d = chiama(f'{base}/me/assigned_instagram_accounts', {'access_token': token})
+            conti = [c['id'] for c in d.get('data', []) if c.get('id')]
+            if not conti:
+                errori.append(f'{host} (Unified login): nessun account Instagram condiviso con l\'app')
+        except urllib.error.HTTPError as e:
+            errori.append(f'{host} (Unified login): {errore_api(e)}')
+        modo = 'Unified login'
+        if not conti:  # login con Facebook: account Instagram collegato a una Pagina
+            try:
+                d = chiama(f'{base}/me/accounts', {'fields': 'instagram_business_account', 'access_token': token})
+                conti = [p['instagram_business_account']['id'] for p in d.get('data', [])
+                         if p.get('instagram_business_account', {}).get('id')]
+                modo = 'login con Facebook'
+            except urllib.error.HTTPError as e:
+                errori.append(f'{host} (login con Facebook): {errore_api(e)}')
+        if not conti:
+            continue
+        nomi = {}
+        for c in conti:
+            try:
+                nomi[c] = chiama(f'{base}/{c}', {'fields': 'username', 'access_token': token}).get('username', '')
+            except urllib.error.HTTPError:
+                nomi[c] = ''
+        if id_scelto:
+            scelta = id_scelto
+        else:
+            scelta = next((c for c in conti if nomi.get(c) == 'scopri__ai'), conti[0])
+        return {'base': base, 'percorso': scelta, 'username': nomi.get(scelta, ''), 'host': host, 'modo': modo}
+    raise TokenRifiutato(' · '.join(errori) or 'nessuna risposta')
 
 
 def valore(voce):
@@ -263,21 +351,71 @@ def metriche_post(base, token, media_id, nomi):
         return risultato
 
 
+CAMPI_MEDIA = 'id,caption,media_type,media_product_type,permalink,timestamp'
+
+
+def leggi_account(token):
+    """trova_account con i messaggi per il proprietario. Restituisce (account, esito)."""
+    try:
+        return trova_account(token), 0
+    except TokenRifiutato as e:
+        print(f'Meta non accetta il token: {e}')
+        print('Token scaduto, copiato a metà o senza permessi? Rifallo e rilancia strumenti/mac/token-instagram.sh.')
+    except urllib.error.URLError as e:
+        print(f'Rete non raggiungibile ({e.reason}): graph.facebook.com e graph.instagram.com devono essere raggiungibili.')
+    return None, 2
+
+
+def comando_controlla(_args):
+    """Prova il token: quale account vede, se legge i post e se ha il permesso delle statistiche."""
+    token = os.environ.get('IG_ACCESS_TOKEN', '').strip()
+    if not token:
+        print('Manca IG_ACCESS_TOKEN.')
+        return 2
+    conto, esito = leggi_account(token)
+    if conto is None:
+        return esito
+    print(f"Account: @{conto['username'] or conto['percorso']} · {conto['modo']} ({conto['host']})")
+    try:
+        ultimi = chiama(f"{conto['base']}/{conto['percorso']}/media",
+                        {'fields': CAMPI_MEDIA, 'limit': 1, 'access_token': token}).get('data', [])
+    except urllib.error.HTTPError as e:
+        print(f'Non riesco a leggere i post: {errore_api(e)}')
+        print('Manca il permesso instagram_basic (o instagram_business_basic)?')
+        return 4
+    esito = 0
+    if not ultimi:
+        print('Nessun post da leggere: il permesso delle statistiche lo vediamo al primo post.')
+    else:
+        try:
+            chiama(f"{conto['base']}/{ultimi[0]['id']}/insights", {'metric': 'reach', 'access_token': token})
+            print('Statistiche: ok (il token legge la copertura dei post).')
+        except urllib.error.HTTPError as e:
+            print(f'Statistiche: NO · {errore_api(e)}')
+            print('Aggiungi il permesso instagram_manage_insights (o instagram_business_manage_insights), '
+                  'rigenera il token e rilancia token-instagram.sh.')
+            esito = 4
+    print(f"HOST={conto['host']}")
+    return esito
+
+
 def comando_api(args):
     token = os.environ.get('IG_ACCESS_TOKEN', '').strip()
     if not token:
         print('Manca IG_ACCESS_TOKEN: i numeri non si possono leggere (vedi registro/README.md).')
         return 2
-    base = f"https://graph.instagram.com/{os.environ.get('IG_API_VERSION', 'v25.0')}"
+    conto, esito = leggi_account(token)
+    if conto is None:
+        return esito
+    base = conto['base']
     limite = oggi() - timedelta(days=args.giorni)
-    campi = 'id,caption,media_type,media_product_type,permalink,timestamp'
     try:
-        pagina = chiama(f'{base}/me/media', {'fields': campi, 'limit': 50, 'access_token': token})
+        pagina = chiama(f"{base}/{conto['percorso']}/media", {'fields': CAMPI_MEDIA, 'limit': 50, 'access_token': token})
     except urllib.error.HTTPError as e:
-        print(f'Instagram ha rifiutato la richiesta: {errore_api(e)} (token scaduto o senza permessi?)')
+        print(f'Instagram ha rifiutato la richiesta dei post: {errore_api(e)} (token senza permessi?)')
         return 2
     except urllib.error.URLError as e:
-        print(f'Rete non raggiungibile ({e.reason}): graph.instagram.com deve essere tra i siti permessi.')
+        print(f"Rete non raggiungibile ({e.reason}): {conto['host']} deve essere raggiungibile.")
         return 2
     media = []
     while True:
@@ -292,8 +430,7 @@ def comando_api(args):
         prossima = pagina.get('paging', {}).get('next')
         if finito or not prossima:
             break
-        with urllib.request.urlopen(prossima, timeout=40) as risposta:
-            pagina = json.loads(risposta.read().decode('utf-8'))
+        pagina = apri(prossima)
 
     righe = leggi_registro()
     letti = abbinati = 0
@@ -442,12 +579,13 @@ def main():
     i = sub.add_parser('importa')
     i.add_argument('file')
     sub.add_parser('riepilogo')
+    sub.add_parser('controlla')
     s = sub.add_parser('segna')
     s.add_argument('cartella', help='es. carousels/2026-12-17-news-argomento (basta anche il nome della cartella)')
     s.add_argument('valori', nargs='+', help='es. voto=4 "consiglio_seguito=in parte"')
     args = p.parse_args()
     return {'registro': comando_registro, 'api': comando_api, 'importa': comando_importa,
-            'riepilogo': comando_riepilogo, 'segna': comando_segna}[args.comando](args)
+            'riepilogo': comando_riepilogo, 'segna': comando_segna, 'controlla': comando_controlla}[args.comando](args)
 
 
 if __name__ == '__main__':

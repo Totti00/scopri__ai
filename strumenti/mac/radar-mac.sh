@@ -42,11 +42,11 @@ USCITA="notizie/mac/$ORA.md"
 CHI=()
 [ -n "$(git config user.email)" ] || CHI=(-c "user.name=Radar dal Mac" -c "user.email=radar-mac@users.noreply.github.com")
 git add "$USCITA"
-git "${CHI[@]}" commit -q -m "Radar dal Mac: $ORA" || { echo "Niente da salvare"; exit 0; }
+git ${CHI[@]+"${CHI[@]}"} commit -q -m "Radar dal Mac: $ORA" || { echo "Niente da salvare"; exit 0; }
 for PROVA in 1 2 3 4; do
   if git push -q origin HEAD:main; then echo "Salvato: $USCITA"; exit 0; fi
   sleep $((PROVA * 5))
-  git fetch -q origin main && git "${CHI[@]}" rebase -q FETCH_HEAD
+  git fetch -q origin main && git ${CHI[@]+"${CHI[@]}"} rebase -q FETCH_HEAD
 done
 echo "Push non riuscito: l'elenco non è arrivato su GitHub"
 exit 1
