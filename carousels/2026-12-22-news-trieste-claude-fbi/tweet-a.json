@@ -1,0 +1,40 @@
+{
+  "carosello": [
+    {
+      "tipo": "copertina",
+      "titolo": "Trieste: un uomo avrebbe chiesto a Claude ==come colpire== dei magistrati ma arriva *l'FBI*",
+      "corpo": 54,
+      "media": "media/tribunale-trieste.jpg",
+      "protagonista": "media/claude-icona.jpg"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Cosa avrebbe chiesto",
+      "testo": "Secondo i giornali, preparava l'appello contro una condanna e avrebbe caricato gli atti su Claude. Poi gli avrebbe chiesto come ==colpire== due magistrati e un consulente.",
+      "media": "media/claude-logo.png"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Il passaggio all'FBI",
+      "testo": "L'account sarebbe stato bloccato, con l'invito a farsi aiutare. Anthropic avrebbe avvisato l'FBI, che avrebbe *solo passato* la segnalazione alla polizia italiana.",
+      "media": "media/fbi.jpg"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "La perquisizione",
+      "testo": "A ottobre la squadra mobile gli avrebbe perquisito casa e sequestrato dei coltelli da cucina. Ora il caso sarebbe alla procura di Bologna. I giornali *non parlano di arresti*.",
+      "media": "media/titoli.png"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Cosa cambia per te",
+      "testo": "Le chat non sono un diario segreto. Anthropic scrive che sistemi automatici possono controllarle e che può avvisare le autorità se ritiene, in buona fede, che serva a evitare *gravi danni*.",
+      "media": "media/privacy.png"
+    },
+    {
+      "tipo": "chiusura",
+      "titolo": "Conosci chi racconta *tutto* all'AI?",
+      "pulsante": "📩 Mandalo a chi racconta tutto all'AI"
+    }
+  ]
+}

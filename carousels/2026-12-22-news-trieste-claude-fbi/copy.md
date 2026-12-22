@@ -1,9 +1,9 @@
-# Trieste, Claude e l'FBI (news, stile tweet, schema storia) — bozza del 22/12/2026
+# Trieste, Claude e l'FBI (news, stile tweet, schema storia) — finale, 22/12/2026
 
-Copertina: titolo del proprietario, parola per parola (corpo 54, 3 righe). Evidenze: ==come colpire== e *l'FBI*.
+Copertina scelta dal proprietario: la B (titolo accorciato, 70 px) con «come colpire» evidenziato. Evidenze: ==come colpire== e *l'FBI*. Il titolo intero resta in `tweet-a.json` e `exports/copertina-a.png`.
 
 ## Slide 1 (copertina)
-TRIESTE: UN UOMO AVREBBE CHIESTO A CLAUDE ==COME COLPIRE== DEI MAGISTRATI MA ARRIVA *L'FBI*
+TRIESTE: AVREBBE CHIESTO A CLAUDE ==COME COLPIRE== I GIUDICI. ARRIVA *L'FBI*
 Immagine: Palazzo di Giustizia di Trieste + icona di Claude nel cerchio.
 
 ## Slide 2 — COSA AVREBBE CHIESTO
@@ -45,6 +45,7 @@ Fonti: Il Piccolo, ANSA, Tgcom24, Open, privacy policy di Anthropic
 ```
 
 ## Copertine alternative
-- `exports/copertina-b.png`: titolo accorciato, 70 px, 3 righe: «Trieste: avrebbe chiesto a Claude come colpire i giudici. Arriva *l'FBI*» (stessa immagine)
+- `exports/copertina-a.png`: titolo intero del proprietario, 54 px
+- `exports/copertina-b.png`: titolo accorciato senza evidenziazione, 70 px, 3 righe: «Trieste: avrebbe chiesto a Claude come colpire i giudici. Arriva *l'FBI*» (stessa immagine)
 - `exports/copertina-c.png`: titolo intero, foto della sede dell'FBI
 - `exports/copertina-d.png`: titolo intero, i titoli di ANSA e Tgcom24

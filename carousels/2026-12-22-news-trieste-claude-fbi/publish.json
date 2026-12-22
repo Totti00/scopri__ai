@@ -1,0 +1,21 @@
+{
+  "tipo": "notizia",
+  "stile": "tweet",
+  "parole": [
+    "Claude",
+    "Trieste",
+    "FBI"
+  ],
+  "caption": "⚖️ Trieste, l'intelligenza artificiale Claude e l'FBI: secondo i giornali una chat finisce in una perquisizione\n\nUn uomo avrebbe chiesto a Claude, l'AI di Anthropic, come colpire due magistrati e un consulente. L'account sarebbe stato bloccato e la segnalazione passata dall'FBI alla polizia italiana.\n\nI giornali riprendono Il Piccolo. Non abbiamo trovato conferme ufficiali di Anthropic, FBI, polizia o procura.\n\nTu cosa ne pensi? 🤔💬\n\nFonti: Il Piccolo, ANSA, Tgcom24, Open, privacy policy di Anthropic\n\n📩 Mandalo a chi racconta tutto all'AI.\n\n#intelligenzaartificiale #Claude #Anthropic #privacy #Trieste",
+  "alt": [
+    "Palazzo di Giustizia di Trieste e logo di Claude. Titolo: «Trieste: avrebbe chiesto a Claude come colpire i giudici. Arriva l'FBI».",
+    "Logo di Claude, l'AI di Anthropic. «Cosa avrebbe chiesto»: secondo i giornali, come colpire due magistrati e un consulente.",
+    "Sede dell'FBI a Washington con le bandiere americane. «Il passaggio all'FBI»: la segnalazione sarebbe arrivata alla polizia italiana.",
+    "I titoli di ANSA e Tgcom24 del 21 dicembre sul caso. «La perquisizione»: i giornali non parlano di arresti.",
+    "Privacy Policy di Anthropic in inglese, evidenziato «prevent serious harm», cioè evitare gravi danni. «Cosa cambia per te».",
+    "Logo Scopri AI. «Conosci chi racconta tutto all'AI?» Pulsante: mandalo a chi racconta tutto all'AI. Seguici per le prossime notizie."
+  ],
+  "pinned": [
+    "📷 Foto: Palazzo di Giustizia di Trieste, Antonio Marano (CC BY 2.0) · Sede dell'FBI, VillageHero (CC BY-SA 2.0). Immagini ritagliate."
+  ]
+}

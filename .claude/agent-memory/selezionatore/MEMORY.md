@@ -34,7 +34,7 @@ Una riga per scelta, la più recente in fondo. La aggiunge il regista dopo la fe
 - 15/12 · consiglio 1 c Storia → 1 b scoperte tweet · 2 b Reel · 3 a storia tweet
 - 16/12 · consiglio 1 b Storia → 4, Reel r2 (Lyria 4) · sera, dal radar: Reel della roulette con un titolo più forte
 - 17/12 · consiglio 1 c Storia tweet → 1 c Storia tweet (uguale)
-- 22/12 · consiglio 1 a Scoperte tweet + 3 solo Reel r1 → 2 storia tweet (Trieste, titolo suo, lungo e da racconto) · 3 solo Reel (titolo suo: «Starship l'ha fatto di nuovo! La torre ha preso il razzo al volo.»), tweet A con «di nuovo!» evidenziato e «al volo» in lilla
+- 22/12 · consiglio 1 a Scoperte tweet + 3 solo Reel r1 → 2 storia tweet (Trieste, titolo suo, lungo e da racconto) · 3 solo Reel (titolo suo: «Starship l'ha fatto di nuovo! La torre ha preso il razzo al volo.»), tweet A con «di nuovo!» evidenziato e «al volo» in lilla · per Trieste copertina B (titolo accorciato, più grande) con «come colpire» evidenziato
 
 ## Cosa dicono i numeri
 La riscrive lo `statistico` ogni lunedì, dai numeri veri di Instagram (`registro/post.csv`). Primo report: `registro/report/2026-12-21.md`.

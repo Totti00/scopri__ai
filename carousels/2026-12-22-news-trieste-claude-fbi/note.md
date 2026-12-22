@@ -15,3 +15,8 @@
 - Le due foto hanno licenza Creative Commons, che chiede di citare l'autore. La nostra regola mette in caption solo «Fonti»: si può aggiungere «Foto: Antonio Marano (CC BY 2.0), VillageHero (CC BY-SA 2.0)». Decide il proprietario.
 - Il Palazzo di Giustizia di Trieste è un luogo legato alla città, non la scena del fatto.
 - La Privacy Policy citata è quella in vigore oggi, non per forza quella di ottobre.
+
+## Finale (22/12)
+- Copertina B con «come colpire» evidenziato (scelta del proprietario).
+- Autori delle foto nel commento da fissare (`pubblicazione/03-commento-fissato-1.txt`): la caption tiene solo «Fonti», come da regola.
+- Orario: 12:30. Musica: base strumentale da suspense, senza voce.
