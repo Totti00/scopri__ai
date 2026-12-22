@@ -21,6 +21,7 @@ Il JSON (si può avere solo "reel", solo "carosello" o tutti e due):
   "carosello": [
     {"tipo": "copertina", "titolo": "Una smart TV piena di pubblicità, *ripulita dall'AI*",
      "media": "media/tv.mp4", "inizio": 0, "durata": 8, "protagonista": "media/volto.jpg", "verticale": 0.5},
+                                         ("corpo": 54 → titolo più piccolo, fino a 4 righe: solo per i titoli lunghi scritti dal proprietario, 22/12/2026)
     {"tipo": "slide", "titolo": "Cosa è successo", "testo": "Due o tre frasi: chi, cosa, perché conta.",
      "media": "media/dopo.jpg", "adatta": "contain"},
     {"tipo": "slide", "titolo": "01 e 02", "media": "media/schede-01.png", "finestra": "alta"},
@@ -146,8 +147,8 @@ def pagina_copertina(s, cartella):
     sfumato = ('<div class="abs" style="left:0;top:480px;width:1080px;height:422px;'
                'background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.75) 60%,#000 100%)"></div>')
     return documento(1080, 1350, maschera(1080, 1350, 0, 0, 1080, 900) + sfumato + prot + LINEA_LOGO +
-                     f'<div class="abs" data-max="3" data-nome="titolo della copertina" style="left:50px;top:915px;width:980px;'
-                     f'text-align:center;font:900 70px/1.04 Google Sans Flex;color:#fff;letter-spacing:-0.5px">{marca(s["titolo"], True)}</div>'
+                     f'<div class="abs" data-max="{4 if s.get("corpo", 70) <= 56 else 3}" data-nome="titolo della copertina" style="left:50px;top:915px;width:980px;'
+                     f'text-align:center;font:900 {s.get("corpo", 70)}px/1.04 Google Sans Flex;color:#fff;letter-spacing:-0.5px">{marca(s["titolo"], True)}</div>'
                      '<div class="abs" style="left:0;top:1288px;width:1080px;text-align:center;font:700 24px Google Sans Flex;'
                      'color:rgba(255,255,255,.85);letter-spacing:3px">SCORRI PER SAPERNE DI PIÙ →</div>')
 
