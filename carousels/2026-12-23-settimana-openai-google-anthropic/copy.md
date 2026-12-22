@@ -1,10 +1,10 @@
-# OpenAI, Google e Anthropic: 9 novità in 7 giorni — STILE TWEET (BOZZA del 22/12/2026)
+# OpenAI, Google e Anthropic: 9 novità in 7 giorni — STILE TWEET (FINALE, 22/12/2026)
 
 _Rubrica: news della settimana. Scelta del proprietario, fuori menu: solo le uscite di questa settimana (16–21 dicembre) di Anthropic, OpenAI e Google, 3 per azienda, con la copertina video presa dal suo link su X. Notizie cercate e verificate dal regista, 2 fonti ciascuna (`notizie/2026-12-22.md`, sezione 5)._
 
-_File: `tweet.json` (copertina + 9 notizie + chiusura = 11 slide), `tweet-b.json`, `tweet-c.json`, `tweet-d.json` (solo copertina), `caption.txt`. Resi con `python3 strumenti/tweet.py … --anteprima` in `exports/slide-01…11.png`, `exports/contact-sheet.jpg`, `exports/copertina-b.png`, `copertina-c.png`, `copertina-d.png`. Niente Reel._
+_File: `tweet.json` (copertina + 9 notizie + chiusura = 11 slide), `tweet-b.json`, `tweet-c.json`, `tweet-d.json` (solo copertina), `caption.txt`. Resi con `python3 strumenti/tweet.py … --anteprima` in `exports/slide-01…11.png`, `exports/contact-sheet.jpg`, `exports/copertina-b.png`, `copertina-c.png`, `copertina-d.png`. Niente Reel. Copertina scelta dal proprietario: la **a** (`tweet.json`)._
 
-**Immagini:** tutte vere e a colori, intere nelle slide interne, niente scritte sotto. L'eccezione è la copertina: è un fotomontaggio fatto con l'AI, con la scritta «Fotomontaggio» sull'immagine. In finale tutte le slide diventano MP4, tranne la 4 (foto) e la 11 (chiusura).
+**Immagini:** tutte vere e a colori, intere nelle slide interne, niente scritte sotto. L'eccezione è la copertina: è un fotomontaggio fatto con l'AI, con la scritta «Fotomontaggio» sull'immagine. Tutte le slide sono MP4 muti, tranne la 4 (foto) e la 11 (chiusura).
 
 ### 01 — Copertina
 - **Titolo (3 righe, maiuscolo):** OPENAI, GOOGLE E ANTHROPIC *SCATENATI*: 9 NOVITÀ IN 7 GIORNI
@@ -77,6 +77,18 @@ Fonti: Anthropic, OpenAI, Google, TechCrunch, The Verge, Axios, DDay.it, Android
 📩 Mandalo a chi si è perso tutto
 
 #intelligenzaartificiale #chatgpt #gemini #claude #notizieai
+```
+
+### Commento fissato
+```
+Dove trovarle 👇
+1 Claude 3D Builds: in una chat scrivi «usa 3D Builds» (Pro, Max, Ultra)
+2 ChatGPT: app per telefono, avvia la voce e tocca l'icona del video (da Plus)
+3 Gemini Helium: app Gemini
+5 Bite Size Town: sul sito di OpenAI, per Windows e Mac
+6 Gemini Live Duplex 1: ai.studio/live-duplex
+7 Claude che scrive: app per computer, si accende nelle impostazioni
+9 Google Vids: vids.new
 ```
 
 ### Note sui contenuti (cautele)

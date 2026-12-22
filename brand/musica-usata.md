@@ -8,5 +8,6 @@ Il `costruttore-post` la legge **prima** di suggerire i brani e non ripropone ni
 | 15/10/2026 | `2026-10-15-news-lampo-google-play-app-ai` | da confermare (consigliato: Justice – Genesis) |
 | 19/10/2026 | `2026-10-19-reel-uovo-sei-ai` (Reel) | da confermare (consigliato: M83 – Outro) |
 | 16/12/2026 | `2026-12-16-news-astra-roulette` (Reel) | da confermare (consigliato: David Holmes – 69 Police) |
+| 23/12/2026 | `2026-12-23-settimana-openai-google-anthropic` | da confermare (consigliato: AGONY – Demon Mode, la musica del video di copertina) |
 
 Regole: nessun brano si ripete, né lo stesso brano né lo stesso artista di fila; solo strumentali (regole in `brand/crescita.md`).
