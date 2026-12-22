@@ -34,6 +34,7 @@ Il formato del JSON è in cima a `strumenti/tweet.py`. Escono gli stessi file de
 ## 2) Copertina del carosello 1080×1350
 - Foto o video nei primi 900 px, sfumato verso il nero da y 480 a y 900.
 - Facoltativa la foto del protagonista in un cerchio di 300 px con bordo bianco di 6 px, a x 70, y 470 (`"protagonista"`).
+- **Fotomontaggio** (22/12/2026): se il video o la foto è un montaggio con una persona, `"etichetta": "Fotomontaggio"` mette la scritta bianca in alto a sinistra sull'immagine (vale anche per le slide interne). È obbligatoria: regola 4 di `CLAUDE.md`.
 - A y 858: due linee bianche sottili (55%) di 250 px con al centro "SCOPRI" Google Sans Flex Black 28 + "AI" in un riquadro `#8FA3FF` con testo `#0B0E22` (il marchio di questo stile).
 - Titolo centrato da y 915, largo 980, Google Sans Flex Black 70 px, **MAIUSCOLO**, interlinea 1.04, **al massimo 3 righe** (con 4 toccherebbe i pallini di Instagram, a y ~1232).
 - In fondo, a y 1288: "SCORRI PER SAPERNE DI PIÙ →", Google Sans Flex Bold 24, spaziatura 3 px, bianco 85%.

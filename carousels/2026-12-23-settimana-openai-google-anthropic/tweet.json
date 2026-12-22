@@ -1,0 +1,83 @@
+{
+  "carosello": [
+    {
+      "tipo": "copertina",
+      "titolo": "OpenAI, Google e Anthropic *scatenati*: 9 novità in 7 giorni",
+      "media": "media/copertina-ballo-giro.mp4",
+      "posizione": 0.14,
+      "etichetta": "Fotomontaggio"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "1 · Claude progetta giocattoli",
+      "testo": "Descrivi un oggetto e Claude lo *progetta in 3D*, pronto da stampare. Questo unicorno muove le zampe e batte le ali quando lo spingi. La funzione si chiama 3D Builds e serve l'abbonamento.",
+      "media": "media/claude-3d-builds.mp4",
+      "inizio": 4.8,
+      "durata": 21.5
+    },
+    {
+      "tipo": "slide",
+      "titolo": "2 · ChatGPT ti guarda e ti guida",
+      "testo": "Ora ChatGPT parla, ascolta e *guarda dalla fotocamera* nello stesso momento. Nello spot ti guida mentre cambi una gomma o tagli i capelli a qualcuno. Serve un abbonamento, da Plus in su.",
+      "media": "media/chatgpt-video-dal-vivo.mp4",
+      "inizio": 39.75,
+      "durata": 24.8
+    },
+    {
+      "tipo": "slide",
+      "titolo": "3 · Il dino di Chrome è un robot",
+      "testo": "È il dinosauro che compare su Chrome quando manca internet. In un weekend *Gemini Helium*, la nuova AI di Google, ne ha progettato i pezzi e gli ha insegnato a camminare.",
+      "media": "media/dino-chrome-robot.jpg"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "4 · Claude finisce il puzzle",
+      "testo": "Opus 5.6, il nuovo Claude, monta 144 pezzi con il mouse in circa *16 minuti*. Nella stessa prova il modello di prima è rimasto a 24. Da lunedì anche chi usa Claude gratis ha un modello nuovo.",
+      "media": "media/claude-puzzle-confronto.mp4",
+      "inizio": 30,
+      "durata": 26
+    },
+    {
+      "tipo": "slide",
+      "titolo": "5 · Un gioco in due settimane",
+      "testo": "Sei una spillatrice: mordi, cresci e alla fine *ti mangi la casa*. È uno dei due giochi che OpenAI ha creato in due settimane con GPT-Ada, la sua AI riservata a poche aziende. Si scarica per PC e Mac.",
+      "media": "media/bite-size-town.mp4",
+      "inizio": 2.3,
+      "durata": 26
+    },
+    {
+      "tipo": "slide",
+      "titolo": "6 · Gemini indovina il disegno",
+      "testo": "Tu disegni alla lavagna e Gemini *prova a indovinare* mentre la penna si muove: guarda, ascolta e parla insieme. Si chiama Gemini Live Duplex 1 e per ora si prova su Google AI Studio, meglio in inglese.",
+      "media": "media/gemini-indovina-disegno.mp4",
+      "inizio": 16.5,
+      "durata": 22
+    },
+    {
+      "tipo": "slide",
+      "titolo": "7 · Parli e Claude scrive",
+      "testo": "Tieni premuto un tasto, dici «rispondi che giovedì va bene» e Claude *scrive il messaggio* dove hai il cursore, in quasi tutti i programmi del computer. C'è anche nel piano gratis.",
+      "media": "media/claude-scrive-per-te.mp4",
+      "inizio": 1.6
+    },
+    {
+      "tipo": "slide",
+      "titolo": "8 · Ben 896 pagine di matematica",
+      "testo": "OpenAI dice che la sua AI ha dimostrato *una parte* di uno dei 7 Problemi del Millennio, aperto dagli anni '60. In palio c'è 1 milione di dollari, ma i matematici devono ancora confermare.",
+      "media": "media/openai-896-pagine.mp4"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "9 · Fino a 25 video AI gratis",
+      "testo": "Fino al 31 gennaio Google Vids ti fa creare fino a *25 video con l'AI* senza pagare: prima erano 4 al mese. Basta un account Google. Si usa dal computer, su vids.new.",
+      "media": "media/google-vids.mp4",
+      "inizio": 43.95,
+      "durata": 16.3
+    },
+    {
+      "tipo": "chiusura",
+      "titolo": "Conosci qualcuno che *non ci sta più dietro*?",
+      "pulsante": "📩 Mandalo a chi si è perso tutto"
+    }
+  ]
+}

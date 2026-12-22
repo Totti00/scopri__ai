@@ -22,6 +22,8 @@ Il JSON (si può avere solo "reel", solo "carosello" o tutti e due):
     {"tipo": "copertina", "titolo": "Una smart TV piena di pubblicità, *ripulita dall'AI*",
      "media": "media/tv.mp4", "inizio": 0, "durata": 8, "protagonista": "media/volto.jpg", "verticale": 0.5},
                                          ("corpo": 54 → titolo più piccolo, fino a 4 righe: solo per i titoli lunghi scritti dal proprietario, 22/12/2026)
+                                         ("etichetta": "Fotomontaggio" → scritta piccola in alto a sinistra sull'immagine: obbligatoria se il video o la foto
+                                          è un fotomontaggio con una persona, regola 4 di CLAUDE.md; vale anche per le slide interne, 22/12/2026)
     {"tipo": "slide", "titolo": "Cosa è successo", "testo": "Due o tre frasi: chi, cosa, perché conta.",
      "media": "media/dopo.jpg", "adatta": "contain"},
     {"tipo": "slide", "titolo": "01 e 02", "media": "media/schede-01.png", "finestra": "alta"},
@@ -139,6 +141,14 @@ LINEA_LOGO = (f'<div class="abs" style="left:0;top:858px;width:1080px;display:fl
               f'<div style="width:250px;height:2px;background:rgba(255,255,255,.55)"></div></div>')
 
 
+def etichetta(s, top):
+    """Scritta «Fotomontaggio» (o altra) sull'immagine, in alto a sinistra, senza riquadro né pallino (regola 4 di CLAUDE.md)."""
+    if not s.get("etichetta"):
+        return ""
+    return (f'<div class="abs" data-max="1" data-nome="etichetta" style="left:44px;top:{top}px;width:760px;font:700 30px/1.2 Google Sans Flex;color:#fff;'
+            f'text-shadow:0 0 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.9)">{html.escape(s["etichetta"])}</div>')
+
+
 def pagina_copertina(s, cartella):
     prot = ""
     if s.get("protagonista"):
@@ -146,7 +156,7 @@ def pagina_copertina(s, cartella):
                 f'box-sizing:border-box;overflow:hidden;background:#111 url(\'{(cartella / s["protagonista"]).as_uri()}\') center/cover"></div>')
     sfumato = ('<div class="abs" style="left:0;top:480px;width:1080px;height:422px;'
                'background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.75) 60%,#000 100%)"></div>')
-    return documento(1080, 1350, maschera(1080, 1350, 0, 0, 1080, 900) + sfumato + prot + LINEA_LOGO +
+    return documento(1080, 1350, maschera(1080, 1350, 0, 0, 1080, 900) + sfumato + prot + etichetta(s, 40) + LINEA_LOGO +
                      f'<div class="abs" data-max="{4 if s.get("corpo", 70) <= 56 else 3}" data-nome="titolo della copertina" style="left:50px;top:915px;width:980px;'
                      f'text-align:center;font:900 {s.get("corpo", 70)}px/1.04 Google Sans Flex;color:#fff;letter-spacing:-0.5px">{marca(s["titolo"], True)}</div>'
                      '<div class="abs" style="left:0;top:1288px;width:1080px;text-align:center;font:700 24px Google Sans Flex;'
@@ -157,7 +167,7 @@ def pagina_slide(s):
     # "finestra": "alta" (23/10/2026, post di prompt con due schede per slide): niente testo, solo il titoletto,
     # e la foto/scheda da y 290 a y 1190 (alta 900) invece di 520–1128.
     alta = s.get("finestra") == "alta"
-    return documento(1080, 1350, maschera(1080, 1350, 0, 290 if alta else 520, 1080, 900 if alta else 608) +
+    return documento(1080, 1350, maschera(1080, 1350, 0, 290 if alta else 520, 1080, 900 if alta else 608) + etichetta(s, 310 if alta else 540) +
                      f'<div class="abs" style="right:44px;top:40px">{testa(78, 30, 25, 14)}</div>' +
                      (f'<div class="abs" data-max="1" data-nome="titoletto" style="left:60px;top:200px;width:960px;font:800 40px/1.2 Google Sans Flex;'
                       f'color:#fff;letter-spacing:-0.2px">{marca(s["titolo"], True)}</div>' if s.get("titolo") else "") +
@@ -308,10 +318,15 @@ def main():
                         componi(cornice, 1080, 1350, fin, media, s, uscite / f"slide-{nn}-completo.mp4", intero=True, predefinito=predefinito)
                 print(f"slide-{nn}.png")
             pngs = sorted(uscite.glob("slide-[0-9][0-9].png"))
-            esegui(["ffmpeg", "-y", "-v", "error", *sum((["-i", str(p)] for p in pngs), []), "-filter_complex",
-                    "".join(f"[{k}:v]scale=360:450[s{k}];" for k in range(len(pngs))) +
-                    "".join(f"[s{k}]" for k in range(len(pngs))) + f"hstack=inputs={len(pngs)}" if len(pngs) > 1 else "scale=360:450",
-                    "-frames:v", "1", "-update", "1", str(uscite / "contact-sheet.jpg")])
+            n = len(pngs)
+            if n <= 6:
+                foglio = "".join(f"[{k}:v]scale=360:450[s{k}];" for k in range(n)) + "".join(f"[s{k}]" for k in range(n)) + f"hstack=inputs={n}" \
+                    if n > 1 else "scale=360:450"
+            else:   # tante slide: griglia da 4 colonne, più grande, così si legge dal telefono (22/12/2026)
+                foglio = "".join(f"[{k}:v]scale=540:675,setsar=1,format=rgb24[s{k}];" for k in range(n)) + "".join(f"[s{k}]" for k in range(n)) + \
+                    f"concat=n={n}:v=1:a=0,tile=4x{-(-n // 4)}:padding=12:margin=12:color=0x333333"
+            esegui(["ffmpeg", "-y", "-v", "error", *sum((["-i", str(p)] for p in pngs), []), "-filter_complex", foglio,
+                    "-frames:v", "1", "-update", "1", "-q:v", "3", str(uscite / "contact-sheet.jpg")])
             print("Creato exports/contact-sheet.jpg")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
