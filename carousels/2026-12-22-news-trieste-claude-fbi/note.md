@@ -19,4 +19,14 @@
 ## Finale (22/12)
 - Copertina B con «come colpire» evidenziato (scelta del proprietario).
 - Autori delle foto nel commento da fissare (`pubblicazione/03-commento-fissato-1.txt`): la caption tiene solo «Fonti», come da regola.
-- Orario: 12:30. Musica: base strumentale da suspense, senza voce.
+- Orario: 12:30.
+
+## Musica consigliata
+1. **Nicholas Britell – Succession (Main Title Theme)** (strumentale; pianoforte e ritmo, tesa ed elegante: partire da dove entra la batteria).
+2. **John Carpenter – Assault on Precinct 13 (Main Title)** (strumentale; synth secco, aria da film poliziesco).
+3. **Cliff Martinez – Wanna Fight** (strumentale; elettronica cupa che cresce).
+
+Nessuna è in `brand/musica-usata.md`. Da controllare nella libreria di Instagram.
+
+## Musica usata
+Da scrivere quando il proprietario sceglie (anche in `brand/musica-usata.md`).
