@@ -21,7 +21,7 @@ _File: `tweet.json` (copertina + 9 notizie + chiusura = 11 slide), `tweet-b.json
 
 ### 04 — 3 · IL DINO DI CHROME È UN ROBOT
 - **Testo:** È il dinosauro che compare su Chrome quando manca internet. In un weekend *Gemini Helium*, la nuova AI di Google, ne ha progettato i pezzi e gli ha insegnato a camminare.
-- **Media:** foto, fotogramma del video ufficiale Google (`media/dino-chrome-robot.jpg`): il robot con il cappello di Natale. Le scritte «Hero walk & wave» e «1.3×» sono del video originale.
+- **Media:** video ufficiale Google (`media/dino-chrome-robot.mp4`, da 92,8 s per 11,3 s): il robot con il cappello di Natale cammina. Le scritte «Hero walk & wave» e «1.3×» sono del video originale.
 
 ### 05 — 4 · CLAUDE FINISCE IL PUZZLE
 - **Testo:** Opus 5.6, il nuovo Claude, monta 144 pezzi con il mouse in circa *16 minuti*. Nella stessa prova il modello di prima è rimasto a 24. Da lunedì anche chi usa Claude gratis ha un modello nuovo.

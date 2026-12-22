@@ -9,6 +9,8 @@
 ## Decisione del proprietario (22/12)
 - Copertina **a**, nessun'altra modifica. Ha chiesto dell'audio della copertina, ha ricevuto anche la versione con l'audio originale e ha scelto la **copertina muta** (`exports/slide-01.mp4`, come tutte le altre slide).
 
+- Slide 4: ha chiesto il video al posto della foto. Trovato su X (@googledevs), messo il pezzo in cui il robot cammina.
+
 ## Dubbi
 - **Copertina:** non si sa chi ha fatto il montaggio né chi è l'uomo in giacca. Il titolo parla delle aziende, non di lui, e non gli mette in bocca niente.
 - **Copertina, diritti:** la scena originale è della diretta di Crossmauz (2022), citato in caption. Resta il rischio che Instagram la tolga.

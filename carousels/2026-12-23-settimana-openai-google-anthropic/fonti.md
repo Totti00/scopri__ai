@@ -26,7 +26,7 @@ In caption: "Fonti: Anthropic, OpenAI, Google, TechCrunch, The Verge, Axios, DDa
 - Google, 18/12: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
 - Google per sviluppatori: https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/
 - DDay.it · HDblog, 19/12
-- Video YouTube i9DWEDar2ok (da qui non si scarica: usato un fotogramma)
+- Video: https://x.com/googledevs/status/2133964784853024872 (118 s; è lo stesso di YouTube i9DWEDar2ok, che da qui non si scarica)
 
 ## 5 · Il gioco Bite Size Town
 - OpenAI, 21/12: https://openai.com/index/next-generation-game-development («you grow until the house you've been exploring fits between your jaws»)
@@ -63,7 +63,8 @@ In caption: "Fonti: Anthropic, OpenAI, Google, TechCrunch, The Verge, Axios, DDa
 | 1 | `media/copertina-ballo-giro.mp4` | rimontaggio nostro del video qui sopra | 7,5 s; comando per rifarlo in `note.md` |
 | 2 | `media/claude-3d-builds.mp4` | Anthropic, dalla pagina di 3D Builds: https://assets.claude.com/1c470a6abee452f8d39790ae297e46a03d5d1f11.mp4 | 27,6 s; slide da 4,8 s per 21,5 s |
 | 3 | `media/chatgpt-video-dal-vivo.mp4` | OpenAI, https://x.com/OpenAI/status/2133960979360985268 | 76 s; slide da 39,75 s per 24,8 s |
-| 4 e copertina d | `media/dino-chrome-robot.jpg` | Google, fotogramma del video YouTube i9DWEDar2ok | 1280×720 |
+| 4 | `media/dino-chrome-robot.mp4` | Google for Developers, https://x.com/googledevs/status/2133964784853024872 | 118 s; slide da 92,8 s per 11,3 s |
+| copertina d | `media/dino-chrome-robot.jpg` | Google, fotogramma dello stesso video | 1280×720 |
 | 5 | `media/claude-puzzle-confronto.mp4` | Anthropic, https://x.com/claudeai/status/2135097195284324682 | 60 s; slide da 30 s per 26 s |
 | 6 | `media/bite-size-town.mp4` | OpenAI, dalla pagina del gioco: https://cdn.openai.com/ctf-cdn/9a996f82-281c-4bc5-a26c-28a329acef6f/3c1af2dacf3b726847c06b2b3cceddea.mp4 | 39 s, ridotto da 2560×1440 a 1920×1080; slide da 2,3 s per 26 s |
 | 7 | `media/gemini-indovina-disegno.mp4` | Google, https://x.com/Google/status/2133291712613380552 | 47 s; slide da 16,5 s per 22 s |

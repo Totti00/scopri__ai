@@ -27,7 +27,9 @@
       "tipo": "slide",
       "titolo": "3 · Il dino di Chrome è un robot",
       "testo": "È il dinosauro che compare su Chrome quando manca internet. In un weekend *Gemini Helium*, la nuova AI di Google, ne ha progettato i pezzi e gli ha insegnato a camminare.",
-      "media": "media/dino-chrome-robot.jpg"
+      "media": "media/dino-chrome-robot.mp4",
+      "inizio": 92.8,
+      "durata": 11.3
     },
     {
       "tipo": "slide",
