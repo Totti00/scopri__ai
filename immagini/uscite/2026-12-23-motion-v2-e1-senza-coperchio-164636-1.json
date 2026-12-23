@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-23-motion-v2-e1-senza-coperchio-164636-1",
+  "prompt": "Remove the white pot lid from the robot's head. The top of the head becomes a smooth, rounded, cream-white wooden surface with the same fine texture as the rest of the face, softly lit from the upper left, and the plain blue paper background fills the space where the lid was. Keep the robot's two eyes, the stitched smile, the blue body, the round porthole, both arms, the boots, the blue background, the light and the framing exactly the same.",
+  "creata": 1798040796,
+  "creata_alle": "2026-12-23T16:46:36+01:00",
+  "base": "immagini/basi/2026-12-23-motion-v2-e1-senza-coperchio-164636.jpg",
+  "forza": 1.0,
+  "registro": "Backend: remote\nConnecting... [ ] 0  %\nProcessing... [ ] 10 %\nProcessing... [ ] 10 %\nSampling... 1 / 16 [ ] 6  %\nSampling... 2 / 16 [ ] 13 %\nSampling... 3 / 16 [ ] 19 %\nSampling... 4 / 16 [ ] 25 %\nSampling... 5 / 16 [ ] 31 %\nSampling... 6 / 16 [ ] 38 %\nSampling... 7 / 16 [ ] 44 %\nSampling... 8 / 16 [█] 50 %\nSampling... 9 / 16 [█] 56 %\nSampling... 10 / 16 [█] 63 %\nSampling... 11 / 16 [█] 69 %\nSampling... 12 / 16 [█] 75 %\nSampling... 13 / 16 [█] 81 %\nSampling... 14 / 16 [█] 88 %\nSampling... 15 / 16 [█] 94 %\nSampling... 16 / 16 [█] 95 %\nFinishing... [█] 95 %\nFinishing... [█] 90 %\n2026-12-23T17:02:49+0100 info com.draw-things.remote-image-generator: [RemoteImageGenerator] Received generated image data\n2026-12-23T17:02:49+0100 info com.draw-things.remote-image-generator: [RemoteImageGenerator] Stream completed with status: ok (0)\nGenerated [█] 100%\nWrote: /var/folders/4c/jfg8vck57hsd8pjngw6jthn00000gn/T/scopri-immagini-pezzi.cbjFdh/2026-12-23-motion-v2-e1-senza-coperchio-164636-1.png\nGeneration timing:\n  Total generation time (including model loading): 103.06 s\n  Sampling step time (16 step(s)): avg 5.89 s, median 5.86 s",
+  "modello": "flux_3_klein_i8x.ckpt",
+  "seed": 385414276,
+  "secondi": 104,
+  "larghezza": 704,
+  "altezza": 1280,
+  "fatta": "2026-12-23T17:02:50+0100"
+}
