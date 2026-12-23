@@ -1,0 +1,71 @@
+{
+ "fps": 30,
+ "frames": 432,
+ "bpm": 100,
+ "beat": 18,
+ "pages": {
+  "P0": 0,
+  "P1": 72,
+  "P2": 108,
+  "P3": 144,
+  "P4": 180,
+  "P5": 216,
+  "storm": 252,
+  "P6": 288,
+  "back": 414,
+  "loop": 432
+ },
+ "knocks": [
+  0,
+  8,
+  36,
+  44
+ ],
+ "peek": 18,
+ "silence": 54,
+ "tremble": 64,
+ "waves": [
+  {
+   "to": "P1",
+   "start": 66,
+   "len": 13,
+   "pattern": "center"
+  },
+  {
+   "to": "P2",
+   "start": 102,
+   "len": 13,
+   "pattern": "left"
+  },
+  {
+   "to": "P3",
+   "start": 138,
+   "len": 13,
+   "pattern": "diagonal"
+  },
+  {
+   "to": "P4",
+   "start": 174,
+   "len": 13,
+   "pattern": "checker"
+  },
+  {
+   "to": "P5",
+   "start": 210,
+   "len": 13,
+   "pattern": "right"
+  }
+ ],
+ "logo": 288,
+ "segui": 306,
+ "line": 324,
+ "ring": [
+  342,
+  360
+ ],
+ "back_wave": {
+  "start": 414,
+  "len": 16,
+  "pattern": "center"
+ }
+}
