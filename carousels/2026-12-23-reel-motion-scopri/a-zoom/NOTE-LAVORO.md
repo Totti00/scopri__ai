@@ -11,3 +11,7 @@
 - `mondi.js`: `MOON` = pose della Luna tirata/lanciata; `bob`, `raise`, `beat` = danza e salto del robot (f448, `end.jump` in timeline.json).
 - `motore.js`: zoom sempre in avanti (`EASE`, `settle`), `moveOf` + shader `copy` = scia piena dell'otturatore, `limb` = arti rigidi. `lavoro/misura.cjs` controlla che lo zoom non torni mai indietro.
 - Fotogrammi finali: /tmp/claude-0/s/338458521755/scratchpad/motion/v2/lavoro-a/F ; finale: ../prototipo-a.mp4 (`lavoro/codifica.sh`).
+
+## Ultimo ritocco (23/12/2026, sera)
+- L'allargamento dell'inquadratura prima del coperchio (f365–388) ora parte morbido: `camera()` in `motore.js`, riga `place2`.
+- `prototipo-a.mp4` è codificato con CRF 20 (24 MB): da vicino è uguale al CRF 17 (83 MB).

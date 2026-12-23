@@ -35,7 +35,7 @@ const settle=(l,v)=>{ if(l<=0) return 0; const A=Math.min(4*Math.abs(v),.010); r
 const LV={}; const endSpeed=k=>LV[k]??=(()=>{ const j=(k+5)%6, g=f=>{const c=camera(j,f);return c.Lh+c.Ld-Math.log(c.V)}; const a=ARR[j+1]; return (g(a)-g(a-.4))/.4 })();
 function camera(k,f){ // local camera of world k at (continuous) film frame f; f may be before the landing
   const w=CFG[ORDER[k]], l=f-ARR[k]; let pl=w.place;
-  if(w.place2){ const e=back((l-47)/20,1.1); pl=pl.map((v,i)=>mix(v,w.place2[i],l>47?e:0)); }
+  if(w.place2){ const e=back(Math.pow(clamp((l-44.5)/21.5),1.45),1.1); pl=pl.map((v,i)=>mix(v,w.place2[i],l>44.5?e:0)); }
   const P=[w.hole[0]*pl[0]+pl[1],w.hole[1]*pl[0]+pl[2]], R=w.hole[2]*pl[0];
   const p=(f-(ARR[k+1]-LEN[k]))/LEN[k], e=EASE(p), sl=l>0?l:-30*(1-Math.exp(l/30));
   const Lh=w.rate*sl*(1-e), Ld=e*Math.log(FAR/R), V=(w.see||SEE)*Math.pow(FAR/(w.see||SEE),Math.pow(e,2.2)), g=Math.pow(ss(0,1,p),1.15);
