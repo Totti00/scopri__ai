@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-23-motion-v2-e5-balena-165811",
+  "prompt": "Change only the whale's small dark eye into a closed eye: a soft grey-blue felt eyelid lowered over it with one short curved line of dark thread, in the same position. Keep the headphones, the open mouth, the body, the fins, the small blue robot with the microphone, the cat in the fishbowl, the fish, the ribbons, the corals, the light and the framing exactly the same.",
+  "creata": 1798041491,
+  "creata_alle": "2026-12-23T16:58:11+01:00",
+  "base": "immagini/basi/2026-12-23-motion-v2-e5-balena-165811.jpg",
+  "forza": 1.0,
+  "registro": "Backend: remote\nConnecting... [ ] 0  %\nProcessing... [ ] 10 %\nProcessing... [ ] 10 %\nSampling... 1 / 16 [ ] 6  %\nSampling... 2 / 16 [ ] 13 %\nSampling... 3 / 16 [ ] 19 %\nSampling... 4 / 16 [ ] 25 %\nSampling... 5 / 16 [ ] 31 %\nSampling... 6 / 16 [ ] 38 %\nSampling... 7 / 16 [ ] 44 %\nSampling... 8 / 16 [█] 50 %\nSampling... 9 / 16 [█] 56 %\nSampling... 10 / 16 [█] 63 %\nSampling... 11 / 16 [█] 69 %\nSampling... 12 / 16 [█] 75 %\nSampling... 13 / 16 [█] 81 %\nSampling... 14 / 16 [█] 88 %\nSampling... 15 / 16 [█] 94 %\nSampling... 16 / 16 [█] 95 %\nFinishing... [█] 95 %\nFinishing... [█] 90 %\n2026-12-23T17:13:40+0100 info com.draw-things.remote-image-generator: [RemoteImageGenerator] Received generated image data\n2026-12-23T17:13:40+0100 info com.draw-things.remote-image-generator: [RemoteImageGenerator] Stream completed with status: ok (0)\nGenerated [█] 100%\nWrote: /var/folders/4c/jfg8vck57hsd8pjngw6jthn00000gn/T/scopri-immagini-pezzi.cbjFdh/2026-12-23-motion-v2-e5-balena-165811.png\nGeneration timing:\n  Total generation time (including model loading): 130.31 s\n  Sampling step time (16 step(s)): avg 7.70 s, median 7.48 s",
+  "modello": "flux_3_klein_i8x.ckpt",
+  "seed": 259028781,
+  "secondi": 132,
+  "larghezza": 704,
+  "altezza": 1280,
+  "fatta": "2026-12-23T17:13:41+0100"
+}
