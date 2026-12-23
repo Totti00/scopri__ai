@@ -1,0 +1,400 @@
+{
+ "_": "Posters and pictures. Lines: b = baseline y, s = font size, w = weight; wdth is solved so that the line fills x0-x1. '[word]' = keyword box. Pictures: at = screen position of the pivot (image px of the 2048 original), scale = screen px per image px.",
+ "x0": 60,
+ "x1": 1020,
+ "pages": {
+  "P0": {
+   "bg": "#2340FF",
+   "ink": "#F5F5F7",
+   "box": "#F5F5F7",
+   "boxInk": "#0F26BD",
+   "lines": [
+    {
+     "b": 475,
+     "s": 300,
+     "w": 900,
+     "t": "Scopri"
+    },
+    {
+     "b": 716,
+     "s": 286,
+     "w": 900,
+     "t": "cosa c’è"
+    },
+    {
+     "b": 960,
+     "s": 252,
+     "w": 880,
+     "t": "qui [dietro]."
+    }
+   ]
+  },
+  "P1": {
+   "bg": "#F2F2F5",
+   "ink": "#0A0A0D",
+   "box": "#2340FF",
+   "boxInk": "#FFFFFF",
+   "shape": {
+    "k": "disc",
+    "c": "#2340FF",
+    "x": 560,
+    "y": 1350,
+    "r": 420
+   },
+   "lines": [
+    {
+     "b": 475,
+     "s": 300,
+     "w": 900,
+     "t": "Scopri"
+    },
+    {
+     "b": 822,
+     "s": 330,
+     "w": 820,
+     "t": "le [novità]."
+    }
+   ]
+  },
+  "P2": {
+   "bg": "#2340FF",
+   "ink": "#F5F5F7",
+   "box": "#F5F5F7",
+   "boxInk": "#0F26BD",
+   "shape": {
+    "k": "poly",
+    "c": "#0F26BD",
+    "p": [
+     [
+      -20,
+      1690
+     ],
+     [
+      1100,
+      1290
+     ],
+     [
+      1100,
+      1890
+     ],
+     [
+      -20,
+      1930
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "b": 475,
+     "s": 300,
+     "w": 900,
+     "t": "Scopri"
+    },
+    {
+     "b": 706,
+     "s": 290,
+     "w": 900,
+     "t": "le cose"
+    },
+    {
+     "b": 926,
+     "s": 250,
+     "w": 900,
+     "t": "[assurde]."
+    }
+   ]
+  },
+  "P3": {
+   "bg": "#0A0A0D",
+   "ink": "#F5F5F7",
+   "box": "#F5F5F7",
+   "boxInk": "#0F26BD",
+   "shape": {
+    "k": "poly",
+    "c": "#2340FF",
+    "p": [
+     [
+      300,
+      1600
+     ],
+     [
+      880,
+      1600
+     ],
+     [
+      1130,
+      890
+     ],
+     [
+      70,
+      890
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "b": 475,
+     "s": 300,
+     "w": 900,
+     "t": "Scopri"
+    },
+    {
+     "b": 822,
+     "s": 330,
+     "w": 820,
+     "t": "i [trucchi]."
+    }
+   ]
+  },
+  "P4": {
+   "bg": "#F2F2F5",
+   "ink": "#0A0A0D",
+   "box": "#2340FF",
+   "boxInk": "#FFFFFF",
+   "lines": [
+    {
+     "b": 475,
+     "s": 300,
+     "w": 900,
+     "t": "Scopri"
+    },
+    {
+     "b": 712,
+     "s": 290,
+     "w": 900,
+     "t": "cosa è"
+    },
+    {
+     "b": 960,
+     "s": 330,
+     "w": 900,
+     "t": "[vero]."
+    }
+   ]
+  },
+  "P5": {
+   "bg": "#2340FF",
+   "ink": "#F5F5F7",
+   "box": "#F5F5F7",
+   "boxInk": "#0F26BD",
+   "shape": {
+    "k": "stripes",
+    "c": "#0F26BD",
+    "y": 1130,
+    "h": 560
+   },
+   "lines": [
+    {
+     "b": 475,
+     "s": 300,
+     "w": 900,
+     "t": "Scopri"
+    },
+    {
+     "b": 734,
+     "s": 220,
+     "w": 900,
+     "t": "[prima]"
+    },
+    {
+     "b": 1006,
+     "s": 244,
+     "w": 880,
+     "t": "degli altri."
+    }
+   ]
+  },
+  "G3": {
+   "bg": "#2340FF",
+   "ink": "#F5F5F7"
+  },
+  "P6a": {
+   "bg": "#2340FF",
+   "ink": "#F5F5F7",
+   "logo": true
+  },
+  "P6b": {
+   "bg": "#2340FF",
+   "ink": "#F5F5F7",
+   "logo": true,
+   "left": [
+    {
+     "b": 1168,
+     "s": 74,
+     "w": 640,
+     "wd": 96,
+     "t": "Ogni giorno l’AI"
+    },
+    {
+     "b": 1250,
+     "s": 74,
+     "w": 640,
+     "wd": 96,
+     "t": "che funziona davvero."
+    }
+   ]
+  },
+  "G4": {
+   "bg": "#2340FF",
+   "ink": "#F5F5F7"
+  },
+  "G3L": {
+   "bg": "#2340FF",
+   "ink": "#F5F5F7"
+  },
+  "BL": {
+   "bg": "#2340FF",
+   "ink": "#F5F5F7"
+  },
+  "SEG": {
+   "bg": "#F5F5F7",
+   "ink": "#0F26BD",
+   "box": "#F5F5F7",
+   "boxInk": "#0F26BD",
+   "lines": [
+    {
+     "b": 984,
+     "s": 290,
+     "w": 900,
+     "t": "Segui",
+     "x0": 112,
+     "x1": 968
+    }
+   ]
+  }
+ },
+ "logo": {
+  "x": 60,
+  "y": 285,
+  "w": 960
+ },
+ "lidBig": {
+  "w": 840
+ },
+ "segui": {
+  "x": 60,
+  "y": 720,
+  "w": 960,
+  "h": 360
+ },
+ "sprites": {
+  "dog": {
+   "img": "cane-robot",
+   "at": [
+    528,
+    1340
+   ],
+   "pivot": [
+    1043,
+    1041
+   ],
+   "scale": 0.6
+  },
+  "pigeon": {
+   "img": "piccione",
+   "at": [
+    545,
+    1402
+   ],
+   "pivot": [
+    971,
+    1034
+   ],
+   "scale": 0.575
+  },
+  "laptop": {
+   "img": "portatile",
+   "at": [
+    530,
+    1420
+   ],
+   "pivot": [
+    1056,
+    1042
+   ],
+   "scale": 0.65
+  },
+  "rabbit": {
+   "img": "coniglio",
+   "at": [
+    690,
+    1668
+   ],
+   "pivot": [
+    1290,
+    1430
+   ],
+   "scale": 0.86
+  },
+  "lens": {
+   "img": "lente",
+   "at": [
+    640,
+    1290
+   ],
+   "pivot": [
+    1133,
+    573
+   ],
+   "scale": 0.8
+  },
+  "snail": {
+   "img": "lumaca",
+   "at": [
+    500,
+    1410
+   ],
+   "pivot": [
+    960,
+    1052
+   ],
+   "scale": 0.62
+  },
+  "hand": {
+   "img": "mano",
+   "at": [
+    545,
+    890
+   ],
+   "pivot": [
+    888,
+    1330
+   ],
+   "scale": 0.6
+  }
+ },
+ "bigdoor": {
+  "x": 360,
+  "y": 1080,
+  "s": 480,
+  "cam": [
+   600,
+   1300,
+   1700
+  ],
+  "logo": [
+   38,
+   318
+  ]
+ },
+ "handRot": 6,
+ "keys": [
+  {
+   "t": "A",
+   "at": [
+    742,
+    985
+   ],
+   "r": -5
+  },
+  {
+   "t": "I",
+   "at": [
+    934,
+    975
+   ],
+   "r": 4
+  }
+ ],
+ "keySize": 190
+}

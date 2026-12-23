@@ -1,0 +1,316 @@
+{
+ "file": "a.wav",
+ "seconds": 17.066666666666666,
+ "samples": 819200,
+ "lufs": -14.0,
+ "true_peak_dbtp": -1.25,
+ "effects_lufs": -19.0,
+ "effects_true_peak_dbtp": -2.84,
+ "loop_seam": {
+  "jump": 0.04566306101050023,
+  "local_p99": 0.06858508398696174,
+  "ok": true
+ },
+ "loop_seam_effects": {
+  "jump": 0.030769667309548894,
+  "local_p99": 0.05697893160077878,
+  "ok": true
+ },
+ "phone_250hz_highpass": {
+  "lufs": -14.79,
+  "loss_lu": 0.79
+ },
+ "bands_db": {
+  "20-120": -9.7,
+  "120-250": -11.7,
+  "250-700": -5.1,
+  "700-2000": -3.2,
+  "2000-4000": -15.8,
+  "4000-6000": -24.1,
+  "6000-10000": -29.0,
+  "10000-20000": -35.4
+ },
+ "mono_loss_db": 0.91,
+ "short_term_lufs_per_second": [
+  -15.1,
+  -13.6,
+  -15.8,
+  -15.7,
+  -13.5,
+  -12.0,
+  -14.3,
+  -15.8,
+  -15.5,
+  -14.6,
+  -13.0,
+  -11.2,
+  -13.0,
+  -13.8,
+  -14.8,
+  -16.2,
+  -14.1
+ ],
+ "master": {
+  "bus_comp_max_db": 1.7,
+  "limiter_max_db": 2.4,
+  "gain_db": 6.3
+ },
+ "onset_max_error_frames": 0.06,
+ "events_effects": [
+  {
+   "event": "ting w1",
+   "frame": 48.0,
+   "error_frames": 0.03,
+   "strength": 24.1
+  },
+  {
+   "event": "atterraggio w2",
+   "frame": 64.0,
+   "error_frames": -0.06,
+   "strength": 2.9
+  },
+  {
+   "event": "ting w2",
+   "frame": 112.0,
+   "error_frames": 0.03,
+   "strength": 27.9
+  },
+  {
+   "event": "atterraggio w3",
+   "frame": 128.0,
+   "error_frames": -0.03,
+   "strength": 3.1
+  },
+  {
+   "event": "ting w3",
+   "frame": 176.0,
+   "error_frames": 0.03,
+   "strength": 27.7
+  },
+  {
+   "event": "atterraggio w4",
+   "frame": 192.0,
+   "error_frames": 0.06,
+   "strength": 4.3
+  },
+  {
+   "event": "ting w4",
+   "frame": 240.0,
+   "error_frames": 0.03,
+   "strength": 26.9
+  },
+  {
+   "event": "atterraggio w5",
+   "frame": 256.0,
+   "error_frames": 0.03,
+   "strength": 5.3
+  },
+  {
+   "event": "ting w5",
+   "frame": 304.0,
+   "error_frames": 0.03,
+   "strength": 19.2
+  },
+  {
+   "event": "atterraggio robot",
+   "frame": 320.0,
+   "error_frames": 0.06,
+   "strength": 5.1
+  },
+  {
+   "event": "coperchio salta",
+   "frame": 372.0,
+   "error_frames": 0.03,
+   "strength": 25.3
+  },
+  {
+   "event": "ting logo",
+   "frame": 384.0,
+   "error_frames": 0.03,
+   "strength": 17.4
+  },
+  {
+   "event": "Segui",
+   "frame": 400.0,
+   "error_frames": 0.03,
+   "strength": 12.6
+  },
+  {
+   "event": "campanella 1",
+   "frame": 416.0,
+   "error_frames": 0.03,
+   "strength": 16.2
+  },
+  {
+   "event": "campanella 2",
+   "frame": 432.0,
+   "error_frames": 0.03,
+   "strength": 19.2
+  },
+  {
+   "event": "salto",
+   "frame": 448.0,
+   "error_frames": 0.06,
+   "strength": 8.8
+  },
+  {
+   "event": "tuffo",
+   "frame": 484.0,
+   "error_frames": 0.03,
+   "strength": 18.1
+  },
+  {
+   "event": "atterraggio w1",
+   "frame": 0.0,
+   "error_frames": -0.03,
+   "strength": 3.2
+  }
+ ],
+ "events_in_full_mix": [
+  {
+   "event": "ting w1",
+   "frame": 48.0,
+   "error_frames": 0.06,
+   "strength": 13.6
+  },
+  {
+   "event": "atterraggio w2",
+   "frame": 64.0,
+   "error_frames": 0.09,
+   "strength": 6.0
+  },
+  {
+   "event": "ting w2",
+   "frame": 112.0,
+   "error_frames": 0.0,
+   "strength": 13.1
+  },
+  {
+   "event": "atterraggio w3",
+   "frame": 128.0,
+   "error_frames": -0.03,
+   "strength": 1.9
+  },
+  {
+   "event": "ting w3",
+   "frame": 176.0,
+   "error_frames": 0.03,
+   "strength": 12.4
+  },
+  {
+   "event": "atterraggio w4",
+   "frame": 192.0,
+   "error_frames": 0.03,
+   "strength": 4.9
+  },
+  {
+   "event": "ting w4",
+   "frame": 240.0,
+   "error_frames": 0.03,
+   "strength": 11.9
+  },
+  {
+   "event": "atterraggio w5",
+   "frame": 256.0,
+   "error_frames": -0.12,
+   "strength": 4.7
+  },
+  {
+   "event": "ting w5",
+   "frame": 304.0,
+   "error_frames": 0.0,
+   "strength": 11.7
+  },
+  {
+   "event": "atterraggio robot",
+   "frame": 320.0,
+   "error_frames": -0.03,
+   "strength": 4.8
+  },
+  {
+   "event": "coperchio salta",
+   "frame": 372.0,
+   "error_frames": 0.0,
+   "strength": 4.5
+  },
+  {
+   "event": "ting logo",
+   "frame": 384.0,
+   "error_frames": 0.03,
+   "strength": 10.6
+  },
+  {
+   "event": "Segui",
+   "frame": 400.0,
+   "error_frames": 0.03,
+   "strength": 7.6
+  },
+  {
+   "event": "campanella 1",
+   "frame": 416.0,
+   "error_frames": 0.03,
+   "strength": 10.4
+  },
+  {
+   "event": "campanella 2",
+   "frame": 432.0,
+   "error_frames": 0.06,
+   "strength": 14.6
+  },
+  {
+   "event": "salto",
+   "frame": 448.0,
+   "error_frames": 0.06,
+   "strength": 11.8
+  },
+  {
+   "event": "tuffo",
+   "frame": 484.0,
+   "error_frames": 0.03,
+   "strength": 8.4
+  },
+  {
+   "event": "atterraggio w1",
+   "frame": 0.0,
+   "error_frames": -0.03,
+   "strength": 3.6
+  }
+ ],
+ "timeline": {
+  "fps": 30,
+  "frames": 512,
+  "bpm": 112.5,
+  "beat": 16,
+  "arrivals": {
+   "w1": 0,
+   "w2": 64,
+   "w3": 128,
+   "w4": 192,
+   "w5": 256,
+   "robot": 320,
+   "loop": 512
+  },
+  "open": {
+   "w1": 48,
+   "w2": 112,
+   "w3": 176,
+   "w4": 240,
+   "w5": 304
+  },
+  "dive_len": 19,
+  "end": {
+   "land": 320,
+   "lid_off": 372,
+   "logo_lock": 384,
+   "segui": 400,
+   "subline": 408,
+   "ring": [
+    416,
+    432
+   ],
+   "jump": 448,
+   "dive": 484
+  }
+ },
+ "music_vs_effects_lu": 3.3
+}

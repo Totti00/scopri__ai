@@ -9,8 +9,8 @@
   "P2": 108,
   "P3": 144,
   "P4": 180,
-  "P5": 216,
-  "storm": 252,
+  "P5": 234,
+  "storm": 270,
   "P6": 288,
   "back": 414,
   "loop": 432
@@ -18,8 +18,8 @@
  "knocks": [
   0,
   8,
-  36,
-  44
+  44,
+  48
  ],
  "peek": 18,
  "silence": 54,
@@ -27,33 +27,34 @@
  "waves": [
   {
    "to": "P1",
-   "start": 66,
+   "start": 65,
    "len": 13,
-   "pattern": "center"
+   "pattern": "center",
+   "cy": 11
   },
   {
    "to": "P2",
-   "start": 102,
-   "len": 13,
-   "pattern": "left"
+   "start": 98,
+   "len": 18,
+   "pattern": "down"
   },
   {
    "to": "P3",
-   "start": 138,
+   "start": 137,
    "len": 13,
    "pattern": "diagonal"
   },
   {
    "to": "P4",
-   "start": 174,
+   "start": 173,
    "len": 13,
    "pattern": "checker"
   },
   {
    "to": "P5",
-   "start": 210,
+   "start": 227,
    "len": 13,
-   "pattern": "right"
+   "pattern": "snail"
   }
  ],
  "logo": 288,
@@ -66,6 +67,115 @@
  "back_wave": {
   "start": 414,
   "len": 16,
-  "pattern": "center"
- }
+  "pattern": "center",
+  "cy": 11
+ },
+ "storm": [
+  {
+   "to": "G3",
+   "start": 259,
+   "len": 13,
+   "pattern": "cross"
+  },
+  {
+   "to": "G4",
+   "start": 275.5,
+   "len": 6.5,
+   "flap": 5,
+   "pattern": "lid",
+   "from": "G3L"
+  },
+  {
+   "to": "P6a",
+   "start": 282,
+   "len": 9,
+   "flap": 6,
+   "pattern": "center",
+   "cy": 4.5,
+   "from": "BL"
+  }
+ ],
+ "notes": {
+  "patterns": "center = from the centre outwards; down = shutters falling row by row; diagonal = from the top left; checker = two interleaved halves; snail = wedge opened by the nose of the snail; cross = two diagonals from opposite corners, behind the tail of the snail; lid = only the cells of the lid, from its knob",
+  "segui": "the biggest door: it opens upwards from under the sign position (segui_open) and lands on frame segui; under it there is the sentence line; line = beat 324, the rabbit comes out",
+  "encore": "three doors fall open at t, look_up = all look at Segui, pigeon_turn = the pigeon turns, all close at encore_close (+5 frames)",
+  "porte": "porte.json = contact frame of every door, written by porte.cjs from the page and read by audio/c.py"
+ },
+ "encore": [
+  {
+   "who": "rabbit",
+   "c": 0,
+   "r": 11,
+   "w": 2,
+   "h": 3,
+   "t": 324
+  },
+  {
+   "who": "dog",
+   "c": 3,
+   "r": 11,
+   "w": 2,
+   "h": 3,
+   "t": 333
+  },
+  {
+   "who": "pigeon",
+   "c": 6,
+   "r": 11,
+   "w": 2,
+   "h": 3,
+   "t": 342
+  }
+ ],
+ "encore_close": 404,
+ "peek_turns": [
+  25,
+  34
+ ],
+ "peek_in": 38,
+ "lens": {
+  "pop": 177,
+  "look": 186,
+  "wink1": [
+   189,
+   192.5,
+   195.5
+  ],
+  "word": [
+   195,
+   207
+  ],
+  "wink2": [
+   205.5,
+   208.5,
+   212
+  ],
+  "blink": [
+   216,
+   218,
+   220,
+   222
+  ]
+ },
+ "snail": {
+  "start": 229,
+  "stop": 236,
+  "windup": 254,
+  "go": 257,
+  "gone": 265
+ },
+ "hand": {
+  "leave": 277.5,
+  "gone": 283
+ },
+ "lid_fly": [
+  282,
+  288
+ ],
+ "segui_open": 300,
+ "look_up": [
+  360,
+  374
+ ],
+ "pigeon_turn": 378
 }

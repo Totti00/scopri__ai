@@ -1,0 +1,447 @@
+{
+ "file": "c.wav",
+ "seconds": 14.4,
+ "samples": 691200,
+ "lufs": -14.0,
+ "true_peak_dbtp": -1.25,
+ "effects_lufs": -19.01,
+ "effects_true_peak_dbtp": -1.25,
+ "loop_seam": {
+  "jump": 0.015634524606143098,
+  "local_p99": 0.04041323954299922,
+  "ok": true
+ },
+ "loop_seam_effects": {
+  "jump": 0.015826581001272877,
+  "local_p99": 0.037081299769717774,
+  "ok": true
+ },
+ "phone_250hz_highpass": {
+  "lufs": -15.48,
+  "loss_lu": 1.48
+ },
+ "bands_db": {
+  "20-120": -7.5,
+  "120-250": -7.4,
+  "250-700": -6.5,
+  "700-2000": -4.9,
+  "2000-4000": -11.4,
+  "4000-6000": -19.4,
+  "6000-10000": -24.5,
+  "10000-20000": -30.2
+ },
+ "mono_loss_db": 0.7,
+ "short_term_lufs_per_second": [
+  -16.0,
+  -16.1,
+  -15.1,
+  -13.4,
+  -13.0,
+  -14.0,
+  -12.9,
+  -12.9,
+  -13.3,
+  -11.8,
+  -15.1,
+  -14.1,
+  -13.2,
+  -18.1
+ ],
+ "master": {
+  "bus_comp_max_db": 2.2,
+  "limiter_max_db": 4.0,
+  "gain_db": 6.9
+ },
+ "onset_max_error_frames": 0.09,
+ "events_effects": [
+  {
+   "event": "toc 1",
+   "frame": 0.0,
+   "error_frames": -0.03,
+   "strength": 16.6
+  },
+  {
+   "event": "toc 2",
+   "frame": 8.0,
+   "error_frames": 0.03,
+   "strength": 28.7
+  },
+  {
+   "event": "toc 3",
+   "frame": 44.0,
+   "error_frames": 0.06,
+   "strength": 28.1
+  },
+  {
+   "event": "toc 4",
+   "frame": 48.0,
+   "error_frames": 0.03,
+   "strength": 26.2
+  },
+  {
+   "event": "spiraglio",
+   "frame": 18.0,
+   "error_frames": 0.09,
+   "strength": 2.1
+  },
+  {
+   "event": "pagina 1",
+   "frame": 72.0,
+   "error_frames": 0.03,
+   "strength": 11.2
+  },
+  {
+   "event": "pagina 2",
+   "frame": 108.0,
+   "error_frames": 0.0,
+   "strength": 16.8
+  },
+  {
+   "event": "pagina 3",
+   "frame": 144.0,
+   "error_frames": 0.03,
+   "strength": 9.4
+  },
+  {
+   "event": "pagina 4",
+   "frame": 180.0,
+   "error_frames": 0.0,
+   "strength": 9.1
+  },
+  {
+   "event": "pagina 5",
+   "frame": 234.0,
+   "error_frames": -0.09,
+   "strength": 4.9
+  },
+  {
+   "event": "tempesta",
+   "frame": 270.0,
+   "error_frames": 0.03,
+   "strength": 15.6
+  },
+  {
+   "event": "lente",
+   "frame": 195.0,
+   "error_frames": 0.03,
+   "strength": 15.5
+  },
+  {
+   "event": "ting logo",
+   "frame": 288.0,
+   "error_frames": 0.0,
+   "strength": 5.4
+  },
+  {
+   "event": "Segui",
+   "frame": 306.0,
+   "error_frames": 0.03,
+   "strength": 15.8
+  },
+  {
+   "event": "campanella 1",
+   "frame": 342.0,
+   "error_frames": 0.03,
+   "strength": 15.9
+  },
+  {
+   "event": "campanella 2",
+   "frame": 360.0,
+   "error_frames": 0.03,
+   "strength": 19.8
+  },
+  {
+   "event": "ritorno",
+   "frame": 414.0,
+   "error_frames": 0.03,
+   "strength": 22.9
+  }
+ ],
+ "events_in_full_mix": [
+  {
+   "event": "toc 1",
+   "frame": 0.0,
+   "error_frames": -0.03,
+   "strength": 9.4
+  },
+  {
+   "event": "toc 2",
+   "frame": 8.0,
+   "error_frames": 0.03,
+   "strength": 16.8
+  },
+  {
+   "event": "toc 3",
+   "frame": 44.0,
+   "error_frames": 0.06,
+   "strength": 16.7
+  },
+  {
+   "event": "toc 4",
+   "frame": 48.0,
+   "error_frames": 0.03,
+   "strength": 15.8
+  },
+  {
+   "event": "spiraglio",
+   "frame": 18.0,
+   "error_frames": 0.06,
+   "strength": 13.8
+  },
+  {
+   "event": "pagina 1",
+   "frame": 72.0,
+   "error_frames": 0.03,
+   "strength": 4.7
+  },
+  {
+   "event": "pagina 2",
+   "frame": 108.0,
+   "error_frames": 0.03,
+   "strength": 10.1
+  },
+  {
+   "event": "pagina 3",
+   "frame": 144.0,
+   "error_frames": 0.03,
+   "strength": 7.2
+  },
+  {
+   "event": "pagina 4",
+   "frame": 180.0,
+   "error_frames": 0.03,
+   "strength": 5.6
+  },
+  {
+   "event": "pagina 5",
+   "frame": 234.0,
+   "error_frames": 0.09,
+   "strength": 5.5
+  },
+  {
+   "event": "tempesta",
+   "frame": 270.0,
+   "error_frames": 0.0,
+   "strength": 10.4
+  },
+  {
+   "event": "lente",
+   "frame": 195.0,
+   "error_frames": -0.45,
+   "strength": 10.2
+  },
+  {
+   "event": "ting logo",
+   "frame": 288.0,
+   "error_frames": -0.15,
+   "strength": 3.6
+  },
+  {
+   "event": "Segui",
+   "frame": 306.0,
+   "error_frames": 0.03,
+   "strength": 9.5
+  },
+  {
+   "event": "campanella 1",
+   "frame": 342.0,
+   "error_frames": 0.06,
+   "strength": 16.1
+  },
+  {
+   "event": "campanella 2",
+   "frame": 360.0,
+   "error_frames": 0.06,
+   "strength": 12.3
+  },
+  {
+   "event": "ritorno",
+   "frame": 414.0,
+   "error_frames": 0.03,
+   "strength": 12.4
+  }
+ ],
+ "timeline": {
+  "fps": 30,
+  "frames": 432,
+  "bpm": 100,
+  "beat": 18,
+  "pages": {
+   "P0": 0,
+   "P1": 72,
+   "P2": 108,
+   "P3": 144,
+   "P4": 180,
+   "P5": 234,
+   "storm": 270,
+   "P6": 288,
+   "back": 414,
+   "loop": 432
+  },
+  "knocks": [
+   0,
+   8,
+   44,
+   48
+  ],
+  "peek": 18,
+  "silence": 54,
+  "tremble": 64,
+  "waves": [
+   {
+    "to": "P1",
+    "start": 65,
+    "len": 13,
+    "pattern": "center",
+    "cy": 11
+   },
+   {
+    "to": "P2",
+    "start": 98,
+    "len": 18,
+    "pattern": "down"
+   },
+   {
+    "to": "P3",
+    "start": 137,
+    "len": 13,
+    "pattern": "diagonal"
+   },
+   {
+    "to": "P4",
+    "start": 173,
+    "len": 13,
+    "pattern": "checker"
+   },
+   {
+    "to": "P5",
+    "start": 227,
+    "len": 13,
+    "pattern": "snail"
+   }
+  ],
+  "logo": 288,
+  "segui": 306,
+  "line": 324,
+  "ring": [
+   342,
+   360
+  ],
+  "back_wave": {
+   "start": 414,
+   "len": 16,
+   "pattern": "center",
+   "cy": 11
+  },
+  "storm": [
+   {
+    "to": "G3",
+    "start": 259,
+    "len": 13,
+    "pattern": "cross"
+   },
+   {
+    "to": "G4",
+    "start": 275.5,
+    "len": 6.5,
+    "flap": 5,
+    "pattern": "lid",
+    "from": "G3L"
+   },
+   {
+    "to": "P6a",
+    "start": 282,
+    "len": 9,
+    "flap": 6,
+    "pattern": "center",
+    "cy": 4.5,
+    "from": "BL"
+   }
+  ],
+  "notes": {
+   "patterns": "center = from the centre outwards; down = shutters falling row by row; diagonal = from the top left; checker = two interleaved halves; snail = wedge opened by the nose of the snail; cross = two diagonals from opposite corners, behind the tail of the snail; lid = only the cells of the lid, from its knob",
+   "segui": "the biggest door: it opens upwards from under the sign position (segui_open) and lands on frame segui; under it there is the sentence line; line = beat 324, the rabbit comes out",
+   "encore": "three doors fall open at t, look_up = all look at Segui, pigeon_turn = the pigeon turns, all close at encore_close (+5 frames)",
+   "porte": "porte.json = contact frame of every door, written by porte.cjs from the page and read by audio/c.py"
+  },
+  "encore": [
+   {
+    "who": "rabbit",
+    "c": 0,
+    "r": 11,
+    "w": 2,
+    "h": 3,
+    "t": 324
+   },
+   {
+    "who": "dog",
+    "c": 3,
+    "r": 11,
+    "w": 2,
+    "h": 3,
+    "t": 333
+   },
+   {
+    "who": "pigeon",
+    "c": 6,
+    "r": 11,
+    "w": 2,
+    "h": 3,
+    "t": 342
+   }
+  ],
+  "encore_close": 404,
+  "peek_turns": [
+   25,
+   34
+  ],
+  "peek_in": 38,
+  "lens": {
+   "pop": 177,
+   "look": 186,
+   "wink1": [
+    189,
+    192.5,
+    195.5
+   ],
+   "word": [
+    195,
+    207
+   ],
+   "wink2": [
+    205.5,
+    208.5,
+    212
+   ],
+   "blink": [
+    216,
+    218,
+    220,
+    222
+   ]
+  },
+  "snail": {
+   "start": 229,
+   "stop": 236,
+   "windup": 254,
+   "go": 257,
+   "gone": 265
+  },
+  "hand": {
+   "leave": 277.5,
+   "gone": 283
+  },
+  "lid_fly": [
+   282,
+   288
+  ],
+  "segui_open": 300,
+  "look_up": [
+   360,
+   374
+  ],
+  "pigeon_turn": 378
+ },
+ "music_vs_effects_lu": 4.4,
+ "silence_rms_dbfs": -47.9
+}

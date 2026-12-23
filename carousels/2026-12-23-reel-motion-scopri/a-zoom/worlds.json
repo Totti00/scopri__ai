@@ -1,0 +1,10 @@
+{
+ "_note": "u = picture units (1080 wide). place: stage = u*s + o. hole: centre, radii (u). dp = depth of the portal plane 0..1. see: radius of the next world visible in the portal at rest, end: at landing. centre: point of every stage that sits in the middle of the portal.",
+ "centre": [540, 820], "see": 655, "end": 1310,
+ "w1": {"place": [1, 0, 137], "hole": [543, 647, 286.5, 281], "rate": 0.0009, "dp": 0.40},
+ "w2": {"place": [1, 0, 0], "hole": [587.6, 1081.6, 207, 207], "rate": 0.0011, "dp": 0.40},
+ "w3": {"place": [1, 0, 0], "hole": [674, 963, 85, 95], "rate": 0.0010, "dp": 0.90},
+ "w4": {"place": [1, 0, 0], "hole": [541.4, 850, 315, 315], "rate": 0.0011, "dp": 0.42},
+ "w5": {"swayk": 0.6, "place": [1, 0, 0], "hole": [540, 1038.5, 186, 186], "rate": 0.0011, "dp": 0.32},
+ "robot": {"see": 770, "place": [0.8, 112, 212], "place2": [0.64, 196, 672], "hole": [559.4, 1162.2, 134.5, 133.5], "rate": 0.0003, "dp": 0.55}
+}
