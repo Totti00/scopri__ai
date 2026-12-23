@@ -1,0 +1,43 @@
+{
+  "carosello": [
+    {
+      "tipo": "copertina",
+      "titolo": "Un'AI ha letto 1 milione di studi: 500 sospetti, tra cui *un Nobel*",
+      "media": "media/baker-uw-2026.jpg",
+      "verticale": 0.2
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Uno studio su *Nature*",
+      "testo": "Maggio 2026: il laboratorio di David Baker, premio Nobel per la chimica nel 2024, pubblica uno studio su minuscole «gabbie» fatte di proteine. Lo firmano in 24.",
+      "media": "media/scheda-nature.png",
+      "adatta": "contain"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Un'AI scova i *numeri sospetti*",
+      "testo": "Ha controllato le misure di un grafico: quasi 450 numeri sono identici a quelli di un comune generatore di numeri casuali. Sembrano tirati a sorte, non misurati.",
+      "media": "media/scheda-confronto.png",
+      "adatta": "contain"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Il Nobel *chiede scusa*",
+      "testo": "«Sono molto preoccupato. Chiedo scusa ai lettori e alla rivista», scrive Baker. Ringrazia chi ha trovato l'errore e rifà le misure.",
+      "media": "media/scheda-scuse.png",
+      "adatta": "contain"
+    },
+    {
+      "tipo": "slide",
+      "titolo": "Altri *500 studi* segnalati",
+      "testo": "L'AI ha passato al setaccio più di un milione di studi e ne ha segnalati 500, compreso questo. Errore o frode? Non si sa: chi l'ha fatta non giudica le intenzioni.",
+      "media": "media/scheda-blacklight.png",
+      "adatta": "contain"
+    },
+    {
+      "tipo": "chiusura",
+      "titolo": "Conosci chi fa *ricerca*?",
+      "pulsante": "📩 Mandalo a chi lavora nella ricerca"
+    }
+  ]
+}

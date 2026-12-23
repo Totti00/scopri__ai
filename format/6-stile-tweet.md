@@ -19,6 +19,7 @@ Il formato del JSON è in cima a `strumenti/tweet.py`. Escono gli stessi file de
 - Fondo nero `#000000`, font **Google Sans Flex** (dal 23/10/2026, come in tutti i post; prima Inter).
 - In alto il "profilo": la **foto profilo vera** (`brand/logo/ufficiale/foto-profilo.png`), "Scopri AI" Google Sans Flex Bold bianco, "@scopri__ai" Google Sans Flex Regular `#71767B`. Niente spunta blu.
 - Accento **`#8FA3FF` in grassetto** solo su 1–2 parole chiave (`*così*` nel JSON). Su nero puro si vede bene: qui resta il lilla, non il riquadro blu dei caroselli.
+- **Evidenziato come testo selezionato** (deciso il 16/12/2026, idea presa da un formato visto su Instagram e rifatta coi nostri colori): `==così==` nel JSON → parole in grassetto bianco su un riquadro `#8FA3FF` trasparente al 40%, con due barrette `#8FA3FF` ai lati. Si può usare insieme all'accento (es. 16/12/2026: «==rifarlo gratis==» evidenziato e «*Freefall*» in lilla).
 - Foto e video veri, **sempre a colori**. Le slide sono senza audio (la musica la mette il proprietario); **il Reel tiene l'audio originale del video** (22/10/2026, ribadito dal proprietario il 15/12/2026: se il video ufficiale ha l'audio, va scaricato con l'audio).
 
 ## 1) Reel 1080×1920
@@ -27,12 +28,16 @@ Il formato del JSON è in cima a `strumenti/tweet.py`. Escono gli stessi file de
 - Video a tutta larghezza da y 690: alto 608 per i 16:9, 864 per i verticali (4:5) (`"finestra": "auto"` sceglie da solo). Sotto, nero.
 - **Invito a seguire sotto il video, sempre** (deciso dal proprietario il 15/12/2026, lo mette `strumenti/tweet.py` da solo): «🔔 Segui Scopri AI» Google Sans Flex Bold 44 px, bianco, **centrato**, **senza pulsante intorno**; sotto, a 18 px, «Ogni giorno l'AI che funziona davvero» Medium 32 px `#71767B`. Parte **120 px sotto il video** (abbassato dal proprietario il 15/12/2026) e finisce verso y 1530, ancora nella zona che Instagram lascia libera: **più giù di così no**, da y ~1560 in giù Instagram mette nome, caption e musica, e a destra le icone. `"segui": false` lo toglie, `"segui_sotto"` cambia la riga grigia. Con la finestra 4:5 sotto il video non c'è posto: l'invito non si mette (il programma lo scrive).
 - Il primo fotogramma è già il momento forte (`"inizio"`), come per tutti i Reel (`format/5-reel.md`).
+- **Video intero, non tagliato** (preferenza del proprietario, 16/12/2026, Reel della roulette di 13,5 s): se il video è corto, il Reel lo tiene tutto, dall'inizio alla fine. Per i video corti questa preferenza vale più della regola del primo fotogramma.
+- **Testo da adulti** (deciso dal proprietario il 16/12/2026): «Su Instagram c'è gente adulta, non bambini». Mai premesse impacciate come «Questo video dice che…». Se la storia virale non è verificata, si dice in modo naturale che è un video («Il video AI del giorno: …», oppure le virgolette su «indovina»). Il gancio deve essere intelligente (es. «C'è solo *un piccolo problema*.»). I dubbi e le spiegazioni vanno nella caption, senza mai scrivere cose false (regola 5).
 
 ## 2) Copertina del carosello 1080×1350
 - Foto o video nei primi 900 px, sfumato verso il nero da y 480 a y 900.
 - Facoltativa la foto del protagonista in un cerchio di 300 px con bordo bianco di 6 px, a x 70, y 470 (`"protagonista"`).
+- **Fotomontaggio** (22/12/2026): se il video o la foto è un montaggio con una persona, `"etichetta": "Fotomontaggio"` mette la scritta bianca in alto a sinistra sull'immagine (vale anche per le slide interne). È obbligatoria: regola 4 di `CLAUDE.md`.
 - A y 858: due linee bianche sottili (55%) di 250 px con al centro "SCOPRI" Google Sans Flex Black 28 + "AI" in un riquadro `#8FA3FF` con testo `#0B0E22` (il marchio di questo stile).
 - Titolo centrato da y 915, largo 980, Google Sans Flex Black 70 px, **MAIUSCOLO**, interlinea 1.04, **al massimo 3 righe** (con 4 toccherebbe i pallini di Instagram, a y ~1232).
+- `"sfumato": false` (23/12/2026) toglie la sfumatura verso il nero: solo per le copertine disegnate da noi, che sono già nere in basso.
 - In fondo, a y 1288: "SCORRI PER SAPERNE DI PIÙ →", Google Sans Flex Bold 24, spaziatura 3 px, bianco 85%.
 
 ## 3) Slide interna 1080×1350
@@ -40,6 +45,8 @@ Il formato del JSON è in cima a `strumenti/tweet.py`. Escono gli stessi file de
 - Titoletto MAIUSCOLO Google Sans Flex ExtraBold 40 a x 60, y 200 (una riga).
 - Testo Google Sans Flex Regular 34, interlinea 1.38, bianco 92%, da y 262, **al massimo 4 righe**.
 - Foto o video a tutta larghezza da y 520, alto 608. Le immagini si vedono **intere** (`"adatta": "contain"`, è il valore di partenza nelle slide interne).
+- **Un prompt per slide** (23/12/2026, post «ChatGPT non è Google»): `"finestra": "alta"` e `"corpo": 54` (titoletto più grande, sempre su una riga). L'immagine è una scheda disegnata da noi: in alto «Invece di «…»» (la domanda pigra), poi il prompt a 49 px in un riquadro chiaro come la casella di una chat, con le [PARENTESI] in blu, e in fondo «Usalo per: …» su una riga. Modello: `carousels/2026-12-23-prompt-chatgpt-ragiona/genera-schede-tweet.mjs`.
+
 ## 4) Slide di chiusura (dal 22/10/2026, sempre nei caroselli)
 - Ultima slide di ogni carosello in stile tweet: `{"tipo": "chiusura", "titolo": …, "pulsante": …}` (formato in cima a `strumenti/tweet.py`). Fondo nero, il nostro profilo grande, titolo MAIUSCOLO con 1–2 parole in `*asterischi*`, un pulsante e, in fondo, la riga "🔔 Seguici per non perdere le prossime notizie". **Niente riga di testo sotto il pulsante** (tipo "Il messaggio da girare … è nei commenti": tolta dal proprietario il 22/10/2026).
 - **L'invito deve essere coerente con il post** (deciso dal proprietario il 22/10/2026): per una notizia si invita a mandarla a chi le interessa (es. "Conosci qualcuno con *un sito*?" · "📩 Mandalo a chi ha un sito"); l'invito ai 100 prompt ("Vuoi i *100 prompt* per Claude?" · "📥 Commenta «100»") **solo quando il post parla di prompt**. Mai un invito messo a caso.

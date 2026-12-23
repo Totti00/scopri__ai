@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-21-news-openai-eim1-matrimonio-agenti-111126",
+  "prompt": "Isometric 3D render in a clean studio style, shot from a high angle, horizontal composition. In the center of the frame stands a large dark navy message board on two chrome legs, covered with dozens of small white and cobalt blue paper notes pinned in neat rows. In front of the board, on a matte near-black floor, twelve identical small toy robots in polished chrome work at twelve tiny desks arranged in three rows of four, each robot typing on a small laptop with a glowing blue screen. In the front row on the right, one robot has turned away from its laptop and holds a small white sheet of paper with a hand-drawn heart, and a second robot next to it holds a tiny violin. In the lower left corner of the floor lies a square green computer chip, slightly tilted, ignored. A soft white key light falls from the upper left and casts short shadows toward the lower right, with an electric cobalt blue (#2340FF) glow coming from the laptop screens. A few loose paper notes lie on the floor near the board. The colors are chrome silver, white, deep navy and electric cobalt blue. The background is a plain near-black wall in soft shadow.",
+  "larghezza": 1024,
+  "altezza": 768,
+  "creata": 1797847886,
+  "creata_alle": "2026-12-21T11:11:26+01:00",
+  "registro": "Backend: remote\nConnecting... [ ] 0  %\nProcessing... [ ] 10 %\nProcessing... [ ] 10 %\nSampling... 1 / 16 [ ] 6  %\nSampling... 2 / 16 [ ] 13 %\nSampling... 3 / 16 [ ] 19 %\nSampling... 4 / 16 [ ] 25 %\nSampling... 5 / 16 [ ] 31 %\nSampling... 6 / 16 [ ] 38 %\nSampling... 7 / 16 [ ] 44 %\nSampling... 8 / 16 [█] 50 %\nSampling... 9 / 16 [█] 56 %\nSampling... 10 / 16 [█] 63 %\nSampling... 11 / 16 [█] 69 %\nSampling... 12 / 16 [█] 75 %\nSampling... 13 / 16 [█] 81 %\nSampling... 14 / 16 [█] 88 %\nSampling... 15 / 16 [█] 94 %\nSampling... 16 / 16 [█] 95 %\nFinishing... [█] 95 %\nFinishing... [█] 90 %\n2026-12-21T11:12:21+0100 info com.draw-things.remote-image-generator: [RemoteImageGenerator] Received generated image data\n2026-12-21T11:12:21+0100 info com.draw-things.remote-image-generator: [RemoteImageGenerator] Stream completed with status: ok (0)\nGenerated [█] 100%\nWrote: /var/folders/4c/jfg8vck57hsd8pjngw6jthn00000gn/T/scopri-immagini-pezzi.y53XHJ/2026-12-21-news-openai-eim1-matrimonio-agenti-111126.png\nGeneration timing:\n  Total generation time (including model loading): 43.79 s\n  Sampling step time (16 step(s)): avg 2.39 s, median 2.28 s",
+  "modello": "flux_3_klein_i8x.ckpt",
+  "seed": 427600923,
+  "secondi": 46,
+  "fatta": "2026-12-21T11:12:23+0100"
+}

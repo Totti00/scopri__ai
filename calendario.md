@@ -18,6 +18,7 @@ Il proprietario pubblica a mano all'orario indicato.
 
 **Sabato:** niente post fissi (una news lampo solo se è eccezionale).
 **Reel** (dal 16/10/2026): solo quando c'è un video vero che è una bomba, alle **20:00** (la fascia dei reel migliori di ai__facile), lo stesso giorno della notizia. Dettagli in `format/5-reel.md`.
+**Lunedì, statistiche** (dal 17/12/2026): alle 07:15 il Mac legge i numeri di Instagram, alle 10:55 lo `statistico` li studia (`routine/statistiche-lunedi.md`). Non si pubblica niente.
 
 ## Partenza
 - Venerdì 16/10, 15:30: prompt efficaci.
@@ -26,3 +27,4 @@ Il proprietario pubblica a mano all'orario indicato.
 - Prima di venerdì, una news lampo se nei prossimi giorni esce una notizia da 4–5.
 
 > Da verificare dopo 2–3 settimane con le statistiche di Instagram: il pubblico di una pagina nuova può comportarsi diversamente da quello dei concorrenti.
+> Dal 17/12/2026 lo fa lo `statistico` ogni lunedì (`registro/report/`): se i giorni o gli orari migliori sono altri, lo propone con i numeri e decide il proprietario.

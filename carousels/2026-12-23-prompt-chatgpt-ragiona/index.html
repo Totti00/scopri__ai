@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scopri AI · ChatGPT non è Google: 10 prompt per farlo ragionare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..1000&display=block" rel="stylesheet">
+<link rel="stylesheet" href="engine/carousel.css">
+<style>
+/* ===== Slide-specific CSS for this carousel goes here (generato da genera.py) ===== */
+/* ===== Slide prompt ===== */
+.pill.invece{font-size:27px;letter-spacing:.06em;gap:14px}
+.pill.invece .pigra{opacity:.65;margin-left:-4px}
+.stack.prompt{top:262px}
+.stack.prompt .h2{font-size:80px;line-height:1.1}
+.pcard{margin-top:40px;font-size:46px;line-height:1.34;padding:40px 44px 30px}
+.pcard .ph{font-weight:500;padding:0 .04em}
+.pcard .barra{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+.send{width:60px;height:60px;border-radius:50%;background:var(--accent-500);display:grid;place-items:center;flex:none}
+.send svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.usalo{margin-top:30px;font:400 29px/1.3 var(--font-primary);letter-spacing:-.008em;color:var(--body)}
+.usalo b{font-weight:600;color:var(--tp)}
+/* ===== Copertine ===== */
+.cv-a .thread{z-index:7}   /* la linea corta resta sopra la foto */
+.ta,.tb,.tc{left:96px;top:278px;width:888px}
+.ta{font-size:96px;line-height:1.17}
+.tb{font-size:98px;line-height:1.16}
+.tc{font-size:78px;line-height:1.14}
+.cover-photo{left:0;top:490px;width:1080px;height:860px;border-radius:0;box-shadow:none;background-size:1966px auto;background-position:-487px -24px}
+.cover-fade{position:absolute;left:0;top:490px;width:1080px;height:130px;z-index:6;background:linear-gradient(#0A0A0D,rgba(10,10,13,0))}
+.gpt{position:absolute;left:716px;top:700px;width:280px;height:280px;border-radius:50%;background:#0A0A0D;border:6px solid #fff;display:grid;place-items:center;z-index:7;box-shadow:0 30px 70px -10px rgba(0,0,0,.6)}
+.gpt img{width:190px;height:190px;display:block}
+.card.scrivi{left:96px;top:540px;width:888px;height:570px;padding:40px 44px;display:flex;flex-direction:column}
+.scrivi .pigro{flex:1;display:flex;align-items:center;font:600 138px/1.08 var(--font-primary);letter-spacing:-.035em;color:var(--snow)}
+.scrivi .pigro s{text-decoration-color:var(--accent-500);text-decoration-thickness:14px}
+.scrivi .pigro i{display:inline-block;width:8px;height:130px;background:var(--accent-300);margin-left:18px;vertical-align:-20px}
+.scrivi .riga{display:flex;align-items:center;justify-content:space-between}
+.scrivi .piu{font:300 60px/1 var(--font-primary);color:var(--gray-400)}
+.scrivi .send{width:88px;height:88px}.scrivi .send svg{width:40px;height:40px}
+.card.chat{left:96px;top:496px;width:888px;padding:26px 30px;display:flex;flex-direction:column;gap:18px}
+.chat .msg{padding:20px 30px 22px;border-radius:30px;font:400 40px/1.26 var(--font-primary);color:var(--snow);text-wrap:pretty}
+.chat .msg small{display:block;font:600 24px/1 var(--font-primary);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-300);margin-bottom:10px}
+.chat .ai{align-self:flex-start;width:700px;background:rgba(255,255,255,.08);border-bottom-left-radius:8px}
+.chat .me{align-self:flex-end;background:var(--accent-500);border-bottom-right-radius:8px}
+.chat .me small{color:#fff}
+/* ===== Chiusura ===== */
+.apill{font-size:36px}
+.apill .hl{background:#fff;color:var(--accent-700);border-radius:14px;padding:6px 10px;margin:0 -4px}
+</style>
+</head>
+<body>
+
+<!-- Shared SVG filters: grain (§6.6) and the thread glow (userSpaceOnUse, or a horizontal line loses its blur) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <filter id="lineglow" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1350">
+    <feGaussianBlur stdDeviation="4"/>
+  </filter>
+</svg>
+
+<header class="devbar">
+  <h1>Scopri AI · ChatGPT non è Google: 10 prompt per farlo ragionare<small>1080 × 1350 · npm run export (PNG) · npm run export:video (MP4)</small></h1>
+  <button id="btn-grid" aria-pressed="true">Griglia</button>
+  <button id="btn-strip" aria-pressed="false">Striscia (giunture)</button>
+  <button id="btn-play" hidden>Riproduci animazioni</button>
+  <button id="btn-qa">Esegui QA</button>
+</header>
+<div class="qa" id="qa-out"></div>
+
+<main class="deck" id="deck">
+<!--COVER-START-->
+<div class="slot"><section class="slide mode-dark cv-a">
+  <div class="layer bg"></div>
+  <div class="img-box cover-photo" style="background-image:url(media/altman-ted.jpg)"></div>
+  <div class="cover-fade"></div>
+  <div class="gpt"><img src="media/chatgpt-bianco.svg" alt="ChatGPT"></div>
+  <p class="kicker qa-text" style="top:216px" data-lines="1">ChatGPT non è Google</p>
+  <h2 class="txt display qa-text ta" data-lines="2">10 prompt per farlo<br><span class="em">ragionare</span> con te</h2>
+</section></div>
+<!--COVER-END-->
+
+<!-- ============ 1. Fatti fare le domande · LIGHT ============ -->
+<div class="slot"><section class="slide mode-light">
+  <div class="layer bg"></div>
+  <div class="layer dots"></div>
+  <div class="pill invece qa-text">Invece di <span class="pigra">«Dammi un consiglio»</span></div>
+  <div class="stack prompt">
+    <h2 class="h2 qa-text" data-lines="2">1. Fatti fare<br><span class="em">le domande</span></h2>
+    <div class="pcard card qa-text">
+      <p>Voglio <span class="ph">[OBIETTIVO]</span>. Prima di rispondere fammi 5 domande, una alla volta, per capire la mia situazione. Poi dammi un consiglio su misura e dimmi cosa ti manca per esserne sicuro.</p>
+      <div class="barra"><span class="ui-meta">Copia e incolla</span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></span></div>
+    </div>
+    <p class="usalo qa-text" data-lines="1"><b>Usalo per:</b> cambiare lavoro, comprare casa, stare in forma</p>
+  </div>
+</section></div>
+<!-- ============ 2. Smonta la tua idea · ACCENT ============ -->
+<div class="slot"><section class="slide mode-accent">
+  <div class="layer bg"></div>
+  <div class="glow" data-for=".pcard"></div>
+  <div class="pill invece qa-text">Invece di <span class="pigra">«Ti piace la mia idea?»</span></div>
+  <div class="stack prompt">
+    <h2 class="h2 qa-text" data-lines="2">2. Smonta<br><span class="em">la tua idea</span></h2>
+    <div class="pcard card qa-text">
+      <p>La mia idea è questa: <span class="ph">[IDEA]</span>. Niente complimenti. Dimmi i 5 motivi per cui può andare male, dal più grave al meno grave. Per ognuno spiegami come posso verificarlo questa settimana, senza spendere quasi niente.</p>
+      <div class="barra"><span class="ui-meta">Copia e incolla</span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></span></div>
+    </div>
+    <p class="usalo qa-text" data-lines="1"><b>Usalo per:</b> un'attività, un grosso acquisto, un trasloco</p>
+  </div>
+</section></div>
+<!-- ============ 3. Fai le prove generali · DARK ============ -->
+<div class="slot"><section class="slide mode-dark">
+  <div class="layer bg"></div>
+  <div class="glow" data-for=".pcard"></div>
+  <div class="pill invece qa-text">Invece di <span class="pigra">«Cosa dico al capo?»</span></div>
+  <div class="stack prompt">
+    <h2 class="h2 qa-text" data-lines="2">3. Fai<br><span class="em">le prove generali</span></h2>
+    <div class="pcard card qa-text">
+      <p>Devo parlare con <span class="ph">[PERSONA]</span> di <span class="ph">[ARGOMENTO]</span>. Fai tu la sua parte: rispondi come farebbe davvero, anche se è scomodo. Una battuta alla volta. Quando scrivo STOP, dimmi dove ho sbagliato e come dirlo meglio.</p>
+      <div class="barra"><span class="ui-meta">Copia e incolla</span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></span></div>
+    </div>
+    <p class="usalo qa-text" data-lines="1"><b>Usalo per:</b> un aumento, un colloquio, il padrone di casa</p>
+  </div>
+</section></div>
+<!-- ============ 4. Parti dalla fine · LIGHT ============ -->
+<div class="slot"><section class="slide mode-light">
+  <div class="layer bg"></div>
+  <div class="layer dots"></div>
+  <div class="pill invece qa-text">Invece di <span class="pigra">«Fammi un piano»</span></div>
+  <div class="stack prompt">
+    <h2 class="h2 qa-text" data-lines="2">4. Parti<br><span class="em">dalla fine</span></h2>
+    <div class="pcard card qa-text">
+      <p>Voglio <span class="ph">[RISULTATO]</span> entro <span class="ph">[DATA]</span>. Parti da quel giorno e torna indietro fino a oggi: cosa deve essere pronto, settimana per settimana? Segnami il punto in cui rischio di più e la prima cosa da fare domani.</p>
+      <div class="barra"><span class="ui-meta">Copia e incolla</span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></span></div>
+    </div>
+    <p class="usalo qa-text" data-lines="1"><b>Usalo per:</b> un esame, un matrimonio, un viaggio</p>
+  </div>
+</section></div>
+<!-- ============ 5. Scegli tra due cose · ACCENT ============ -->
+<div class="slot"><section class="slide mode-accent">
+  <div class="layer bg"></div>
+  <div class="glow" data-for=".pcard"></div>
+  <div class="pill invece qa-text">Invece di <span class="pigra">«Meglio questo o quello?»</span></div>
+  <div class="stack prompt">
+    <h2 class="h2 qa-text" data-lines="2">5. Scegli<br><span class="em">tra due cose</span></h2>
+    <div class="pcard card qa-text">
+      <p>Devo scegliere tra <span class="ph">[A]</span> e <span class="ph">[B]</span>. Chiedimi cosa conta di più per me, poi confrontali in una tabella con un voto per ogni punto. Dimmi quale sceglieresti e cosa ti farebbe cambiare idea.</p>
+      <div class="barra"><span class="ui-meta">Copia e incolla</span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></span></div>
+    </div>
+    <p class="usalo qa-text" data-lines="1"><b>Usalo per:</b> due telefoni, due case, due lavori</p>
+  </div>
+</section></div>
+<!-- ============ 6. Scarta le idee banali · DARK ============ -->
+<div class="slot"><section class="slide mode-dark">
+  <div class="layer bg"></div>
+  <div class="glow" data-for=".pcard"></div>
+  <div class="pill invece qa-text">Invece di <span class="pigra">«Dammi delle idee»</span></div>
+  <div class="stack prompt">
+    <h2 class="h2 qa-text" data-lines="2">6. Scarta<br><span class="em">le idee banali</span></h2>
+    <div class="pcard card qa-text">
+      <p>Mi servono idee per <span class="ph">[COSA]</span>. Scrivi prima le 5 più scontate, quelle che verrebbero in mente a tutti, e scartale. Poi dammene altre 5, diverse tra loro, per <span class="ph">[PERSONA E BUDGET]</span>. Quale proveresti per prima?</p>
+      <div class="barra"><span class="ui-meta">Copia e incolla</span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></span></div>
+    </div>
+    <p class="usalo qa-text" data-lines="1"><b>Usalo per:</b> un regalo, una cena, il nome di un negozio</p>
+  </div>
+</section></div>
+<!-- ============ 7. Senti tre pareri · LIGHT ============ -->
+<div class="slot"><section class="slide mode-light">
+  <div class="layer bg"></div>
+  <div class="layer dots"></div>
+  <div class="pill invece qa-text">Invece di <span class="pigra">«Cosa ne pensi?»</span></div>
+  <div class="stack prompt">
+    <h2 class="h2 qa-text" data-lines="2">7. Senti<br><span class="em">tre pareri</span></h2>
+    <div class="pcard card qa-text">
+      <p>Il mio problema: <span class="ph">[PROBLEMA]</span>. Rispondi come tre persone diverse: <span class="ph">[UN ESPERTO]</span>, uno scettico e uno che ci è già passato. Un parere breve a testa. Poi dimmi su cosa non sono d'accordo e a chi daresti retta.</p>
+      <div class="barra"><span class="ui-meta">Copia e incolla</span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></span></div>
+    </div>
+    <p class="usalo qa-text" data-lines="1"><b>Usalo per:</b> rifare il bagno, un'auto usata, la scuola dei figli</p>
+  </div>
+</section></div>
+<!-- ============ 8. Fatti interrogare · ACCENT ============ -->
+<div class="slot"><section class="slide mode-accent">
+  <div class="layer bg"></div>
+  <div class="glow" data-for=".pcard"></div>
+  <div class="pill invece qa-text">Invece di <span class="pigra">«Spiegami questa cosa»</span></div>
+  <div class="stack prompt">
+    <h2 class="h2 qa-text" data-lines="2">8. Fatti<br><span class="em">interrogare</span></h2>
+    <div class="pcard card qa-text">
+      <p>Voglio capire <span class="ph">[ARGOMENTO]</span> partendo da zero. Spiegamelo un pezzo alla volta, con esempi di tutti i giorni. Dopo ogni pezzo fammi una domanda e aspetta la risposta. Se sbaglio, rispiegamelo in un altro modo.</p>
+      <div class="barra"><span class="ui-meta">Copia e incolla</span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></span></div>
+    </div>
+    <p class="usalo qa-text" data-lines="1"><b>Usalo per:</b> il mutuo, l'inglese, i compiti dei figli</p>
+  </div>
+</section></div>
+<!-- ============ 9. Crea un'abitudine · DARK ============ -->
+<div class="slot"><section class="slide mode-dark">
+  <div class="layer bg"></div>
+  <div class="glow" data-for=".pcard"></div>
+  <div class="pill invece qa-text">Invece di <span class="pigra">«Motivami»</span></div>
+  <div class="stack prompt">
+    <h2 class="h2 qa-text" data-lines="2">9. Crea<br><span class="em">un'abitudine</span></h2>
+    <div class="pcard card qa-text">
+      <p>Voglio <span class="ph">[ABITUDINE]</span>, ma dopo pochi giorni mollo. Niente frasi motivanti: creami un metodo. La versione da 2 minuti, il momento giusto della giornata, cosa fare se salto un giorno e un controllo ogni domenica.</p>
+      <div class="barra"><span class="ui-meta">Copia e incolla</span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></span></div>
+    </div>
+    <p class="usalo qa-text" data-lines="1"><b>Usalo per:</b> camminare, leggere, mettere via dei soldi</p>
+  </div>
+</section></div>
+<!-- ============ 10. Vai oltre il riassunto · LIGHT ============ -->
+<div class="slot"><section class="slide mode-light">
+  <div class="layer bg"></div>
+  <div class="layer dots"></div>
+  <div class="pill invece qa-text">Invece di <span class="pigra">«Riassumi questo testo»</span></div>
+  <div class="stack prompt">
+    <h2 class="h2 qa-text" data-lines="2">10. Vai<br><span class="em">oltre il riassunto</span></h2>
+    <div class="pcard card qa-text">
+      <p>Leggi questo testo: <span class="ph">[TESTO]</span>. Non riassumerlo. Dimmi le 3 idee che contano, cosa dà per scontato, cosa non torna e cosa posso fare da domani. Per ogni punto copia la frase esatta da cui lo prendi.</p>
+      <div class="barra"><span class="ui-meta">Copia e incolla</span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></span></div>
+    </div>
+    <p class="usalo qa-text" data-lines="1"><b>Usalo per:</b> un preventivo, un articolo, la mail del condominio</p>
+  </div>
+</section></div>
+<!-- ============ Chiusura · DARK ============ -->
+<div class="slot"><section class="slide mode-dark">
+  <div class="layer bg"></div>
+  <div class="layer rings" style="--rx:540px;--ry:300px"></div>
+  <div class="glow" style="left:540px;top:290px"></div>
+  <div class="logo-full qa-text" data-logo></div>
+  <div class="cstack">
+    <h2 class="h1 qa-text" style="max-width:880px" data-lines="2">Vuoi i 10 prompt<br><span class="em">in PDF?</span></h2>
+    <div class="actions"><span class="apill qa-text"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Commenta <span class="hl">«RAGIONA»</span> e ti mando il PDF</span></div>
+    <p class="follow qa-text" data-lines="1"></p>
+  </div>
+</section></div>
+</main>
+
+<script>
+window.CAROUSEL = {
+  title: 'ChatGPT non è Google: 10 prompt per farlo ragionare',
+  format: 'static',
+  tipo: 'prompt',
+  seams:  [1150, 1150, 1150, 1150, 1150, 1150, 1150, 1150, 1150, 1150, 1150],
+  routes: ['start', 'straight', 'straight', 'straight', 'straight', 'straight', 'straight', 'straight', 'straight', 'straight', 'straight', 'end'],
+  threadEndX: 48,
+};
+</script>
+<script src="engine/carousel.js"></script>
+</body>
+</html>

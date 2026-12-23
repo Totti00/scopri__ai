@@ -1,0 +1,15 @@
+⚠️💻 TeamViewer, falla da 10 su 10: se lo usi per dare o ricevere aiuto col computer, aggiornalo oggi alla 15.84.7.
+
+Non risultano attacchi, ma i dettagli tecnici usciranno più avanti. E, avverte TeamViewer, tra un aggiornamento e i primi attacchi ai PC non aggiornati passa sempre meno tempo.
+
+Di serie TeamViewer cerca gli aggiornamenti una volta a settimana: non aspettare, controlla tu. Su Windows 7 e 8 serve la 15.64.12.
+
+Se aiuti un parente, puoi aggiornare anche il suo TeamViewer a distanza: durante il collegamento c'è un pulsante apposta.
+
+Tu cosa ne pensi? 🤔💬
+
+Fonti: TeamViewer (bollettino TV-2026-1017 e guida all'aggiornamento), ACN – CSIRT Italia
+
+📩 Mandalo a chi ti chiede aiuto col PC
+
+#teamviewer #sicurezzainformatica #cybersecurity #tecnologia #intelligenzaartificiale

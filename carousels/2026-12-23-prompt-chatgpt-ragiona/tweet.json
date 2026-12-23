@@ -1,0 +1,87 @@
+{
+ "carosello": [
+  {
+   "tipo": "copertina",
+   "titolo": "ChatGPT non è Google. 10 prompt per farlo *ragionare* con te",
+   "media": "media/tweet-copertina-a.png",
+   "posizione": 0.5,
+   "verticale": 0.0
+  },
+  {
+   "tipo": "slide",
+   "titolo": "1. Fatti fare *le domande*",
+   "corpo": 54,
+   "media": "media/tweet-prompt-01.png",
+   "finestra": "alta"
+  },
+  {
+   "tipo": "slide",
+   "titolo": "2. Smonta *la tua idea*",
+   "corpo": 54,
+   "media": "media/tweet-prompt-02.png",
+   "finestra": "alta"
+  },
+  {
+   "tipo": "slide",
+   "titolo": "3. Fai *le prove generali*",
+   "corpo": 54,
+   "media": "media/tweet-prompt-03.png",
+   "finestra": "alta"
+  },
+  {
+   "tipo": "slide",
+   "titolo": "4. Parti *dalla fine*",
+   "corpo": 54,
+   "media": "media/tweet-prompt-04.png",
+   "finestra": "alta"
+  },
+  {
+   "tipo": "slide",
+   "titolo": "5. Scegli *tra due cose*",
+   "corpo": 54,
+   "media": "media/tweet-prompt-05.png",
+   "finestra": "alta"
+  },
+  {
+   "tipo": "slide",
+   "titolo": "6. Scarta *le idee banali*",
+   "corpo": 54,
+   "media": "media/tweet-prompt-06.png",
+   "finestra": "alta"
+  },
+  {
+   "tipo": "slide",
+   "titolo": "7. Senti *tre pareri*",
+   "corpo": 54,
+   "media": "media/tweet-prompt-07.png",
+   "finestra": "alta"
+  },
+  {
+   "tipo": "slide",
+   "titolo": "8. Fatti *interrogare*",
+   "corpo": 54,
+   "media": "media/tweet-prompt-08.png",
+   "finestra": "alta"
+  },
+  {
+   "tipo": "slide",
+   "titolo": "9. Crea *un'abitudine*",
+   "corpo": 54,
+   "media": "media/tweet-prompt-09.png",
+   "finestra": "alta"
+  },
+  {
+   "tipo": "slide",
+   "titolo": "10. Vai *oltre il riassunto*",
+   "corpo": 54,
+   "media": "media/tweet-prompt-10.png",
+   "finestra": "alta"
+  },
+  {
+   "tipo": "chiusura",
+   "titolo": "Vuoi i *10 prompt* in PDF?",
+   "pulsante": "📥 Commenta «RAGIONA»",
+   "seguici": "🔔 Seguici per non perdere i prossimi prompt"
+  }
+ ]
+}
