@@ -1,6 +1,6 @@
 # ChatGPT non è Google: 10 prompt per farlo ragionare con te
 
-_Copy in italiano · formato: statico · 12 slide (copertina + 10 prompt, uno per slide + chiusura) · BOZZA del 23/12/2026_
+_Copy in italiano · formato: statico · 12 slide (copertina + 10 prompt, uno per slide + chiusura) · FINALE del 23/12/2026: stile tweet, copertina A_
 
 **In una frase:** per chi scrive a ChatGPT una riga e riceve risposte buone per chiunque: 10 prompt pronti che lo fanno ragionare con te; l'azione è commentare «RAGIONA» per avere il PDF. **Struttura:** lista (copy guide §6), i più forti per primi; ogni slide mette la domanda pigra («Invece di…») accanto al prompt giusto.
 
@@ -75,4 +75,4 @@ I testi dei prompt stanno in `prompts.json` (unica fonte per slide e PDF; `*cos�
 - **Titolo:** Vuoi i *10 prompt* in PDF? · **Pulsante:** 📥 Commenta «RAGIONA» · in fondo: 🔔 Seguici per non perdere i prossimi prompt
 
 ## Caption
-Testo in `caption-bozza.txt`.
+Testo in `pubblicazione/01-caption.txt` (da `publish.json`).

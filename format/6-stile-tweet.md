@@ -37,6 +37,7 @@ Il formato del JSON è in cima a `strumenti/tweet.py`. Escono gli stessi file de
 - **Fotomontaggio** (22/12/2026): se il video o la foto è un montaggio con una persona, `"etichetta": "Fotomontaggio"` mette la scritta bianca in alto a sinistra sull'immagine (vale anche per le slide interne). È obbligatoria: regola 4 di `CLAUDE.md`.
 - A y 858: due linee bianche sottili (55%) di 250 px con al centro "SCOPRI" Google Sans Flex Black 28 + "AI" in un riquadro `#8FA3FF` con testo `#0B0E22` (il marchio di questo stile).
 - Titolo centrato da y 915, largo 980, Google Sans Flex Black 70 px, **MAIUSCOLO**, interlinea 1.04, **al massimo 3 righe** (con 4 toccherebbe i pallini di Instagram, a y ~1232).
+- `"sfumato": false` (23/12/2026) toglie la sfumatura verso il nero: solo per le copertine disegnate da noi, che sono già nere in basso.
 - In fondo, a y 1288: "SCORRI PER SAPERNE DI PIÙ →", Google Sans Flex Bold 24, spaziatura 3 px, bianco 85%.
 
 ## 3) Slide interna 1080×1350
@@ -44,6 +45,8 @@ Il formato del JSON è in cima a `strumenti/tweet.py`. Escono gli stessi file de
 - Titoletto MAIUSCOLO Google Sans Flex ExtraBold 40 a x 60, y 200 (una riga).
 - Testo Google Sans Flex Regular 34, interlinea 1.38, bianco 92%, da y 262, **al massimo 4 righe**.
 - Foto o video a tutta larghezza da y 520, alto 608. Le immagini si vedono **intere** (`"adatta": "contain"`, è il valore di partenza nelle slide interne).
+- **Un prompt per slide** (23/12/2026, post «ChatGPT non è Google»): `"finestra": "alta"` e `"corpo": 54` (titoletto più grande, sempre su una riga). L'immagine è una scheda disegnata da noi: in alto «Invece di «…»» (la domanda pigra), poi il prompt a 49 px in un riquadro chiaro come la casella di una chat, con le [PARENTESI] in blu, e in fondo «Usalo per: …» su una riga. Modello: `carousels/2026-12-23-prompt-chatgpt-ragiona/genera-schede-tweet.mjs`.
+
 ## 4) Slide di chiusura (dal 22/10/2026, sempre nei caroselli)
 - Ultima slide di ogni carosello in stile tweet: `{"tipo": "chiusura", "titolo": …, "pulsante": …}` (formato in cima a `strumenti/tweet.py`). Fondo nero, il nostro profilo grande, titolo MAIUSCOLO con 1–2 parole in `*asterischi*`, un pulsante e, in fondo, la riga "🔔 Seguici per non perdere le prossime notizie". **Niente riga di testo sotto il pulsante** (tipo "Il messaggio da girare … è nei commenti": tolta dal proprietario il 22/10/2026).
 - **L'invito deve essere coerente con il post** (deciso dal proprietario il 22/10/2026): per una notizia si invita a mandarla a chi le interessa (es. "Conosci qualcuno con *un sito*?" · "📩 Mandalo a chi ha un sito"); l'invito ai 100 prompt ("Vuoi i *100 prompt* per Claude?" · "📥 Commenta «100»") **solo quando il post parla di prompt**. Mai un invito messo a caso.

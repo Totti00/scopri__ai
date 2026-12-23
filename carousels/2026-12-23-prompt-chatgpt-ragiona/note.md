@@ -1,4 +1,4 @@
-# Note · ChatGPT non è Google: 10 prompt per farlo ragionare con te (BOZZA, 23/12/2026)
+# Note · ChatGPT non è Google: 10 prompt per farlo ragionare con te (FINALE, 23/12/2026)
 
 ## Da dove nasce
 Richiesta del proprietario: «Voglio fare un post così», con il post di startupgeeks_ita (link in `fonti.md`). Presi tema e formato. Il loro post è già in italiano: nessuna frase copiata, prompt riscritti per la vita di tutti i giorni (il loro parla a chi fa impresa). Nostri: la riga «Invece di», la riga «Usalo per», i prompt 3, 6 e 7.
@@ -19,15 +19,25 @@ Eseguiti davvero il 23/12, ognuno in una conversazione nuova, con un modello Cla
 | 9 | Camminare 30 minuti al giorno | Metodo completo, senza frasi motivanti. Dopo la prova il finale è stato accorciato: «un controllo ogni domenica» al posto di «come vedere i progressi ogni settimana» (stesso senso, non riprovato). |
 | 10 | Lettera inventata di un amministratore di condominio | Ha trovato da solo che la rata scade prima dell'assemblea che deve approvare i lavori, citando le due frasi. Il migliore. |
 
-## Due stili (regola dei post di prompt)
-- **Tweet:** `exports/tweet/` (12 slide, copertine a = `slide-01.png`, b, c). Si rifà con `node genera-schede-tweet.mjs` e `bash anteprima-tweet.sh`.
-- **Electric Mono:** `exports/` (12 slide, copertine a = `slide-01.png`, b, c). Si rifà con `python3 genera.py && npm run export && node export-copertine.mjs && PATH=/usr/bin:$PATH npm run previews`.
-- `strumenti/tweet.py` ha due opzioni in più, che non cambiano i post vecchi: `"corpo"` per il titoletto delle slide interne e `"sfumato": false` per le copertine disegnate da noi.
+## Scelte del proprietario (23/12)
+Stile **tweet**, copertina **A** (Sam Altman con l'icona di ChatGPT), esce **oggi**.
+
+## File
+- Slide finali: `exports/slide-01.png` … `slide-12.png`. Copertine non scelte: `exports/copertina-b.png` e `copertina-c.png`. La versione Electric Mono, non pubblicata, è in `exports/electric-mono/`.
+- `prompts.json` è l'unica fonte dei testi. Per rifare tutto, dalla cartella del post: `node genera-schede-tweet.mjs`, poi dalla cartella del progetto `python3 strumenti/tweet.py carousels/2026-12-23-prompt-chatgpt-ragiona/tweet.json`, poi `node genera-pdf.mjs`.
+- `pubblicazione/10-prompt-chatgpt.pdf`: il PDF per chi commenta «RAGIONA» (7 pagine alte e strette, si legge dal telefono, testo copiabile, un esempio per ogni prompt). Lo manda il proprietario in privato; il testo da incollare è in `pubblicazione/04-messaggio-privato.txt` (attenzione: `publish-pack.py` cancella i `.txt` di quella cartella, quindi va riscritto se si rilancia).
+- `strumenti/tweet.py` ha due opzioni in più, che non cambiano i post vecchi: `"corpo"` per il titoletto delle slide interne e `"sfumato": false` per le copertine disegnate da noi (`format/6-stile-tweet.md`).
 
 ## Dubbi
 - **Foto di Sam Altman:** licenza CC BY 2.0, chiede di citare l'autore. Per questo in caption c'è «📷 Foto: Steve Jurvetson (CC BY 2.0)». Il titolo non è una sua frase e non è tra virgolette.
-- Il PDF con i 10 prompt si fa nel finale: lo manda il proprietario a chi commenta «RAGIONA».
-- Copertine B e C: chat ricostruite da noi, senza logo; le risposte sono un esempio.
+- I prompt sono provati con Claude, non dentro ChatGPT.
+
+## Musica consigliata
+Lo-fi tranquillo, strumentale, per far leggere i prompt. Nessuno è in `brand/musica-usata.md` né già consigliato. Da controllare che siano nella libreria di Instagram.
+1. **L'indécis – Soulful** (morbida e calda: la prima scelta)
+2. **Birocratic – Tony's Belated Breakfast** (più allegra)
+3. **Sleepy Fish – Leaf Contour** (la più calma)
+Se tra le canzoni di tendenza (↗) c'è un lo-fi strumentale, ha la precedenza.
 
 ## Orari
-Da decidere: oggi, oppure venerdì 25/12 alle 15:30 (il posto fisso dei prompt).
+Oggi, mercoledì 23/12, alle **15:30** (l'ora dei post di prompt).
