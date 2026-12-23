@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-23-reel-motion-scopri-t1-vapore-161442-2",
+  "prompt": "Studio photograph of rising steam, shot on a 50mm lens at eye level, vertical composition. Three slender ribbons of soft white steam rise from a small area just above the bottom edge in the center of the frame, twisting gently around each other in the lower half and opening into separate thin curls in the upper third, where they fade into faint threads before reaching the top edge. The steam is translucent, with fine swirling filaments along its edges and a denser milky core near the bottom where it begins. A narrow cool white light from the upper left makes the left edges of the plumes glow, while their right sides fade softly into the dark. A few tiny droplets of condensation catch the light near the base of the plumes as small bright points. The background is a smooth, even, pure matte black from edge to edge.",
+  "larghezza": 768,
+  "altezza": 1344,
+  "creata": 1798038882,
+  "creata_alle": "2026-12-23T16:14:42+01:00",
+  "registro": "Backend: remote\nConnecting... [ ] 0  %\nProcessing... [ ] 10 %\nProcessing... [ ] 10 %\nSampling... 1 / 16 [ ] 6  %\nSampling... 2 / 16 [ ] 13 %\nSampling... 3 / 16 [ ] 19 %\nSampling... 4 / 16 [ ] 25 %\nSampling... 5 / 16 [ ] 31 %\nSampling... 6 / 16 [ ] 38 %\nSampling... 7 / 16 [ ] 44 %\nSampling... 8 / 16 [█] 50 %\nSampling... 9 / 16 [█] 56 %\nSampling... 10 / 16 [█] 63 %\nSampling... 11 / 16 [█] 69 %\nSampling... 12 / 16 [█] 75 %\nSampling... 13 / 16 [█] 81 %\nSampling... 14 / 16 [█] 88 %\nSampling... 15 / 16 [█] 94 %\nSampling... 16 / 16 [█] 95 %\nFinishing... [█] 95 %\nFinishing... [█] 90 %\n2026-12-23T16:19:24+0100 info com.draw-things.remote-image-generator: [RemoteImageGenerator] Received generated image data\n2026-12-23T16:19:24+0100 info com.draw-things.remote-image-generator: [RemoteImageGenerator] Stream completed with status: ok (0)\nGenerated [█] 100%\nWrote: /var/folders/4c/jfg8vck57hsd8pjngw6jthn00000gn/T/scopri-immagini-pezzi.VGbcln/2026-12-23-reel-motion-scopri-t1-vapore-161442-2.png\nGeneration timing:\n  Total generation time (including model loading): 53.52 s\n  Sampling step time (16 step(s)): avg 2.99 s, median 3.02 s",
+  "modello": "flux_3_klein_i8x.ckpt",
+  "seed": 2216717,
+  "secondi": 54,
+  "fatta": "2026-12-23T16:19:25+0100"
+}
