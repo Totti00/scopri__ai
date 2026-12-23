@@ -1,0 +1,10 @@
+{
+ "coperchio": {
+  "world": "robot",
+  "x": 300,
+  "y": 680,
+  "w": 1760,
+  "h": 1100,
+  "note": "the pot lid alone, full (the inside hidden by the head was repainted); draw at (x,y) in the 2160-wide robot image to get the original position; tilt in the photo is already about 16 deg, left edge higher"
+ }
+}
