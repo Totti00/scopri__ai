@@ -1,5 +1,7 @@
 # Note — Reel Figure, 400 robot (solo Reel, senza carosello)
 
+**NON PUBBLICATO.** Bozza scartata dal proprietario il 23/12 alle 10:01: «Non mi piace. Lasciamo stare oggi» (motivo non detto). Per la regola 6 l'argomento non è mai uscito.
+
 ## Bozza (23/12)
 - Titolo del proprietario: «400 robot umanoidi imparano a caricare la lavastoviglie» (aveva scritto «imparare», corretto in «imparano»).
 - Video intero (16,6 s) in tutte le versioni.
