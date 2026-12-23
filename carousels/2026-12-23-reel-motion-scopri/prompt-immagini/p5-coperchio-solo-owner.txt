@@ -1,0 +1,1 @@
+From the image with the closed cloche, show only the cloche: the same white enamel cloche with its cobalt-blue rim edge and pill-shaped knob, at exactly the same size, angle, position and lighting, alone on a fully transparent background. Output a PNG with an alpha channel, on the same canvas size as image 1, with the rest of the canvas empty and transparent.
