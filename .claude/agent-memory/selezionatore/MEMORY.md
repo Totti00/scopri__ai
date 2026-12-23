@@ -36,6 +36,7 @@ Una riga per scelta, la più recente in fondo. La aggiunge il regista dopo la fe
 - 17/12 · consiglio 1 c Storia tweet → 1 c Storia tweet (uguale)
 - 22/12 · consiglio 1 a Scoperte tweet + 3 solo Reel r1 → 2 storia tweet (Trieste, titolo suo, lungo e da racconto) · 3 solo Reel (titolo suo: «Starship l'ha fatto di nuovo! La torre ha preso il razzo al volo.»), tweet A con «di nuovo!» evidenziato e «al volo» in lilla · per Trieste copertina B (titolo accorciato, più grande) con «come colpire» evidenziato
 - 22/12 (settimana del 20/12) · consiglio 1 2 3 4 5 c Lista tweet + Reel r1 → fuori menu: solo le uscite della settimana di Anthropic, OpenAI e Google, con una copertina video sua (un meme visto su X) · copertina a («…*scatenati*: 9 novità in 7 giorni»), tutte e 9 le notizie tenute, ha chiesto l'audio nella copertina
+- 23/12 · consiglio 2 a Storia tweet + 3 solo Reel r1 → 3 solo Reel (titolo suo, più descrittivo: «400 robot umanoidi imparano a caricare la lavastoviglie»); niente carosello
 
 ## Cosa dicono i numeri
 La riscrive lo `statistico` ogni lunedì, dai numeri veri di Instagram (`registro/post.csv`). Primo report: `registro/report/2026-12-21.md`.
