@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-23-reel-motion-scopri-prova-cloche-145810-1",
+  "prompt": "Product photograph in a dark photo studio, shot on a 90mm lens slightly above eye level, vertical composition. In the lower half of the frame, a polished stainless steel chef's cloche rests on a round matte black porcelain plate placed on a near-black table. The cloche is a smooth hemispherical dome with a small round knob on top and a thin rolled rim at its base, and its mirror surface reflects two long white softboxes as clean vertical highlights. The lid is lifted a few centimetres on its right side, and an intense electric cobalt blue light (#2340FF) spills out from the gap under the rim, drawing a sharp line of blue light across the plate and the table and casting a soft blue glow on the lower edge of the dome. A narrow cool white key light comes from the upper left and leaves a long soft reflection on the left side of the dome, while a faint blue rim light outlines its right edge. A few tiny scratches and a fingerprint are visible on the steel near the knob, and a single crumb lies on the plate near the front edge. The background is a smooth gradient from deep navy at the top to near black at the table line, empty and softly out of focus.",
+  "larghezza": 768,
+  "altezza": 1344,
+  "creata": 1798034290,
+  "creata_alle": "2026-12-23T14:58:10+01:00",
+  "registro": "Backend: remote\nConnecting... [ ] 0  %\nProcessing... [ ] 10 %\nProcessing... [ ] 10 %\nSampling... 1 / 16 [ ] 6  %\nSampling... 2 / 16 [ ] 13 %\nSampling... 3 / 16 [ ] 19 %\nSampling... 4 / 16 [ ] 25 %\nSampling... 5 / 16 [ ] 31 %\nSampling... 6 / 16 [ ] 38 %\nSampling... 7 / 16 [ ] 44 %\nSampling... 8 / 16 [█] 50 %\nSampling... 9 / 16 [█] 56 %\nSampling... 10 / 16 [█] 63 %\nSampling... 11 / 16 [█] 69 %\nSampling... 12 / 16 [█] 75 %\nSampling... 13 / 16 [█] 81 %\nSampling... 14 / 16 [█] 88 %\nSampling... 15 / 16 [█] 94 %\nSampling... 16 / 16 [█] 95 %\nFinishing... [█] 95 %\nFinishing... [█] 90 %\n2026-12-23T14:59:57+0100 info com.draw-things.remote-image-generator: [RemoteImageGenerator] Received generated image data\n2026-12-23T14:59:57+0100 info com.draw-things.remote-image-generator: [RemoteImageGenerator] Stream completed with status: ok (0)\nGenerated [█] 100%\nWrote: /var/folders/4c/jfg8vck57hsd8pjngw6jthn00000gn/T/scopri-immagini-pezzi.SSvEUN/2026-12-23-reel-motion-scopri-prova-cloche-145810-1.png\nGeneration timing:\n  Total generation time (including model loading): 53.47 s\n  Sampling step time (16 step(s)): avg 2.83 s, median 2.65 s",
+  "modello": "flux_3_klein_i8x.ckpt",
+  "seed": 874066484,
+  "secondi": 55,
+  "fatta": "2026-12-23T14:59:58+0100"
+}
