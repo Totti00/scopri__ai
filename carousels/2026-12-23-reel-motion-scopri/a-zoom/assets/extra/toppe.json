@@ -6,5 +6,47 @@
   "w": 1760,
   "h": 1100,
   "note": "the pot lid alone, full (the inside hidden by the head was repainted); draw at (x,y) in the 2160-wide robot image to get the original position; tilt in the photo is already about 16 deg, left edge higher"
+ },
+ "robot-blink": {
+  "world": "robot",
+  "x": 623,
+  "y": 1131,
+  "w": 1066,
+  "h": 607
+ },
+ "w1-blink": {
+  "world": "w1",
+  "x": 894,
+  "y": 1810,
+  "w": 786,
+  "h": 550
+ },
+ "w2-blink": {
+  "world": "w2",
+  "x": 669,
+  "y": 1211,
+  "w": 1011,
+  "h": 573
+ },
+ "w3-blink": {
+  "world": "w3",
+  "x": 565,
+  "y": 1659,
+  "w": 532,
+  "h": 498
+ },
+ "w4-blink": {
+  "world": "w4",
+  "x": 750,
+  "y": 2448,
+  "w": 687,
+  "h": 441
+ },
+ "w5-blink": {
+  "world": "w5",
+  "x": 1285,
+  "y": 2268,
+  "w": 567,
+  "h": 441
  }
 }
