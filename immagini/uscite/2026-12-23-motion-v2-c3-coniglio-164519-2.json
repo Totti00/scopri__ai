@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-23-motion-v2-c3-coniglio-164519-2",
+  "prompt": "Black and white studio photograph in the style of a vintage magazine cut-out, shot on an 85mm lens at eye level, square composition. In the center of the frame an open laptop computer sits facing the camera, seen from slightly above, with generous empty space on every side, and a fluffy white rabbit pops up out of its keyboard as if the laptop were the top hat of a magician. The rabbit is visible from the chest up, its two front paws rest on the front edge of the keyboard, its long ears stand straight up in front of the dark blank screen, and its round dark eyes are wide open in surprise. Its fur is soft and bright white with single hairs clearly visible, and a few loose keyboard keys fly in the air around its paws. A slim black magician's wand with white tips leans against the left side of the laptop. Hard frontal light from the upper left gives strong, clear shapes, deep blacks and bright whites, with a coarse printed grain across the subject. The background is a perfectly flat, even, plain mid grey studio backdrop from edge to edge, and the floor has the same flat mid grey tone.",
+  "larghezza": 1024,
+  "altezza": 1024,
+  "creata": 1798040719,
+  "creata_alle": "2026-12-23T16:45:19+01:00",
+  "registro": "Backend: remote\nConnecting... [ ] 0  %\nProcessing... [ ] 10 %\nProcessing... [ ] 10 %\nSampling... 1 / 16 [ ] 6  %\nSampling... 2 / 16 [ ] 13 %\nSampling... 3 / 16 [ ] 19 %\nSampling... 4 / 16 [ ] 25 %\nSampling... 5 / 16 [ ] 31 %\nSampling... 6 / 16 [ ] 38 %\nSampling... 7 / 16 [ ] 44 %\nSampling... 8 / 16 [█] 50 %\nSampling... 9 / 16 [█] 56 %\nSampling... 10 / 16 [█] 63 %\nSampling... 11 / 16 [█] 69 %\nSampling... 12 / 16 [█] 75 %\nSampling... 13 / 16 [█] 81 %\nSampling... 14 / 16 [█] 88 %\nSampling... 15 / 16 [█] 94 %\nSampling... 16 / 16 [█] 95 %\nFinishing... [█] 95 %\nFinishing... [█] 90 %\n2026-12-23T16:51:16+0100 info com.draw-things.remote-image-generator: [RemoteImageGenerator] Received generated image data\n2026-12-23T16:51:16+0100 info com.draw-things.remote-image-generator: [RemoteImageGenerator] Stream completed with status: ok (0)\nGenerated [█] 100%\nWrote: /var/folders/4c/jfg8vck57hsd8pjngw6jthn00000gn/T/scopri-immagini-pezzi.G4OysS/2026-12-23-motion-v2-c3-coniglio-164519-2.png\nGeneration timing:\n  Total generation time (including model loading): 85.40 s\n  Sampling step time (16 step(s)): avg 4.94 s, median 4.80 s",
+  "modello": "flux_3_klein_i8x.ckpt",
+  "seed": 57977890,
+  "secondi": 87,
+  "fatta": "2026-12-23T16:51:17+0100"
+}
