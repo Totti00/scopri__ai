@@ -22,12 +22,14 @@ Il JSON (si può avere solo "reel", solo "carosello" o tutti e due):
     {"tipo": "copertina", "titolo": "Una smart TV piena di pubblicità, *ripulita dall'AI*",
      "media": "media/tv.mp4", "inizio": 0, "durata": 8, "protagonista": "media/volto.jpg", "verticale": 0.5},
                                          ("corpo": 54 → titolo più piccolo, fino a 4 righe: solo per i titoli lunghi scritti dal proprietario, 22/12/2026)
+                                         ("sfumato": false → niente sfumatura nera sulla foto: per le copertine disegnate da noi, già nere in basso, 23/12/2026)
                                          ("etichetta": "Fotomontaggio" → scritta piccola in alto a sinistra sull'immagine: obbligatoria se il video o la foto
                                           è un fotomontaggio con una persona, regola 4 di CLAUDE.md; vale anche per le slide interne, 22/12/2026)
     {"tipo": "slide", "titolo": "Cosa è successo", "testo": "Due o tre frasi: chi, cosa, perché conta.",
      "media": "media/dopo.jpg", "adatta": "contain"},
     {"tipo": "slide", "titolo": "01 e 02", "media": "media/schede-01.png", "finestra": "alta"},
                                          ("finestra": "alta" → niente testo, immagine da y 290 alta 900: due schede di prompt, 23/10/2026)
+                                         ("corpo": 54 → titoletto della slide più grande, sempre su una riga: un solo prompt per slide, 23/12/2026)
     {"tipo": "chiusura", "titolo": "Vuoi i *100 prompt* per Claude?", "pulsante": "📥 Commenta «100»"}
                                          (ultima slide, sempre, senza "testo" sotto il pulsante: 22/10/2026; invito coerente con il post, i 100 prompt solo nei post di prompt;
                                           "seguici" cambia la riga 🔔 in fondo, che c'è sempre)
@@ -154,7 +156,7 @@ def pagina_copertina(s, cartella):
     if s.get("protagonista"):
         prot = (f'<div class="abs" style="left:70px;top:470px;width:300px;height:300px;border-radius:50%;border:6px solid #fff;'
                 f'box-sizing:border-box;overflow:hidden;background:#111 url(\'{(cartella / s["protagonista"]).as_uri()}\') center/cover"></div>')
-    sfumato = ('<div class="abs" style="left:0;top:480px;width:1080px;height:422px;'
+    sfumato = "" if s.get("sfumato") is False else ('<div class="abs" style="left:0;top:480px;width:1080px;height:422px;'
                'background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.75) 60%,#000 100%)"></div>')
     return documento(1080, 1350, maschera(1080, 1350, 0, 0, 1080, 900) + sfumato + prot + etichetta(s, 40) + LINEA_LOGO +
                      f'<div class="abs" data-max="{4 if s.get("corpo", 70) <= 56 else 3}" data-nome="titolo della copertina" style="left:50px;top:915px;width:980px;'
@@ -169,7 +171,7 @@ def pagina_slide(s):
     alta = s.get("finestra") == "alta"
     return documento(1080, 1350, maschera(1080, 1350, 0, 290 if alta else 520, 1080, 900 if alta else 608) + etichetta(s, 310 if alta else 540) +
                      f'<div class="abs" style="right:44px;top:40px">{testa(78, 30, 25, 14)}</div>' +
-                     (f'<div class="abs" data-max="1" data-nome="titoletto" style="left:60px;top:200px;width:960px;font:800 40px/1.2 Google Sans Flex;'
+                     (f'<div class="abs" data-max="1" data-nome="titoletto" style="left:60px;top:{200 - round((s.get("corpo", 40) - 40) * .6)}px;width:960px;font:800 {s.get("corpo", 40)}px/1.2 Google Sans Flex;'
                       f'color:#fff;letter-spacing:-0.2px">{marca(s["titolo"], True)}</div>' if s.get("titolo") else "") +
                      (f'<div class="abs" data-max="4" data-nome="testo della slide" style="left:60px;top:262px;width:960px;'
                       f'font:400 34px/1.38 Google Sans Flex;color:rgba(255,255,255,.92)">{marca(s["testo"])}</div>' if s.get("testo") else ""))
