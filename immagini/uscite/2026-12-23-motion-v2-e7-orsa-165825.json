@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-23-motion-v2-e7-orsa-165825",
+  "prompt": "Change only the grandmother bear's two eyes into happy closed eyes: two short arcs curved upward, stitched in thick black thread, in the same positions behind the round wire glasses. Keep the glasses, the nose, the mouth, the shawl, the apron, the espresso cup, the chair, the small blue robot with the sock, the washing machine, the towels, the tiles, the light and the framing exactly the same.",
+  "creata": 1798041505,
+  "creata_alle": "2026-12-23T16:58:25+01:00",
+  "base": "immagini/basi/2026-12-23-motion-v2-e7-orsa-165825.jpg",
+  "forza": 1.0,
+  "registro": "Backend: remote\nConnecting... [ ] 0  %\nProcessing... [ ] 10 %\nProcessing... [ ] 10 %\nSampling... 1 / 16 [ ] 6  %\nSampling... 2 / 16 [ ] 13 %\nSampling... 3 / 16 [ ] 19 %\nSampling... 4 / 16 [ ] 25 %\nSampling... 5 / 16 [ ] 31 %\nSampling... 6 / 16 [ ] 38 %\nSampling... 7 / 16 [ ] 44 %\nSampling... 8 / 16 [█] 50 %\nSampling... 9 / 16 [█] 56 %\nSampling... 10 / 16 [█] 63 %\nSampling... 11 / 16 [█] 69 %\nSampling... 12 / 16 [█] 75 %\nSampling... 13 / 16 [█] 81 %\nSampling... 14 / 16 [█] 88 %\nSampling... 15 / 16 [█] 94 %\nSampling... 16 / 16 [█] 95 %\nFinishing... [█] 95 %\nFinishing... [█] 90 %\n2026-12-23T17:18:11+0100 info com.draw-things.remote-image-generator: [RemoteImageGenerator] Received generated image data\n2026-12-23T17:18:11+0100 info com.draw-things.remote-image-generator: [RemoteImageGenerator] Stream completed with status: ok (0)\nGenerated [█] 100%\nWrote: /var/folders/4c/jfg8vck57hsd8pjngw6jthn00000gn/T/scopri-immagini-pezzi.cbjFdh/2026-12-23-motion-v2-e7-orsa-165825.png\nGeneration timing:\n  Total generation time (including model loading): 137.31 s\n  Sampling step time (16 step(s)): avg 8.12 s, median 8.15 s",
+  "modello": "flux_3_klein_i8x.ckpt",
+  "seed": 1033019608,
+  "secondi": 137,
+  "larghezza": 704,
+  "altezza": 1280,
+  "fatta": "2026-12-23T17:18:11+0100"
+}
