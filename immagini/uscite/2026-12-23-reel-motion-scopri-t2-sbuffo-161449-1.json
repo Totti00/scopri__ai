@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-23-reel-motion-scopri-t2-sbuffo-161449-1",
+  "prompt": "Studio photograph of a burst of white vapour and fine powder escaping sideways, shot on a 50mm lens at eye level, horizontal composition. Along a thin horizontal line across the lower third of the frame, a dense low band of white mist and fine white powder bursts outward to the left and to the right, as if pushed out from under a lid that has just landed, rolling into small round billows that grow larger, softer and more transparent toward both side edges and rise a little into the middle of the frame. The center of the band is thick and bright, and the outer billows break into fine specks of powder that catch the light as tiny points. A hard cool white light from the upper left lights the tops of the billows, while their undersides fall into soft grey. The background is a flat, even, pure matte black from edge to edge.",
+  "larghezza": 1024,
+  "altezza": 768,
+  "creata": 1798038889,
+  "creata_alle": "2026-12-23T16:14:49+01:00",
+  "registro": "Backend: remote\nConnecting... [ ] 0  %\nProcessing... [ ] 10 %\nProcessing... [ ] 10 %\nSampling... 1 / 16 [ ] 6  %\nSampling... 2 / 16 [ ] 13 %\nSampling... 3 / 16 [ ] 19 %\nSampling... 4 / 16 [ ] 25 %\nSampling... 5 / 16 [ ] 31 %\nSampling... 6 / 16 [ ] 38 %\nSampling... 7 / 16 [ ] 44 %\nSampling... 8 / 16 [█] 50 %\nSampling... 9 / 16 [█] 56 %\nSampling... 10 / 16 [█] 63 %\nSampling... 11 / 16 [█] 69 %\nSampling... 12 / 16 [█] 75 %\nSampling... 13 / 16 [█] 81 %\nSampling... 14 / 16 [█] 88 %\nSampling... 15 / 16 [█] 94 %\nSampling... 16 / 16 [█] 95 %\nFinishing... [█] 95 %\nFinishing... [█] 90 %\n2026-12-23T16:21:12+0100 info com.draw-things.remote-image-generator: [RemoteImageGenerator] Received generated image data\n2026-12-23T16:21:12+0100 info com.draw-things.remote-image-generator: [RemoteImageGenerator] Stream completed with status: ok (0)\nGenerated [█] 100%\nWrote: /var/folders/4c/jfg8vck57hsd8pjngw6jthn00000gn/T/scopri-immagini-pezzi.4QhaBl/2026-12-23-reel-motion-scopri-t2-sbuffo-161449-1.png\nGeneration timing:\n  Total generation time (including model loading): 39.46 s\n  Sampling step time (16 step(s)): avg 2.18 s, median 2.17 s",
+  "modello": "flux_3_klein_i8x.ckpt",
+  "seed": 868608116,
+  "secondi": 39,
+  "fatta": "2026-12-23T16:21:13+0100"
+}
