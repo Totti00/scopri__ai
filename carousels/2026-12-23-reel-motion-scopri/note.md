@@ -20,7 +20,7 @@
 - Volume −14 LUFS, picco −1,1 dB. Il suono è stato **misurato ma non ascoltato**: lo deve ascoltare il proprietario.
 - Fatti: almeno due fonti ciascuno (`fonti.md`).
 - Regalo (`pubblicazione/10-zoom-infinito.pdf`, testi anche in `07-prompt-da-copiare.txt`): il prompt del video è stato dato «al buio» a tre Claude diversi, senza spiegazioni e con immagini nostre. Tutti e tre hanno prodotto uno zoom infinito corretto; gli ultimi due (uno con un modello più piccolo) al primo tentativo. Dopo le prove è cambiata solo qualche parola, per dire meglio quello che avevano già fatto.
-- Il prompt delle immagini è stato provato in inglese sul Mac (Draw Things, `2026-12-24-kit-zoom-volpe`): la volpe è uscita bene al primo tentativo, con il cerchio perfetto e lo spazio vuoto in alto. È nel PDF come esempio. La versione italiana, più corta, da qui non si può provare: la prova il proprietario nel suo generatore.
+- Il prompt delle immagini è stato provato in inglese sul Mac (Draw Things, `2026-12-24-kit-zoom-volpe`): la volpe è uscita bene al primo tentativo, con il cerchio perfetto e lo spazio vuoto in alto. È nel PDF come esempio. La seconda prova ha la torta un po' inclinata: il consiglio di rifare l'immagine quando il cerchio non è perfetto serve davvero. La versione italiana, più corta, da qui non si può provare: la prova il proprietario nel suo generatore.
 
 ## Dubbi
 - Nella chat di Claude la creazione di un MP4 di solito riesce, ma la guida ufficiale non parla di video: per questo nel PDF c'è anche la strada di riserva (pagina HTML e registrazione dello schermo).

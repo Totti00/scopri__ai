@@ -204,8 +204,8 @@ class Cartelli:
         b = boil(t, 9, .10); pp.matrix_basis = T((F.CAMX, .645 - .37*abs(math.sin(math.radians(ang))), zc)) @ RX(ang, 'X')
         dz, dy, ox = (tabella(TP['insegna'][k], t) for k in ('alto', 'avanti', 'dondola')); on = dz < 2.95
         for o in s.ins + s.corda: o.hide_render = not on
-        for o in s.spago: o.hide_render = not on or dy > .02
-        for o in s.corda: o.hide_render = not on or dy <= .02
+        for o in s.spago: o.hide_render = not on or abs(dy) > .02
+        for o in s.corda: o.hide_render = not on or abs(dy) <= .02
         s.pi.matrix_basis = T((.6975, .625 - dy, 3.095 + dz)) @ RX(ox, 'X')
 def impernia_in(objs, e):
     for o in objs:
@@ -236,6 +236,22 @@ class Stanze:
         g = lambda n, col=fr: next(o for o in col.objects if nome(o) == n); s.porta, s.palma, s.omb, s.sdr = g('porta'), g('palma'), g('ombrellone'), g('sdraio'); s.sab = [g('sabbia fuori'), g('granelli')]; s.giu = [g('secchiello'), g('manico'), g('stella marina')]
         s.p0 = {o: (o.location.copy(), o.scale.copy(), o.rotation_euler.copy()) for o in [s.palma, s.omb, s.sdr] + s.sab + s.giu}; s.palR = next(o for o in s.porta.children if nome(o) == 'pallone')
         s.pal = bpy.data.objects.new('pallone film', s.palR.data); S.COL.objects.link(s.pal)
+        s.fuori_porta(fr)
+    def fuori_porta(s, fr):
+        """la faccia esterna del frigo chiuso: maniglia, calamite e una cartolina del mare (prima era una lastra bianca vuota)"""
+        S.COL = fr; p = s.porta; y = -.0885; st = S.metal('acciaio', (.62, .60, .57), .24, dirt=.45); X = .86
+        S.tube('maniglia', S.smooth([(X, y + .01, .74), (X, y - .055, .76), (X, y - .068, .82), (X, y - .068, 1.10), (X, y - .055, 1.16), (X, y + .01, 1.18)], 6), .021, st, parent=p)
+        for z in (.74, 1.18): S.lathe('piastrina', [(0, 0), (.042, 0), (.040, .012), (0, .014)], st, (X, y + .004, z), (math.pi/2, 0, 0), seg=24, parent=p)
+        car = S.enamel('cartolina', (.86, .82, .72), wear=.25, rough=.55); R_ = lambda w, h_, x, z, a, yy, m, d=.006, r=.008: S.prism('cartolina', [S.rrect(w, h_, r)], d, m, (x, yy, z), .002, rot=(math.pi/2, a, 0), parent=p)
+        def foglio(x, z, a, w, h_, strisce):
+            ca, sa = math.cos(a), math.sin(a); R_(w, h_, x, z, a, y - .004, car)
+            for dz, hh, m in strisce: R_(w - .034, hh, x + sa*dz, z + ca*dz, a, y - .009, m, .004, .002)
+        cielo, mare, sabbia = S.resin('cartolina cielo', (.22, .55, .85)), S.resin('cartolina mare', (.012, .10, .60)), S.enamel('cartolina sabbia', (.80, .60, .34), wear=.1, rough=.6)
+        foglio(.40, 1.16, -.10, .34, .26, [(.066, .094, cielo), (-.014, .066, mare), (-.078, .062, sabbia)])
+        riga_ = S.enamel('cartolina righe', S.INK, wear=.1, rough=.6); foglio(.30, .66, .08, .23, .30, [(.10, .018, riga_), (.055, .010, riga_), (.022, .010, riga_), (-.011, .010, riga_), (-.044, .010, riga_)])
+        for x, z, c in ((.385, 1.275, (.80, .20, .05)), (.31, .795, S.BLUE), (.60, .62, S.BLUE), (.66, 1.34, (.05, .40, .55))):
+            S.lathe('calamita', [(0, 0), (.036, 0), (.036, .018), (.030, .024), (0, .025)], S.enamel('calamita %.2f' % x, c, wear=.3), (x, y - .006, z), (math.pi/2, 0, 0), seg=26, parent=p)
+        S.COL = bpy.context.scene.collection
     def posa(s, t, q):
         h = s.h; sc = palazzo(t); h['cols'] = [bpy.data.collections['stanza '+n] for n in TP['stanze']]; S.set_scroll(h, sc); S.set_crank(h, tetha(t))
         # --- novita'
@@ -282,7 +298,7 @@ class Stanze:
         G = TP['giornale_in_testa']; a, b, c, d = G['parte'], G['atterra'], G['scivola'], G['sparisce']; on = a <= t < d
         for o in s.vola: o.hide_render = not on
         if not on: return
-        sul = q['lid'] @ T((.0, -.01, .365)) @ RX(-14, 'Z') @ RX(180, 'X')
+        sul = q['lid'] @ T((.0, -.06, .392)) @ RX(-14, 'Z') @ RX(180 + 24, 'X')
         if t < b:
             x = (t-a)/(b-a); K = [Vector(k) for k in G['strada']]; K = [Vector((TX + K[0].x, TY + K[0].y, Z0 + K[0].z))] + K[1:] + [sul.translation]; n = len(K)-1; y = tabella(G['ritmo'], x); i = min(int(y*n), n-1); f = y*n - i; p = [K[max(i-1, 0)], K[i], K[i+1], K[min(i+2, n)]]
             pos = .5*((2*p[1]) + (p[2]-p[0])*f + (2*p[0]-5*p[1]+4*p[2]-p[3])*f*f + (3*p[1]-p[0]-3*p[2]+p[3])*f**3); e0 = Euler((0, 0, 0)).to_quaternion(); e1 = Euler([math.radians(v) for v in G['giro_a_meta']]).to_quaternion(); q2 = sul.to_quaternion(); r = e0.slerp(e1, min(x*2, 1)) if x < .5 else e1.slerp(q2, x*2-1); s.v.matrix_basis = T(pos) @ r.to_matrix().to_4x4()
