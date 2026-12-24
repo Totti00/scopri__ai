@@ -1,6 +1,6 @@
-"""Il film in ciclo: 216 pose, 15 al secondo. I tempi e le pose chiave stanno TUTTI in tempi.json; qui c'e' solo come si muovono i pezzi.
+"""Il film in ciclo: 228 pose, 15 al secondo (15,2 secondi). I tempi e le pose chiave stanno TUTTI in tempi.json; qui c'e' solo come si muovono i pezzi.
 
-    flock .../render.lock venv/bin/python film.py CARTELLA --k .3333 --s 14 [--da 0 --a 216] [--passo 1] [--rifai] [--leggero]
+    flock .../render.lock venv/bin/python film.py CARTELLA --k .3333 --s 14 [--da 0 --a 228] [--passo 1] [--rifai] [--leggero]
     venv/bin/python film.py controlla            # numeri: guanto-manico, urti, bordi (senza render)
     venv/bin/python film.py filma CARTELLA video.mp4 foglio.jpg
 
@@ -169,6 +169,12 @@ def riga(testo, parola, y=.62, zc=3.53, largo=2.50):
     s = .46; tot = lambda s: F.largo(testo, s) + .22*s + F.largo(parola, s) + .40*s + .04*s + F.largo('.', s); s *= min(1, largo/tot(s)); x = F.CAMX - tot(s)/2; z = zc - F.CAP*s/2; b = F.M_bianco()
     F.scritta(testo, x, z, y, s, b); W = F.targa(parola, x + F.largo(testo, s) + .22*s, z, y, s); W = F.largo(parola, s) + .40*s; F.scritta('.', x + F.largo(testo, s) + .26*s + W, z, y, s, b)
 
+def righe(sopra, sotto, parola, y=.62):
+    """titolo su due righe, come «Le cose / [assurde].»: una riga sopra, poi sotto + [parola] + punto"""
+    b = F.M_bianco(); cx = F.CAMX; s = .43; F.scritta(sopra, cx - F.largo(sopra, s)/2, 3.65, y, s, b)
+    s = .48; a = F.largo(sotto, s) + .06*s; W = F.largo(parola, s) + .40*s; x = cx - (a + W + .04*s + F.largo('.', s))/2
+    F.scritta(sotto, x, 3.165, y, s, b); F.targa(parola, x + a, 3.165, y, s); F.scritta('.', x + a + W + .04*s, 3.165, y, s, b)
+
 class Cartelli:
     def __init__(s, h):
         for o in list(h['collection'].objects):
@@ -177,13 +183,13 @@ class Cartelli:
         S.COL = bpy.data.collections.new('cartelli'); bpy.context.scene.collection.children.link(S.COL); CX = F.CAMX; s.f = {}
         grande, logo = nuovi(lambda: cartello(3.0, 4.06)), nuovi(lambda: cartello(3.17, 4.06)); pg, pl = impernia(grande, (CX, .645, 3.53)), impernia(logo, (CX, .645, 3.615))
         F.titoli('S1'); s.f['A'] = (pg, grande, S.COL.objects[:]); S.COL = bpy.data.collections['cartelli']
-        s.f['B'] = (pg, grande, nuovi(lambda: riga('Le', 'novità'))); s.f['C'] = (pg, grande, nuovi(lambda: riga('Le', 'scoperte')))
+        s.f['B'] = (pg, grande, nuovi(lambda: righe('Le novità', 'sull’', 'AI'))); s.f['C'] = (pg, grande, nuovi(lambda: riga('Le', 'scoperte')))
         F.titoli('S2'); s.f['D'] = (pg, grande, S.COL.objects[:]); S.COL = bpy.data.collections['cartelli']
-        s.f['E'] = (pl, logo, nuovi(lambda: F.logo(CX, 3.615, .62, 1.80, F.M_bianco(), .075))); ins = nuovi(F.insegna); s.ins = ins; s.pi = impernia(ins, (.6975, .625, 3.095)); s.spago = [o for o in ins if o.name.startswith('spago insegna')]
+        s.f['E'] = (pl, logo, nuovi(lambda: F.logo(CX, 3.615, .62, 1.80, F.M_bianco(), .075))); ins = nuovi(F.insegna); s.ins = ins; s.pi = impernia(ins, (F.INSEGNA_X, .625, 3.095)); s.spago = [o for o in ins if o.name.startswith('spago insegna')]
         for p, _, t in s.f.values(): impernia_in(t, p)
         (a, b), y = S.BOARD['x'], .645
         for x in (a+.35, b-.35): S.tube('fune film', [(x, y, 3.55), (x+.008, y, 7)], .018, S.cloth('spago', (.42, .27, .13)))      # arriva al perno, dentro lo spessore del legno
-        s.corda = [S.tube('fune insegna', [(cx, .64, 3.09), (cx, .64, 8)], .014, S.cloth('spago', (.42, .27, .13))) for cx in (.10, 1.30)]
+        s.corda = [S.tube('fune insegna', [(cx, .64, 3.09), (cx, .64, 8)], .014, S.cloth('spago', (.42, .27, .13))) for cx in (F.INSEGNA_X - .60, F.INSEGNA_X + .60)]
         for o in s.corda: o.parent = s.pi; o.matrix_parent_inverse = T(s.pi.location).inverted()
     def posa(s, t):
         cur, ang = 'A', 0.; G = TP['ribalta']
@@ -206,7 +212,7 @@ class Cartelli:
         for o in s.ins + s.corda: o.hide_render = not on
         for o in s.spago: o.hide_render = not on or abs(dy) > .02
         for o in s.corda: o.hide_render = not on or abs(dy) <= .02
-        s.pi.matrix_basis = T((.6975, .625 - dy, 3.095 + dz)) @ RX(ox, 'X')
+        s.pi.matrix_basis = T((F.INSEGNA_X, .625 - dy, 3.095 + dz)) @ RX(ox, 'X')
 def impernia_in(objs, e):
     for o in objs:
         if o.parent is None: o.parent = e; o.matrix_parent_inverse = T(e.location).inverted()
@@ -235,7 +241,11 @@ class Stanze:
         # frigorifero
         g = lambda n, col=fr: next(o for o in col.objects if nome(o) == n); s.porta, s.palma, s.omb, s.sdr = g('porta'), g('palma'), g('ombrellone'), g('sdraio'); s.sab = [g('sabbia fuori'), g('granelli')]; s.giu = [g('secchiello'), g('manico'), g('stella marina')]
         s.p0 = {o: (o.location.copy(), o.scale.copy(), o.rotation_euler.copy()) for o in [s.palma, s.omb, s.sdr] + s.sab + s.giu}; s.palR = next(o for o in s.porta.children if nome(o) == 'pallone')
-        s.pal = bpy.data.objects.new('pallone film', s.palR.data); S.COL.objects.link(s.pal)
+        s.pal = bpy.data.objects.new('pallone film', s.palR.data.copy()); S.COL.objects.link(s.pal)
+        for i, c in enumerate(((.92, .88, .78, 1), (.012, .085, .95, 1))):
+            m = s.pal.data.materials[i].copy(); s.pal.data.materials[i] = m
+            for n in m.node_tree.nodes:
+                if n.type == 'BSDF_PRINCIPLED': n.inputs['Emission Color'].default_value = c; n.inputs['Emission Strength'].default_value = .30
         s.fuori_porta(fr)
     def fuori_porta(s, fr):
         """la faccia esterna del frigo chiuso: maniglia, calamite e una cartolina del mare (prima era una lastra bianca vuota)"""
@@ -294,21 +304,25 @@ class Stanze:
         o.hide_render = via
         for c in o.children_recursive: c.hide_render = via
     def giornale(s, t, q):
-        """vola fuori dal tostapane, passa davanti alla catena e atterra sul pomello; poi scivola via"""
+        """vola fuori dal tostapane, passa davanti alla catena, atterra sul pomello e si chiude a tettuccio (le pagine poggiano sulla cupola, non la bucano); poi scivola via"""
         G = TP['giornale_in_testa']; a, b, c, d = G['parte'], G['atterra'], G['scivola'], G['sparisce']; on = a <= t < d
         for o in s.vola: o.hide_render = not on
         if not on: return
-        sul = q['lid'] @ T((.0, -.06, .392)) @ RX(-14, 'Z') @ RX(180 + 24, 'X')
+        def sul(lid, x, dx=0., su=0., ti=0.):       # x: 0 aperto come vola, 1 tettuccio. La pagina resta lunga uguale: si stringe e si alza
+            y = .33*(1 - .56*x); z = math.sqrt(.414**2 - y*y); r = min(math.hypot(1.2*y, dx), .6); zr = max(.392, .20*(1 - (r/.60)**2) + .034 + z) + su
+            return lid @ T((dx, -.01, zr)) @ RX(ti, 'Y') @ RX(-14, 'Z') @ RX(180, 'X'), Matrix.Diagonal((1, y/.33, z/.25, 1))
         if t < b:
-            x = (t-a)/(b-a); K = [Vector(k) for k in G['strada']]; K = [Vector((TX + K[0].x, TY + K[0].y, Z0 + K[0].z))] + K[1:] + [sul.translation]; n = len(K)-1; y = tabella(G['ritmo'], x); i = min(int(y*n), n-1); f = y*n - i; p = [K[max(i-1, 0)], K[i], K[i+1], K[min(i+2, n)]]
-            pos = .5*((2*p[1]) + (p[2]-p[0])*f + (2*p[0]-5*p[1]+4*p[2]-p[3])*f*f + (3*p[1]-p[0]-3*p[2]+p[3])*f**3); e0 = Euler((0, 0, 0)).to_quaternion(); e1 = Euler([math.radians(v) for v in G['giro_a_meta']]).to_quaternion(); q2 = sul.to_quaternion(); r = e0.slerp(e1, min(x*2, 1)) if x < .5 else e1.slerp(q2, x*2-1); s.v.matrix_basis = T(pos) @ r.to_matrix().to_4x4()
-        elif t < c: s.v.matrix_basis = sul @ RX(1.2*math.sin((t-b)*2.0)*math.exp(-(t-b)/4)*8, 'X')
+            m, _ = sul(q['lid'], 0); x = (t-a)/(b-a); K = [Vector(k) for k in G['strada']]; K = [Vector((TX + K[0].x, TY + K[0].y, Z0 + K[0].z))] + K[1:] + [m.translation]; n = len(K)-1; y = tabella(G['ritmo'], x); i = min(int(y*n), n-1); f = y*n - i; p = [K[max(i-1, 0)], K[i], K[i+1], K[min(i+2, n)]]
+            pos = .5*((2*p[1]) + (p[2]-p[0])*f + (2*p[0]-5*p[1]+4*p[2]-p[3])*f*f + (3*p[1]-p[0]-3*p[2]+p[3])*f**3); e0 = Euler((0, 0, 0)).to_quaternion(); e1 = Euler([math.radians(v) for v in G['giro_a_meta']]).to_quaternion(); q2 = m.to_quaternion(); r = e0.slerp(e1, min(x*2, 1)) if x < .5 else e1.slerp(q2, x*2-1); s.v.matrix_basis = T(pos) @ r.to_matrix().to_4x4()
+        elif t < c:
+            k = t-b; m, g = sul(q['lid'], tabella([(0, .10), (1, .55), (2, 1.10), (3, .92), (4, 1.0)], k)); s.v.matrix_basis = m @ RX(3.5*math.sin(k*2.0)*math.exp(-k/4), 'X') @ g
         else:
-            k = t-c; m = s.sul0 = CAD.setdefault('sul', None) or CAD.setdefault('m', sul.copy()); x = k/(d-c); s.v.matrix_basis = T((-.10*k - .95*x*x, -.10*k - .15*x, .05*math.sin(x*3.1) - 1.9*x**2.2)) @ T(m.translation) @ RX(-150*x, 'Y') @ RX(40*math.sin(x*5), 'X') @ T(-m.translation) @ m
+            k = t-c; h = min(k, 2); m, g = sul(q['lid'] if k <= 2 else calcola(c+2, COP[c+2])['lid'], 1.0, (-.03, -.15, -.36)[h], .03*h, (-3, -9, -18)[h]); k = max(0, k-2)      # due pose attaccato al coperchio, poi vola via a sinistra
+            v = m.translation; s.v.matrix_basis = T((-.36*k - .02*k*k, -.07*k, .07*k - .075*k*k)) @ T(v) @ RX(-22*k, 'Y') @ RX(9*math.sin(k*2.), 'X') @ T(-v) @ m @ g
     def pallone(s, t):
         B = TP['pallone']; a, d = B['parte'], B['sparisce']; on = a <= t < d; s.pal.hide_render = not on; s.palR.hide_render = a <= t < EV['salto_dietro_le_ante'][0]
         if on: p, g = palla(t); s.pal.matrix_basis = T(p) @ RX(g, 'Y') @ RX(g*.6, 'X') @ Matrix.Diagonal((*[v*(1 + (B['ingrandisce'] - 1)*min(1, (t - a)/2)) for v in schiaccia_palla(t)], 1))
-CAD = {}
+COP = None      # le oscillazioni del coperchio, posa per posa
 def palla(t):
     """archi veri (parabole con la stessa gravita') fra un rimbalzo e l'altro"""
     B = TP['pallone']; R = B['rimbalzi']
@@ -344,7 +358,7 @@ class Film:
         for o in h['crank'].children:
             if o.name.startswith('manico'): o.scale.z = 2.05; s.manico = o
         h['tappo'].hide_viewport = False; F.pedana_fonda(h); F.catena_dietro(h, 0); s.pu = Pupazzo(); _nb, _ns = s.pu.nb, s.pu.ns; F.luci('sole', TP['luce']['da'], TP['luce']['forza'])
-        s.st, s.ca, s.va = Stanze(h), Cartelli(h), Vapore(); F.camera(); s.cop = molla_coperchio()
+        s.st, s.ca, s.va = Stanze(h), Cartelli(h), Vapore(); F.camera(); s.cop = molla_coperchio(); global COP; COP = s.cop
         if leggero:
             for o in s.pu.peli: o.data = o.data.copy() if False else o.data; o.hide_viewport = True
         s.leggero = leggero
@@ -372,7 +386,7 @@ def prepara(k, s):
 
 def rendi_posa(f, t, out):
     from PIL import Image
-    f.posa(t); bpy.context.scene.cycles.seed = int(t); exr = out[:-4] + '.exr'; bpy.context.scene.render.filepath = exr; bpy.ops.render.render(write_still=True); F.sviluppa(F.leggi_exr(exr), out + '.tmp.png', seme=100 + t); os.remove(exr); os.replace(out + '.tmp.png', out)
+    f.posa(t); bpy.context.scene.cycles.seed = 7; exr = out[:-4] + '.exr'; bpy.context.scene.render.filepath = exr; bpy.ops.render.render(write_still=True); F.sviluppa(F.leggi_exr(exr), out + '.tmp.png', seme=100 + t); os.remove(exr); os.replace(out + '.tmp.png', out)
 
 if __name__ == '__main__' and ARG and ARG[0] not in ('controlla', 'filma'):
     import argparse; p = argparse.ArgumentParser(); p.add_argument('cartella'); p.add_argument('--k', type=float, default=1/3); p.add_argument('--s', type=int, default=14); p.add_argument('--da', type=int, default=0); p.add_argument('--a', type=int, default=N); p.add_argument('--passo', type=int, default=1); p.add_argument('--pose', default=''); p.add_argument('--rifai', action='store_true'); p.add_argument('--leggero', action='store_true')
@@ -414,11 +428,11 @@ def filma(d, mp4, fog):
     from PIL import Image, ImageDraw, ImageFont; import subprocess; TTF_ = (F.font() and F.TTF)
     F_=[Image.open('%s/%03d.png'%(d,t)).convert('RGB') for t in range(N)]; print({f.size for f in F_})
     A=np.stack([np.asarray(f.resize((90,160),3),float) for f in F_]); print('luce min/max',A.mean((1,2,3)).min().round(1),A.mean((1,2,3)).max().round(1))
-    df=np.abs(np.roll(A,-1,0)-A).mean((1,2,3)); print('differenza fra pose: min %.2f alla %d, max %.2f alla %d; 215->0 %.2f, 214->215 %.2f, 0->1 %.2f'%(df.min(),df.argmin(),df.max(),df.argmax(),df[215],df[214],df[0]))
+    df=np.abs(np.roll(A,-1,0)-A).mean((1,2,3)); print('differenza fra pose: min %.2f alla %d, max %.2f alla %d; ultima->0 %.2f, penultima->ultima %.2f, 0->1 %.2f'%(df.min(),df.argmin(),df.max(),df.argmax(),df[N-1],df[N-2],df[0]))
     p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','%dx%d'%F_[0].size,'-r','30','-i','-','-c:v','libx264','-preset','slow','-crf','15','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv','-movflags','+faststart',mp4],stdin=subprocess.PIPE)
     for f in F_: b=np.asarray(f).tobytes(); p.stdin.write(b); p.stdin.write(b)
     p.stdin.close(); print('ffmpeg',p.wait())
-    L=[0,4,9,17,24,39,47,53,57,66,78,95,111,116,125,129,135,143,146,154,167,174,190,209]; w,h=300,533
+    L=[0,6,12,20,30,40,47,54,58,66,77,88,98,116,124,128,135,139,145,149,158,177,195,208]; w,h=300,533
     ft=ImageFont.truetype(TTF_,22); S=Image.new('RGB',(8*(w+8)+8,3*(h+38)+8),(18,18,22))
     for i,t in enumerate(L): x,y=8+i%8*(w+8),8+i//8*(h+38); S.paste(F_[t].resize((w,h),3),(x,y)); ImageDraw.Draw(S).text((x+4,y+h+4),('%.1f s · posa %d'%(t/15,t)).replace('.',','),font=ft,fill=(235,235,235))
     S.save(fog,quality=90)

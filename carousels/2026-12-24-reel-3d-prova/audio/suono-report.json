@@ -1,56 +1,57 @@
 {
  "file": "suono.wav",
- "seconds": 14.4,
- "samples": 691200,
- "lufs": -14.02,
+ "seconds": 15.2,
+ "samples": 729600,
+ "lufs": -14.0,
  "true_peak_dbtp": -1.25,
  "effects_lufs": -19.0,
- "effects_true_peak_dbtp": -1.68,
+ "effects_true_peak_dbtp": -1.25,
  "loop_seam": {
-  "jump": 0.011479222673833,
-  "local_p99": 0.0452377196250837,
+  "jump": 0.016208884329945814,
+  "local_p99": 0.04665706625174744,
   "ok": true
  },
  "loop_seam_effects": {
-  "jump": 0.006675101152897246,
-  "local_p99": 0.018170340734974602,
+  "jump": 0.007688888523109994,
+  "local_p99": 0.01968906903902931,
   "ok": true
  },
  "phone_250hz_highpass": {
-  "lufs": -14.8,
-  "loss_lu": 0.78
+  "lufs": -14.77,
+  "loss_lu": 0.77
  },
  "bands_db": {
-  "20-120": -8.0,
-  "120-250": -11.4,
-  "250-700": -6.5,
-  "700-2000": -3.0,
-  "2000-4000": -14.3,
-  "4000-6000": -25.3,
-  "6000-10000": -32.6,
-  "10000-20000": -41.9
+  "20-120": -8.1,
+  "120-250": -11.1,
+  "250-700": -6.6,
+  "700-2000": -2.9,
+  "2000-4000": -14.4,
+  "4000-6000": -24.7,
+  "6000-10000": -32.7,
+  "10000-20000": -42.0
  },
- "mono_loss_db": 0.58,
+ "mono_loss_db": 0.57,
  "short_term_lufs_per_second": [
+  -13.4,
+  -17.5,
+  -15.3,
+  -15.1,
+  -21.5,
+  -15.4,
   -13.5,
   -18.0,
-  -15.4,
-  -15.7,
-  -21.3,
-  -15.5,
-  -13.6,
-  -17.8,
-  -12.5,
-  -10.9,
-  -12.2,
-  -16.5,
-  -12.9,
-  -12.8
+  -12.6,
+  -11.0,
+  -11.4,
+  -17.0,
+  -13.2,
+  -15.0,
+  -12.4
  ],
  "master": {
-  "bus_comp_max_db": 2.5,
+  "bus_comp_max_db": 2.4,
   "limiter_max_db": 1.4,
-  "gain_db": 6.5
+  "gain_db": 6.6
  },
  "onset_max_error_frames": 1.23,
  "events_effects": [
@@ -58,91 +59,91 @@
    "event": "fermata 16",
    "frame": 32.0,
    "error_frames": 0.03,
-   "strength": 11.6
+   "strength": 12.1
   },
   {
    "event": "fermata 45",
    "frame": 90.0,
    "error_frames": 0.0,
-   "strength": 19.5
+   "strength": 22.8
   },
   {
    "event": "fermata 83",
    "frame": 166.0,
    "error_frames": 0.03,
-   "strength": 17.6
+   "strength": 18.2
   },
   {
    "event": "fermata 131",
    "frame": 263.2,
    "error_frames": 0.03,
-   "strength": 9.4
+   "strength": 9.6
   },
   {
    "event": "cartello B",
    "frame": 82.0,
-   "error_frames": 0.06,
-   "strength": 14.2
+   "error_frames": 0.03,
+   "strength": 15.7
   },
   {
    "event": "cartello C",
    "frame": 156.0,
-   "error_frames": -0.33,
-   "strength": 9.3
+   "error_frames": -0.21,
+   "strength": 7.6
   },
   {
    "event": "cartello D",
-   "frame": 222.0,
+   "frame": 260.0,
    "error_frames": 0.03,
-   "strength": 14.5
+   "strength": 6.6
   },
   {
    "event": "cartello E",
-   "frame": 338.0,
+   "frame": 344.0,
    "error_frames": 0.03,
-   "strength": 13.9
+   "strength": 16.3
   },
   {
    "event": "cartello A",
-   "frame": 426.0,
-   "error_frames": 0.03,
-   "strength": 12.6
+   "frame": 450.0,
+   "error_frames": 0.06,
+   "strength": 12.7
   },
   {
    "event": "tostapane",
    "frame": 100.8,
    "error_frames": 0.03,
-   "strength": 26.4
+   "strength": 25.8
   },
   {
    "event": "giornale in testa",
    "frame": 115.6,
-   "error_frames": -0.09,
-   "strength": 10.9
+   "error_frames": -0.21,
+   "strength": 9.8
   },
   {
    "event": "telescopio 1",
    "frame": 180.0,
    "error_frames": 0.03,
-   "strength": 18.5
+   "strength": 19.5
   },
   {
    "event": "telescopio 2",
    "frame": 184.0,
    "error_frames": 0.03,
-   "strength": 19.0
+   "strength": 19.8
   },
   {
    "event": "telescopio 3",
    "frame": 188.0,
    "error_frames": 0.03,
-   "strength": 18.7
+   "strength": 19.9
   },
   {
    "event": "bloccata",
    "frame": 218.0,
    "error_frames": 0.03,
-   "strength": 9.4
+   "strength": 24.4
   },
   {
    "event": "cede",
@@ -154,73 +155,73 @@
    "event": "atterra",
    "frame": 262.0,
    "error_frames": 1.23,
-   "strength": 9.4
+   "strength": 9.6
   },
   {
    "event": "frigo",
    "frame": 264.4,
    "error_frames": 0.03,
-   "strength": 10.7
+   "strength": 12.5
   },
   {
-   "event": "pallone 138",
-   "frame": 276.0,
-   "error_frames": 0.3,
-   "strength": 7.5
+   "event": "pallone 141",
+   "frame": 282.0,
+   "error_frames": -0.63,
+   "strength": 13.1
   },
   {
-   "event": "pallone 142",
-   "frame": 284.0,
-   "error_frames": 0.06,
-   "strength": 6.3
+   "event": "pallone 145",
+   "frame": 290.0,
+   "error_frames": 0.09,
+   "strength": 6.9
   },
   {
    "event": "BONK",
-   "frame": 292.0,
+   "frame": 298.0,
    "error_frames": 0.03,
-   "strength": 29.1
+   "strength": 30.1
   },
   {
-   "event": "pallone 150",
-   "frame": 301.2,
+   "event": "pallone 153",
+   "frame": 307.2,
    "error_frames": -0.57,
-   "strength": 10.1
+   "strength": 11.7
   },
   {
    "event": "ante",
-   "frame": 322.0,
+   "frame": 328.0,
    "error_frames": 0.03,
-   "strength": 10.5
+   "strength": 10.1
   },
   {
    "event": "seduto",
-   "frame": 334.0,
+   "frame": 340.0,
    "error_frames": 0.06,
-   "strength": 4.9
+   "strength": 5.2
   },
   {
    "event": "PUFF",
-   "frame": 345.8,
+   "frame": 351.8,
    "error_frames": 0.33,
-   "strength": 14.0
+   "strength": 14.3
   },
   {
    "event": "Segui",
-   "frame": 358.0,
-   "error_frames": 0.03,
-   "strength": 15.5
+   "frame": 364.0,
+   "error_frames": 0.06,
+   "strength": 15.0
   },
   {
    "event": "campanello",
-   "frame": 407.2,
+   "frame": 431.2,
    "error_frames": 0.03,
-   "strength": 20.5
+   "strength": 25.5
   },
   {
    "event": "coperchio",
-   "frame": 412.0,
+   "frame": 436.0,
    "error_frames": 0.03,
-   "strength": 13.7
+   "strength": 11.6
   }
  ],
  "events_in_full_mix": [
@@ -228,172 +229,172 @@
    "event": "fermata 16",
    "frame": 32.0,
    "error_frames": 0.03,
-   "strength": 8.7
+   "strength": 9.0
   },
   {
    "event": "fermata 45",
    "frame": 90.0,
    "error_frames": 0.0,
-   "strength": 12.9
+   "strength": 14.7
   },
   {
    "event": "fermata 83",
    "frame": 166.0,
-   "error_frames": 0.06,
-   "strength": 12.3
+   "error_frames": 0.03,
+   "strength": 12.9
   },
   {
    "event": "fermata 131",
    "frame": 263.2,
    "error_frames": 0.03,
-   "strength": 8.4
+   "strength": 7.7
   },
   {
    "event": "cartello B",
    "frame": 82.0,
    "error_frames": 0.03,
-   "strength": 11.9
+   "strength": 12.1
   },
   {
    "event": "cartello C",
    "frame": 156.0,
-   "error_frames": -0.33,
-   "strength": 7.4
+   "error_frames": -0.21,
+   "strength": 6.0
   },
   {
    "event": "cartello D",
-   "frame": 222.0,
-   "error_frames": 0.0,
-   "strength": 5.0
+   "frame": 260.0,
+   "error_frames": 0.03,
+   "strength": 5.4
   },
   {
    "event": "cartello E",
-   "frame": 338.0,
+   "frame": 344.0,
    "error_frames": 0.03,
-   "strength": 12.1
+   "strength": 13.5
   },
   {
    "event": "cartello A",
-   "frame": 426.0,
-   "error_frames": 0.03,
-   "strength": 10.3
+   "frame": 450.0,
+   "error_frames": 0.06,
+   "strength": 10.1
   },
   {
    "event": "tostapane",
    "frame": 100.8,
    "error_frames": 0.03,
-   "strength": 19.8
+   "strength": 18.6
   },
   {
    "event": "giornale in testa",
    "frame": 115.6,
-   "error_frames": -0.09,
-   "strength": 9.0
+   "error_frames": -0.24,
+   "strength": 7.8
   },
   {
    "event": "telescopio 1",
    "frame": 180.0,
    "error_frames": 0.03,
-   "strength": 15.4
+   "strength": 14.9
   },
   {
    "event": "telescopio 2",
    "frame": 184.0,
    "error_frames": 0.03,
-   "strength": 12.8
+   "strength": 13.4
   },
   {
    "event": "telescopio 3",
    "frame": 188.0,
-   "error_frames": 0.03,
-   "strength": 12.0
+   "error_frames": 0.06,
+   "strength": 12.1
   },
   {
    "event": "bloccata",
    "frame": 218.0,
    "error_frames": 0.03,
-   "strength": 7.1
+   "strength": 15.2
   },
   {
    "event": "cede",
    "frame": 252.0,
    "error_frames": 0.03,
-   "strength": 7.6
+   "strength": 7.8
   },
   {
    "event": "atterra",
    "frame": 262.0,
    "error_frames": 1.23,
-   "strength": 8.4
+   "strength": 7.7
   },
   {
    "event": "frigo",
    "frame": 264.4,
    "error_frames": 0.03,
-   "strength": 9.1
+   "strength": 10.1
   },
   {
-   "event": "pallone 138",
-   "frame": 276.0,
-   "error_frames": 0.3,
-   "strength": 5.7
+   "event": "pallone 141",
+   "frame": 282.0,
+   "error_frames": -0.63,
+   "strength": 9.4
   },
   {
-   "event": "pallone 142",
-   "frame": 284.0,
-   "error_frames": -0.12,
-   "strength": 4.6
+   "event": "pallone 145",
+   "frame": 290.0,
+   "error_frames": -1.95,
+   "strength": 13.1
   },
   {
    "event": "BONK",
-   "frame": 292.0,
-   "error_frames": 0.03,
-   "strength": 18.7
+   "frame": 298.0,
+   "error_frames": -0.93,
+   "strength": 15.0
   },
   {
-   "event": "pallone 150",
-   "frame": 301.2,
-   "error_frames": 0.3,
-   "strength": 7.7
+   "event": "pallone 153",
+   "frame": 307.2,
+   "error_frames": -0.93,
+   "strength": 6.6
   },
   {
    "event": "ante",
-   "frame": 322.0,
+   "frame": 328.0,
    "error_frames": 0.03,
-   "strength": 8.9
+   "strength": 8.1
   },
   {
    "event": "seduto",
-   "frame": 334.0,
+   "frame": 340.0,
    "error_frames": 0.03,
    "strength": 4.1
   },
   {
    "event": "PUFF",
-   "frame": 345.8,
+   "frame": 351.8,
    "error_frames": 0.33,
-   "strength": 11.9
+   "strength": 11.7
   },
   {
    "event": "Segui",
-   "frame": 358.0,
-   "error_frames": 0.03,
-   "strength": 13.2
+   "frame": 364.0,
+   "error_frames": 0.06,
+   "strength": 12.4
   },
   {
    "event": "campanello",
-   "frame": 407.2,
+   "frame": 431.2,
    "error_frames": 0.03,
-   "strength": 14.0
+   "strength": 14.4
   },
   {
    "event": "coperchio",
-   "frame": 412.0,
+   "frame": 436.0,
    "error_frames": 0.03,
-   "strength": 12.0
+   "strength": 9.8
   }
  ],
- "musica_contro_effetti_lu": 2.3,
+ "musica_contro_effetti_lu": 2.7,
  "note_carillon": [
   [
    0.4,
@@ -552,39 +553,39 @@
    40
   ],
   [
-   163.7,
+   166.7,
    41
   ],
   [
-   165.6,
+   168.6,
    42
   ],
   [
-   209.2,
+   221.2,
    43
   ],
   [
-   210.5,
+   222.5,
    44
   ],
   [
-   211.7,
+   223.7,
    45
   ],
   [
-   212.7,
+   224.7,
    46
   ],
   [
-   213.6,
+   225.6,
    47
   ],
   [
-   214.5,
+   226.5,
    48
   ],
   [
-   215.5,
+   227.5,
    49
   ]
  ]

@@ -172,15 +172,16 @@ def titoli(nome, y=.62):
         s = .48; W = largo('assurde', s) + .40*s; p = largo('.', s); x = cx - (W + .04*s + p)/2; targa('assurde', x, 3.165, y, s); scritta('.', x + W + .04*s, 3.165, y, s, b)
     else: logo(cx, 3.615, y, 1.80, b, .075); insegna()
 
-def insegna(x=(-.200, 1.595), z=(1.635, 3.095), y=.60):
+INSEGNA_X = .535      # centro del cartello «Segui»: le scritte finiscono a x 953 su 1080, fuori dalla colonna dei pulsanti di Instagram
+def insegna(x=(INSEGNA_X - .865, INSEGNA_X + .865), z=(1.635, 3.095), y=.60):
     """cartello appeso sotto quello del logo: [Segui] e la riga. Lo spazio per i testi finisce a y 990 (zona sicura)"""
     W, cx, zc, h = x[1] - x[0], (x[0] + x[1])/2, (z[0] + z[1])/2, z[1] - z[0]; b = M_bianco()
     S.box('insegna', W, .05, h, (cx, y + .025, zc), S.painted('blu cartello', S.BLUE), .012)
     S.prism('cornice insegna', [S.rrect(W + .04, h + .04, .08, cx, zc), S.rrect(W - .045, h - .045, .05, cx, zc)[::-1]], .08, S.painted('blu mobile', S.BLUE), (0, y + .02, 0), .015)
     for sx in (-1, 1): S.tube('spago insegna', [(cx + sx*.60, y + .03, z[1]), (cx + sx*.60, .66, z[1] + .12), (cx + sx*.60, .66, 3.5)], .014, S.cloth('spago', (.42, .27, .13)))
     s = .42; targa('Segui', cx - (largo('Segui', s) + .40*s)/2, 2.675, y, s, storto=-1.4)
-    s = .298
-    for i, t in enumerate(('Ogni giorno', 'scorriamo', 'noi per te.')): scritta(t, cx - largo(t, s, -.018)/2, 2.250 - i*.270, y, s, b, d=.07, tr=-.018, seed=i)
+    s = .262
+    for i, t in enumerate(('Ogni giorno', 'scorriamo', 'noi per te.')): scritta(t, cx - largo(t, s, -.018)/2, 2.262 - i*.250, y, s, b, d=.07, tr=-.018, seed=i)
 
 def pedana_fonda(h, k=.24):
     """pedana piu' profonda verso la camera: ci stanno i piedi puntati e il robottino seduto"""
