@@ -320,7 +320,7 @@ class Stanze:
             k = t-c; h = min(k, 2); m, g = sul(q['lid'] if k <= 2 else calcola(c+2, COP[c+2])['lid'], 1.0, (-.03, -.15, -.36)[h], .03*h, (-3, -9, -18)[h]); k = max(0, k-2)      # due pose attaccato al coperchio, poi vola via a sinistra
             v = m.translation; s.v.matrix_basis = T((-.36*k - .02*k*k, -.07*k, .07*k - .075*k*k)) @ T(v) @ RX(-22*k, 'Y') @ RX(9*math.sin(k*2.), 'X') @ T(-v) @ m @ g
     def pallone(s, t):
-        B = TP['pallone']; a, d = B['parte'], B['sparisce']; on = a <= t < d; s.pal.hide_render = not on; s.palR.hide_render = a <= t < EV['salto_dietro_le_ante'][0]
+        B = TP['pallone']; a, d = B['parte'], B['sparisce']; on = a <= t < d; s.pal.hide_render = not on; s.palR.hide_render = EV['frigo_si_apre'] <= t < EV['salto_dietro_le_ante'][0]      # mai sulla mensola: il pallone deve arrivare dalla spiaggia
         if on: p, g = palla(t); s.pal.matrix_basis = T(p) @ RX(g, 'Y') @ RX(g*.6, 'X') @ Matrix.Diagonal((*[v*(1 + (B['ingrandisce'] - 1)*min(1, (t - a)/2)) for v in schiaccia_palla(t)], 1))
 COP = None      # le oscillazioni del coperchio, posa per posa
 def palla(t):
