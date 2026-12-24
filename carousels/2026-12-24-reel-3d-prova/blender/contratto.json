@@ -1,0 +1,82 @@
+{
+ "stato": "v3 (rifinitura) - i valori veri sono in cima a foto.py e scena.py; qui il riassunto",
+ "uso": "import scena as S; h = S.build(rooms=['novita','scoperte','assurde'], scroll=0.0, doors=False, crank_angle=0). rooms[0] = stanza intera con scroll 0; scroll +1 = sale la stanza dopo, in ciclo. Una sola stanza: build(rooms=['assurde']). Per animare senza ricostruire: S.set_scroll(h,x), S.set_crank(h,gradi), S.set_doors(h,0..1).",
+ "robot_loc": [
+  -0.755,
+  -0.03,
+  0
+ ],
+ "robot_rot_z": 0,
+ "manovella": {
+  "centro": [
+   0.2,
+   -0.2,
+   0.62
+  ],
+  "raggio": 0.3,
+  "rotazione_argano_gradi": -42,
+  "manico_formula": "S.handle_pos(gradi, y) (y = punto lungo il manico, da -.18 a -.63); asse S.handle_axis(). 0 = in alto, positivo = orario",
+  "angoli": {
+   "S1": 340,
+   "S2": 38,
+   "S3": 340
+  }
+ },
+ "camera": {
+  "funzione": "foto.camera()",
+  "pos": [
+   0.02,
+   -10.6,
+   1.7
+  ],
+  "lens": 70,
+  "decentramento": "verticali dritte, centro immagine a z=1.80",
+  "fuoco": 10.25
+ },
+ "titolo": {
+  "piano_y": 0.62,
+  "cartello_x": [
+   -1.37,
+   1.41
+  ],
+  "cartello_z": [
+   3.0,
+   4.06
+  ],
+  "cartello_z_S3": [
+   3.17,
+   4.06
+  ]
+ },
+ "ante": {
+  "piano_y": 0.815,
+  "x": [
+   -0.62,
+   1.86
+  ],
+  "z": [
+   -0.03,
+   3.14
+  ],
+  "nota": "chiuse con doors=True; i pomelli bianchi sono a z=1.02, sopra c'e' spazio liscio per l'insegna fra z 1.4 e 2.9"
+ },
+ "pavimento_z": -0.22,
+ "pedana": {
+  "x": [
+   -1.64,
+   0.78
+  ],
+  "y": [
+   -0.86,
+   0.6
+  ],
+  "z": 0
+ },
+ "luci": "Dentro la scena ci sono solo le luci calde delle stanze (lampadine e luci ad area). Principale, riempimento e controluce li mette foto.py; S.luci_prova() e' un punto di partenza provato, con AgX - Medium High Contrast ed esposizione +0.4.",
+ "avvertenze": [
+  "build() azzera e rifa' solo le collezioni 'scena' e 'stanza ...': il robot va costruito in un'altra collezione",
+  "costruzione 1,5 s, circa 200 mila facce",
+  "le stanze sono istanze di collezione: S.set_scroll cambia quale collezione mostra ogni piano"
+ ],
+ "robot_scala": 1.05
+}
