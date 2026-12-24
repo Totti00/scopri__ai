@@ -1,0 +1,54 @@
+{
+  "prompt1": "Crea un fotogramma di un film in stop-motion fatto a mano: pupazzi veri su un set in miniatura, fotografati da vicino. Luce morbida da cinema, tutto a fuoco, si vedono le fibre del feltro, le cuciture e le pennellate. Colore principale [BLU INTENSO], con bianco panna, nero e legno. Formato verticale 9:16, senza scritte e senza loghi.\n\nAl centro c'è [UNA VOLPE FORNAIA] di feltro, che alza sopra la testa [UNA GRANDE TORTA VISTA DA SOPRA]. Intorno, [UNA PASTICCERIA IN MINIATURA, DI NOTTE].\n\nImportante: [LA TORTA] è un cerchio perfetto visto esattamente di fronte, né ovale né inclinato. Sta al centro ed è larga circa metà dell'immagine. Niente la copre. Il quarto in alto è vuoto, perché ci va il titolo.",
+  "idee": [
+    [
+      "Un gatto pizzaiolo",
+      "la luna piena",
+      "i tetti di una città, di notte"
+    ],
+    [
+      "Un gufo bibliotecario",
+      "una lente d'ingrandimento",
+      "una biblioteca antica"
+    ],
+    [
+      "Un polpo DJ",
+      "un disco di vinile",
+      "una discoteca in miniatura"
+    ],
+    [
+      "Una talpa minatrice",
+      "l'uscita di una galleria",
+      "una miniera piena di cristalli"
+    ],
+    [
+      "Un pinguino marinaio",
+      "l'oblò di una nave",
+      "una cabina con la tempesta fuori"
+    ],
+    [
+      "Una lumaca orologiaia",
+      "il quadrante di un orologio",
+      "una bottega di orologi"
+    ]
+  ],
+  "prompt2": "Ti allego 3 immagini verticali. In ognuna c'è un grande cerchio vicino al centro. Crea con Python e ffmpeg un video \"zoom infinito\" in MP4: verticale, 1080×1920, 30 fotogrammi al secondo.\n\nCOSA SI VEDE. Dentro ogni cerchio c'è già l'immagine successiva, intera. La camera ci entra e ricomincia da lì. Nel cerchio dell'ultima c'è di nuovo la prima, così il video si ripete senza stacchi.\n\nRITMO. Ogni scena dura 2 secondi: 1,4 quasi ferma e 0,6 per entrare nel cerchio. Lo zoom parte piano, accelera, si posa morbido e non torna mai indietro.\n\nCOME FARLO. Trova centro e raggio di ogni cerchio, disegnali sopra le immagini e controlla che combacino. Quello che sta davanti al cerchio (mani, zampe) resta davanti. Aggiungi un'ombra morbida lungo il bordo e la sfocatura di movimento solo quando la camera corre.\n\nALLA FINE. Guarda 10 fotogrammi per ogni passaggio e l'attacco fra l'ultimo e il primo. Se vedi bordi neri, salti o pezzi del vecchio cerchio, correggi e rifai.",
+  "correzioni": [
+    [
+      "Si vede ancora il bordo del cerchio",
+      "Nel passaggio fra la prima e la seconda immagine si vede il vecchio bordo. Rendi l'immagine nuova un po' più grande del cerchio e sfuma il contorno."
+    ],
+    [
+      "Lo zoom va a scatti",
+      "Lo zoom parte e si ferma di colpo. Rendi più morbide la partenza e l'arrivo."
+    ],
+    [
+      "Il cerchio è ovale",
+      "Rifai l'immagine: il cerchio deve essere perfetto e visto esattamente di fronte."
+    ],
+    [
+      "Claude non riesce a creare il file",
+      "Fammi la stessa animazione in una pagina HTML a schermo intero."
+    ]
+  ]
+}
