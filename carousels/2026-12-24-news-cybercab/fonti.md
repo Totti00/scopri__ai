@@ -16,3 +16,6 @@ Consultate il 24/12/2026.
 - «Senza nessuno a bordo», mai «nessuno la guidava»: Tesla non dice se c'era un'auto di scorta o un controllo a distanza.
 - Gli ultimi metri nel vialetto col joystick sullo schermo (video «Manual drive!»: https://x.com/MattHolm3/status/2135783128459313567).
 - 29.990 dollari + 299 al mese obbligatori, solo USA, su invito.
+
+## File finali del Reel (24/12/2026)
+- `reel.mp4`, `reel-completo.mp4`, `reel-copertina.jpg`: fatti da `tweet.json` (versione tweet A). Video e audio originali di @MattHolm3; grafica, testo e foto profilo di Scopri AI.
