@@ -27,6 +27,7 @@ ol.s{margin:0;padding:0;list-style:none;counter-reset:a}ol.s li{counter-incremen
 ol.s li:before{content:counter(a);position:absolute;left:0;top:12px;width:26px;height:26px;border-radius:50%;background:#2340FF;color:#fff;font:700 10.5pt/26px G;text-align:center}ol.s b{color:#121218}
 .id{background:#fff;border-radius:14px;padding:11px 15px;margin-bottom:8px}.id b{display:block;font:700 12pt/1.25 G}.id span{font-size:10.3pt;color:#4a4a55;line-height:1.35}.id em{font-style:normal;color:#2340FF;font-weight:650}
 .fx{margin-bottom:9px}.fx b{display:block;font:700 11.3pt/1.3 G;margin-bottom:4px}.fx .box{padding:9px 14px;font-size:10.1pt;line-height:1.38;border-radius:14px}
+.es{margin-top:auto;display:flex;gap:14px;align-items:center;font-size:9.8pt;line-height:1.4;color:#4a4a55}.es img{width:92px;height:161px;border-radius:12px;object-fit:cover}.es b{color:#121218}.en .ph{font-weight:600}
 .lungo{font-size:8.5pt;line-height:1.4;font-weight:430}
 .fine{background:#0A0A0D radial-gradient(85% 48% at 50% 8%,rgba(35,64,255,.62),transparent 74%);color:#fff;padding:38px 30px 36px;display:flex;flex-direction:column}
 .fine>img{height:36px;align-self:flex-start}.fine h2{margin:42px 0 14px;font:750 24pt/1.08 G;letter-spacing:-.03em}
@@ -44,9 +45,11 @@ ol.s li:before{content:counter(a);position:absolute;left:0;top:12px;width:26px;h
 <li><b>Claude</b>, che scrive il codice e monta il video. Va bene anche il piano gratuito.</li>
 <li><b>Un interruttore acceso.</b> In Claude apri Impostazioni, poi Funzionalità, e controlla che «Esecuzione del codice e creazione di file» sia attivo. In alcune versioni si chiama «Creare e modificare file».</li></ol></section>
 <section class="pg"><div class="k">Passo 1</div><h2>Crea 3 immagini</h2><p>Usa lo stesso prompt tre volte: cambia personaggio, cerchio e luogo.</p>
-<div class="box">${ph(T.prompt1)}</div><div class="nota"><b>Il cerchio è tutto.</b> Se esce ovale, storto o coperto, rifai l'immagine prima di passare al video.</div></section>
+<div class="box" style="font-size:10.3pt;line-height:1.38;padding:14px 16px">${ph(T.prompt1)}</div><div class="es"><img src="img/volpe.jpg"><div><b>La nostra volpe.</b> È uscita così con la versione inglese, due pagine più avanti.<br><br><b>Il cerchio è tutto.</b> Se esce ovale, storto o coperto, rifai l'immagine prima di passare al video.</div></div></section>
 <section class="pg"><div class="k">Passo 1</div><h2>Sei idee pronte</h2><p>Metti queste parole al posto delle [PARENTESI].</p>
 ${T.idee.map(([a, b, c]) => `<div class="id"><b>${esc(a)}</b><span>Cerchio: <em>${esc(b)}</em><br>Dove: ${esc(c)}</span></div>`).join('')}</section>
+<section class="pg"><div class="k">Passo 1</div><h2>Lo stesso, in inglese</h2><p style="font-size:10.4pt">Più lungo e più preciso: usalo se la tua AI capisce meglio l'inglese.</p>
+<div class="box lungo en">${ph(T.prompt1_en)}</div></section>
 <section class="pg"><div class="k">Passo 2</div><h2>Fai il video</h2><p>Apri Claude, allega le 3 immagini e incolla questo.</p>
 <div class="box" style="font-size:9.9pt;line-height:1.4;padding:15px 17px">${ph(T.prompt2)}</div></section>
 <section class="pg"><div class="k">Passo 3</div><h2>Correggi quello che non va</h2><p style="margin-bottom:6px">A noi è uscito così, al primo colpo:</p>
