@@ -32,11 +32,11 @@
       "una bottega di orologi"
     ]
   ],
-  "prompt2": "Ti allego 3 immagini verticali. In ognuna c'è un grande cerchio vicino al centro. Crea con Python e ffmpeg un video \"zoom infinito\" in MP4: verticale, 1080×1920, 30 fotogrammi al secondo.\n\nCOSA SI VEDE. Dentro ogni cerchio c'è già l'immagine successiva, intera. La camera ci entra e ricomincia da lì. Nel cerchio dell'ultima c'è di nuovo la prima, così il video si ripete senza stacchi.\n\nRITMO. Ogni scena dura 2 secondi: 1,4 quasi ferma e 0,6 per entrare nel cerchio. Lo zoom parte piano, accelera, si posa morbido e non torna mai indietro.\n\nCOME FARLO. Trova centro e raggio di ogni cerchio, disegnali sopra le immagini e controlla che combacino. Quello che sta davanti al cerchio (mani, zampe) resta davanti. Aggiungi un'ombra morbida lungo il bordo e la sfocatura di movimento solo quando la camera corre.\n\nALLA FINE. Guarda 10 fotogrammi per ogni passaggio e l'attacco fra l'ultimo e il primo. Se vedi bordi neri, salti o pezzi del vecchio cerchio, correggi e rifai.",
+  "prompt2": "Ti allego 3 immagini verticali. In ognuna c'è un grande cerchio. Crea con Python e ffmpeg un video \"zoom infinito\" in MP4 senza audio: 1080×1920, 30 fotogrammi al secondo.\n\nCOSA SI VEDE. All'inizio di ogni scena il cerchio è quello dell'immagine. Poi, dentro, appare in dissolvenza l'immagine successiva, che lo riempie tutto. La camera ci entra: l'immagine nuova cresce fino a schermo intero, mentre il bordo del cerchio continua a uscire. Da lì si ricomincia. Dall'ultima si torna alla prima.\n\nRITMO. Ogni scena dura 2 secondi: 1 con uno zoom lentissimo, 0,3 di dissolvenza, 0,7 per entrare. Partenza e arrivo morbidi, mai all'indietro.\n\nCOME FARLO. Trova il bordo interno di ogni cerchio, disegnalo sopra l'immagine e controlla che combaci. Cornice, mani e zampe restano davanti. Sfocatura di movimento solo quando la camera corre.\n\nALLA FINE. Guarda 10 fotogrammi per ogni passaggio e l'attacco fra l'ultimo e il primo. Se vedi bordi neri, salti o pezzi del vecchio cerchio, correggi e rifai.",
   "correzioni": [
     [
       "Si vede ancora il bordo del cerchio",
-      "Nel passaggio fra la prima e la seconda immagine si vede il vecchio bordo. Rendi l'immagine nuova un po' più grande del cerchio e sfuma il contorno."
+      "Fra la prima e la seconda immagine resta un pezzo del vecchio cerchio. Fallo uscire del tutto dallo schermo prima di ricominciare."
     ],
     [
       "Lo zoom va a scatti",

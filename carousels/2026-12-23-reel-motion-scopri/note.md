@@ -19,7 +19,8 @@
 - Testi, passaggi e ciclo guardati fotogramma per fotogramma; nessun blocco dell'immagine, attacco fine-inizio pulito.
 - Volume −14 LUFS, picco −1,1 dB. Il suono è stato **misurato ma non ascoltato**: lo deve ascoltare il proprietario.
 - Fatti: almeno due fonti ciascuno (`fonti.md`).
-- Regalo (`pubblicazione/10-zoom-infinito.pdf`): il prompt del video è stato dato a un altro Claude senza altre spiegazioni, con tre delle nostre immagini, e ha prodotto uno zoom infinito corretto.
+- Regalo (`pubblicazione/10-zoom-infinito.pdf`, testi anche in `07-prompt-da-copiare.txt`): il prompt del video è stato dato «al buio» a tre Claude diversi, senza spiegazioni e con immagini nostre. Tutti e tre hanno prodotto uno zoom infinito corretto; gli ultimi due (uno con un modello più piccolo) al primo tentativo. Dopo le prove è cambiata solo qualche parola, per dire meglio quello che avevano già fatto.
+- Il prompt delle immagini in italiano **non è stato provato** da qui: è la versione corta di quelli in inglese usati per il Reel. Il proprietario lo prova una volta nel suo generatore. Una prova in inglese (volpe) è in coda sul Mac: `2026-12-24-kit-zoom-volpe`.
 
 ## Dubbi
 - Nella chat di Claude la creazione di un MP4 di solito riesce, ma la guida ufficiale non parla di video: per questo nel PDF c'è anche la strada di riserva (pagina HTML e registrazione dello schermo).

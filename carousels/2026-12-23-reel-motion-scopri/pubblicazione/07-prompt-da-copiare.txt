@@ -1,0 +1,20 @@
+PROMPT 1 · LE IMMAGINI (usalo tre volte, cambiando le parti tra [PARENTESI])
+
+Crea un fotogramma di un film in stop-motion fatto a mano: pupazzi veri su un set in miniatura, fotografati da vicino. Luce morbida da cinema, tutto a fuoco, si vedono le fibre del feltro, le cuciture e le pennellate. Colore principale [BLU INTENSO], con bianco panna, nero e legno. Formato verticale 9:16, senza scritte e senza loghi.
+
+Al centro c'è [UNA VOLPE FORNAIA] di feltro, che alza sopra la testa [UNA GRANDE TORTA VISTA DA SOPRA]. Intorno, [UNA PASTICCERIA IN MINIATURA, DI NOTTE].
+
+Importante: [LA TORTA] è un cerchio perfetto visto esattamente di fronte, né ovale né inclinato. Sta al centro ed è larga circa metà dell'immagine. Niente la copre. Il quarto in alto è vuoto, perché ci va il titolo.
+
+
+PROMPT 2 · IL VIDEO (in Claude, con le 3 immagini allegate)
+
+Ti allego 3 immagini verticali. In ognuna c'è un grande cerchio. Crea con Python e ffmpeg un video "zoom infinito" in MP4 senza audio: 1080×1920, 30 fotogrammi al secondo.
+
+COSA SI VEDE. All'inizio di ogni scena il cerchio è quello dell'immagine. Poi, dentro, appare in dissolvenza l'immagine successiva, che lo riempie tutto. La camera ci entra: l'immagine nuova cresce fino a schermo intero, mentre il bordo del cerchio continua a uscire. Da lì si ricomincia. Dall'ultima si torna alla prima.
+
+RITMO. Ogni scena dura 2 secondi: 1 con uno zoom lentissimo, 0,3 di dissolvenza, 0,7 per entrare. Partenza e arrivo morbidi, mai all'indietro.
+
+COME FARLO. Trova il bordo interno di ogni cerchio, disegnalo sopra l'immagine e controlla che combaci. Cornice, mani e zampe restano davanti. Sfocatura di movimento solo quando la camera corre.
+
+ALLA FINE. Guarda 10 fotogrammi per ogni passaggio e l'attacco fra l'ultimo e il primo. Se vedi bordi neri, salti o pezzi del vecchio cerchio, correggi e rifai.
