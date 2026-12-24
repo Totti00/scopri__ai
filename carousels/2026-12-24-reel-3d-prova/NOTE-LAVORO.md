@@ -1,6 +1,11 @@
 # Note di lavoro: prova 3D «Riposa il pollice. Scorro io.» (24/12/2026)
 
-Solo tre immagini ferme, per decidere se fare il video. Niente è ancora animato.
+Prima tre immagini ferme, poi una bozza in movimento con il suono (`prove/bozza.mp4`, 540×960, 14,4 secondi in ciclo). Il video a grandezza piena non è ancora stato calcolato: decide il proprietario.
+
+- **Regia:** `REGIA-FILM.md`. **Tempi e pose:** `blender/tempi.json`. **Movimento:** `blender/film.py` (le pose già fatte si saltano, quindi si può interrompere e riprendere).
+- **Suono:** `audio/suono.py`, legge gli stessi tempi.
+- **Montare la bozza:** `film.py filma CARTELLA muta.mp4 foglio.jpg`, poi `ffmpeg -i muta.mp4 -i suono.wav -c:v copy -c:a aac -b:a 192k bozza.mp4`.
+- **Dopo la prima bozza:** testa più su mentre gira (si vedono gli occhi), frigo chiuso con maniglia, calamite e cartolina del mare, giornale in testa inclinato verso di noi, cartello «Segui» che passa dietro al logo, piedi che dondolano nel finale.
 ## Cosa c'è
 - `prove/S1.jpg` (aggancio), `S2.jpg` (fatica), `S3.jpg` (finale), 1080×1920; `insieme.jpg` le mostra affiancate.
 - `prove/robottino-immagine-e-3d.jpg`: il robottino delle foto accanto a una **prima** versione 3D (oggi testa, guanti e occhi sono diversi).
