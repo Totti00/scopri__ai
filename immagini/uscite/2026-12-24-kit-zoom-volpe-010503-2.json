@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-24-kit-zoom-volpe-010503-2",
+  "prompt": "Still frame from a handmade stop-motion animated film: real puppets on a real miniature set, photographed up close with a macro lens. Soft cinematic light, everything in focus, handmade detail everywhere: felt fibres, stitches, brush strokes. The main colour is a deep ultramarine blue, with cream white, black and natural wood. Vertical 9:16 image, with blank surfaces and plain labels.\n\nIn the centre stands a fox baker puppet made of needle-felted orange and cream wool, wearing a small white baker's hat and a linen apron. It raises both paws above its head and holds up a big round cake, seen exactly from above, like a disc: cream icing, a ring of piped swirls, a few blueberries. The fox looks proud, mouth slightly open. Around it, a tiny pastry shop at night: wooden shelves with small loaves, a little oven with a warm glow, flour on the wooden counter, one hanging lamp.\n\nComposition: the cake is a perfect circle facing the camera, centred left to right, its centre about 45 percent from the top, its diameter about half of the image width. Only the paws touch its lower edge. The top quarter of the image is a smooth, plain ultramarine blue wall.",
+  "larghezza": 768,
+  "altezza": 1344,
+  "creata": 1798070703,
+  "creata_alle": "2026-12-24T01:05:03+01:00",
+  "registro": "Backend: remote\nConnecting... [ ] 0  %\nProcessing... [ ] 10 %\nProcessing... [ ] 10 %\nSampling... 1 / 16 [ ] 6  %\nSampling... 2 / 16 [ ] 13 %\nSampling... 3 / 16 [ ] 19 %\nSampling... 4 / 16 [ ] 25 %\nSampling... 5 / 16 [ ] 31 %\nSampling... 6 / 16 [ ] 38 %\nSampling... 7 / 16 [ ] 44 %\nSampling... 8 / 16 [█] 50 %\nSampling... 9 / 16 [█] 56 %\nSampling... 10 / 16 [█] 63 %\nSampling... 11 / 16 [█] 69 %\nSampling... 12 / 16 [█] 75 %\nSampling... 13 / 16 [█] 81 %\nSampling... 14 / 16 [█] 88 %\nSampling... 15 / 16 [█] 94 %\nSampling... 16 / 16 [█] 95 %\nFinishing... [█] 95 %\nFinishing... [█] 90 %\n2026-12-24T05:43:03+0100 info com.draw-things.remote-image-generator: [RemoteImageGenerator] Received generated image data\n2026-12-24T05:43:03+0100 info com.draw-things.remote-image-generator: [RemoteImageGenerator] Stream completed with status: ok (0)\nGenerated [█] 100%\nWrote: /var/folders/4c/jfg8vck57hsd8pjngw6jthn00000gn/T/scopri-immagini-pezzi.qweb5O/2026-12-24-kit-zoom-volpe-010503-2.png\nGeneration timing:\n  Total generation time (including model loading): 9861.48 s\n  Sampling step time (16 step(s)): avg 616.00 s, median 951.77 s",
+  "modello": "flux_3_klein_i8x.ckpt",
+  "seed": 394827806,
+  "secondi": 10795,
+  "fatta": "2026-12-24T05:58:36+0100"
+}
