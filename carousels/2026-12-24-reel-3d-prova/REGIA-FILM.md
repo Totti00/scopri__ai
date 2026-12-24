@@ -1,6 +1,6 @@
 # Regia del film «Riposa il pollice. Scorro io.» (bozza in movimento)
 
-14,4 secondi in ciclo, 1080×1920. Animato "a due" come la stop-motion: 15 pose al secondo, ognuna tenuta 2 fotogrammi (30 al secondo). 216 pose, da 0 a 215; dopo la 215 si torna alla 0 senza stacco.
+15,2 secondi in ciclo, 1080×1920. Animato "a due" come la stop-motion: 15 pose al secondo, ognuna tenuta 2 fotogrammi (30 al secondo). 228 pose, da 0 a 227; dopo la 227 si torna alla 0 senza stacco.
 Camera ferma per tutto il film (quella di `foto.py`): l'azione è il robottino, il palazzo che scorre e il cartello.
 Tutti i tempi stanno in un solo file, `blender/tempi.json`: niente numeri di tempo sparsi nel codice.
 
@@ -8,13 +8,14 @@ Tutti i tempi stanno in un solo file, `blender/tempi.json`: niente numeri di tem
 Un robottino minuscolo scorre al posto tuo tutte le novità sull'AI, fatica sempre di più, crolla, e appena suona il campanello ricomincia.
 
 ## Scene (secondi)
+I secondi qui sotto sono quelli della prima stesura; quelli veri stanno in `tempi.json`. Dopo la revisione: D dura 0,2 s in più, il finale con «Segui» 0,6 s in più.
 **A · 0,0–2,4 · «Riposa il pollice. / Scorro [io].»** Il titolo si legge già alla posa 0.
 - 0,0: il palazzo corre verso l'alto veloce (circa 2 stanze al secondo, mosso), lui gira la manovella a ritmo, il corpo segue il giro.
 - 0,5: ci nota. Prima gli occhi, poi la testa, poi il busto.
 - 0,8–1,2: alza il guanto, palmo verso di noi: «fermo». Il palazzo frena e si ferma con un piccolo rimbalzo; il coperchio traballa due pose dopo. Posa tenuta fino a 2,0.
 - 2,0–2,4: abbassa la mano, torna alla manovella, prende la rincorsa al contrario.
 
-**B · 2,4–4,8 · «Le [novità].»**
+**B · 2,4–4,8 · «Le novità / sull'[AI].»** (testo da confermare; prima era «Le [novità].»)
 - Un giro di manovella: il palazzo sale di una stanza e si ferma sul tostapane. Il cartello si ribalta sul suo asse orizzontale (3 pose) e mostra il testo nuovo.
 - 3,3: il tostapane scatta, i giornali volano in alto ad arco. Uno esce dalla stanza e gli atterra in testa, sul coperchio (3,9). Lui guarda in su. Tenuta.
 

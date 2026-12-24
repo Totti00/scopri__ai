@@ -1,11 +1,18 @@
 # Note di lavoro: prova 3D «Riposa il pollice. Scorro io.» (24/12/2026)
 
-Prima tre immagini ferme, poi una bozza in movimento con il suono (`prove/bozza.mp4`, 540×960, 14,4 secondi in ciclo). Il video a grandezza piena non è ancora stato calcolato: decide il proprietario.
+Prima tre immagini ferme, poi una bozza in movimento con il suono (`prove/bozza.mp4`, 540×960, in ciclo; dalla terza versione dura 15,2 secondi). Il video a grandezza piena non è ancora stato calcolato: decide il proprietario.
 
 - **Regia:** `REGIA-FILM.md`. **Tempi e pose:** `blender/tempi.json`. **Movimento:** `blender/film.py` (le pose già fatte si saltano, quindi si può interrompere e riprendere).
 - **Suono:** `audio/suono.py`, legge gli stessi tempi.
 - **Montare la bozza:** `film.py filma CARTELLA muta.mp4 foglio.jpg`, poi `ffmpeg -i muta.mp4 -i suono.wav -c:v copy -c:a aac -b:a 192k bozza.mp4`.
 - **Dopo la prima bozza:** testa più su mentre gira (si vedono gli occhi), frigo chiuso con maniglia, calamite e cartolina del mare, giornale in testa inclinato verso di noi, cartello «Segui» che passa dietro al logo, piedi che dondolano nel finale.
+- **Dopo la seconda bozza** (due revisori, uno come spettatore e uno sulla tecnica):
+  - «Segui» resta fermo più a lungo (228 pose invece di 216), è più a sinistra (le scritte finiscono a x 948 su 1080, prima dei pulsanti di Instagram) e il robottino annuisce verso chi guarda;
+  - secondo cartello «Le novità / sull'[AI].» al posto di «Le [novità].»: prima «AI» si leggeva solo dopo 11 secondi. **Testo nuovo, lo decide il proprietario.** Per tornare indietro: in `film.py`, cartello `B`, `riga('Le', 'novità')`;
+  - «Le cose assurde» compare quando la manovella cede (posa 126), non prima; all'inizio si vede il frigo chiuso, così la spiaggia sorprende di più;
+  - giornale: si chiude a tettuccio sul pomello e scivola via, prima bucava il coperchio; pallone: esce dal frigo aperto ed è più luminoso; capelli una posa dopo;
+  - grana ferma (stesso seme in tutte le pose), così quello che sta fermo non sfarfalla.
+  - `film.py controlla`: nessun oggetto compenetrato oltre 0,1 unità; il guanto resta sul manico a ogni angolo.
 ## Cosa c'è
 - `prove/S1.jpg` (aggancio), `S2.jpg` (fatica), `S3.jpg` (finale), 1080×1920; `insieme.jpg` le mostra affiancate.
 - `prove/robottino-immagine-e-3d.jpg`: il robottino delle foto accanto a una **prima** versione 3D (oggi testa, guanti e occhi sono diversi).
@@ -33,13 +40,11 @@ temporanea `$D/foto/pylib`: se sparisce si reinstallano e si indica la cartella 
 | 720×1280, 32 campioni, poi ingrandite | 1,6 min (S1) | circa 6 ore |
 
 A 32 campioni a occhio è quasi uguale alla finale; a 720 si perde un po' di peluria. In più 6–12 s per immagine per montare la scena.
-Sono stime da un fotogramma fermo: lo sfarfallio della grana in movimento non è stato provato.
+Misurato sul film (24/12): a 540×960 e 12 campioni circa 20 s a posa; a 1080×1920 e 16 campioni 98–125 s a posa, quindi circa 7 ore per le 228 pose.
 ## Cosa resta debole
 - S1: la mano alzata dice «ciao» almeno quanto «fermo». Il gesto si chiarisce solo in movimento.
-- S1: in alto si intravede già il frigorifero con la spiaggia, che è la sorpresa di S2.
 - Tostapane (S1) e porta del frigo (S2) sono quasi bianchi, con poco dettaglio.
 - I riflessi dei due occhi non sono uguali: nel destro il quadratino è più piccolo e centrale.
 - S2: il guanto sul manico si vede di taglio e il pollice è nascosto; il coperchio arriva a circa 8 px dal bordo sinistro.
-- S3: è la più blu e la più affollata; «Ogni giorno» arriva a x 1040. Il blu in luce è un po' più chiaro del #2340FF.
+- S3: è la più blu e la più affollata (nell'immagine ferma «Ogni giorno» arriva a x 1040; nel film è stato spostato). Il blu in luce è un po' più chiaro del #2340FF.
 - In fondo (circa y 1885) resta una fascia d'ombra appena visibile, dove Instagram mette la didascalia.
-- Il giro completo della manovella non è stato provato: vanno controllati gli urti fra guanto, corpo e ruota.
