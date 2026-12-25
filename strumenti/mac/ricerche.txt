@@ -10,7 +10,7 @@
 ("made with AI" OR "AI-generated" OR "I asked ChatGPT" OR "I asked Claude" OR "I asked Gemini" OR "hecho con IA" OR "fait avec l'IA" OR "feito com IA" OR "mit KI") filter:videos min_faves:3000 within_time:12h
 ("intelligenza artificiale" OR ChatGPT OR Gemini OR Claude) min_faves:300 within_time:12h lang:it
 # momento
-("Opus 5.6" OR "Starship catch" OR "spacewalk" OR Cybercab OR "Sam Altman" OR "OpenAI Voyager" OR "GPT-Ada" OR "Figure robots" OR "Atlas robotaxi" OR "Muse Network" OR "sound generation" OR EIM1) min_faves:1500 within_time:12h
+("Opus 5.6" OR "EIM-1" OR "AI wedding" OR "medical advice chatbot" OR "AI choir" OR "AI ads" OR "smart glasses ban" OR spacewalk OR "Starship catch" OR Cybercab OR "ChatGPT sound" OR "Figure robots") min_faves:1500 within_time:12h
 
 [reddit]
 singularity
@@ -22,15 +22,15 @@ technology
 [youtube]
 # YouTube non ordina per data: si cercano solo i nomi del momento e si tengono i video degli ultimi 3 giorni.
 # momento
-Claude Opus 5.6
+OpenAI EIM-1 AI wedding
+AI chatbot medical advice study
+AI generated ads Instagram Muse Video
+AI choir MND voices
+NASA spacewalk space station pump
 SpaceX Starship ship catch
-NASA Christmas Eve spacewalk
 Tesla Cybercab delivery
-Sam Altman AI agency
-OpenAI Voyager GPT-Ada
+Meta smart glasses ban Netherlands
 ChatGPT sound generation
+Claude Opus 5.6
 Figure robots dishwasher
 Hyundai Atlas robotaxi
-Meta Muse Network
-GPT-6.3 Astra
-GPT-Live-1.2
