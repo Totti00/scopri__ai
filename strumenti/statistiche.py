@@ -11,6 +11,8 @@ Uso, dalla cartella del repository:
   python3 strumenti/statistiche.py riepilogo               tabelle per lo statistico (mediane per rubrica, stile, voto…)
   python3 strumenti/statistiche.py segna <cartella> voto=4 "consiglio_seguito=in parte"
                                                            scrive voto e consiglio seguito di un post (regista, Fase C)
+Dal 28/12/2026 il registro ha anche l'ora di uscita (colonna «ora», dalle API) e la lunghezza del video dei Reel
+(«lunghezza_reel_s», dal file reel.mp4 della cartella); «api» scrive i follower della pagina in registro/follower.csv.
 
 Il token di Instagram non va MAI nel repository, che è pubblico: sta nel Portachiavi del Mac
 (strumenti/mac/token-instagram.sh) e arriva qui come variabile d'ambiente IG_ACCESS_TOKEN.
@@ -32,6 +34,8 @@ import os
 import re
 import ssl
 import statistics
+import struct
+import subprocess
 import sys
 import unicodedata
 import urllib.error
@@ -48,10 +52,17 @@ except Exception:  # Python senza zoneinfo: si usa l'ora UTC
 
 REPO = Path(__file__).resolve().parents[1]
 REGISTRO = REPO / 'registro' / 'post.csv'
+# Dal 28/12/2026: «ora» di uscita (ora italiana, dalle API) e «lunghezza_reel_s», la lunghezza del video del Reel
+# (dal file della cartella): con «durata_media_reel_ms» dice che parte del Reel la gente guarda.
 COLONNE = ['data', 'cartella', 'rubrica', 'argomento', 'formato', 'stile', 'tipo', 'voto', 'consiglio_seguito',
-           'prima_riga', 'pubblicato_il', 'media_id', 'permalink', 'tipo_ig', 'copertura', 'visualizzazioni',
+           'prima_riga', 'pubblicato_il', 'ora', 'media_id', 'permalink', 'tipo_ig', 'copertura', 'visualizzazioni',
            'mi_piace', 'commenti', 'salvataggi', 'condivisioni', 'interazioni', 'nuovi_follower', 'visite_profilo',
-           'durata_media_reel_ms', 'letto_il', 'giorni_dopo', 'note']
+           'durata_media_reel_ms', 'lunghezza_reel_s', 'letto_il', 'giorni_dopo', 'note']
+# Follower della pagina, una riga per lettura (dal 28/12/2026): li scrive «api» ogni lunedì
+FOLLOWER = REPO / 'registro' / 'follower.csv'
+COLONNE_FOLLOWER = ['data', 'follower', 'post', 'fonte']
+# Il video del Reel nella cartella del post, in ordine di preferenza
+VIDEO_REEL = ['reel.mp4', 'reel-motion.mp4']
 NUMERI = ['copertura', 'visualizzazioni', 'mi_piace', 'commenti', 'salvataggi', 'condivisioni', 'interazioni',
           'nuovi_follower', 'visite_profilo', 'durata_media_reel_ms']
 # nome della metrica nelle API → colonna del registro
@@ -94,6 +105,45 @@ def prima_riga_di(testo):
     return ''
 
 
+def durata_mp4(percorso):
+    """Lunghezza in secondi di un MP4, letta dalla sua intestazione (box «mvhd»), senza programmi esterni.
+    Restituisce None se il file non c'è o non si capisce."""
+    try:
+        with open(percorso, 'rb') as f:
+            while True:
+                testa = f.read(8)
+                if len(testa) < 8:
+                    return None
+                misura, tipo = struct.unpack('>I4s', testa)
+                letti = 8
+                if misura == 1:
+                    misura, letti = struct.unpack('>Q', f.read(8))[0], 16
+                if tipo == b'moov':
+                    moov = f.read(misura - letti) if misura else f.read()
+                    i = moov.find(b'mvhd')
+                    if i < 4:
+                        return None
+                    corpo = moov[i + 4:]
+                    if corpo[0] == 1:
+                        scala, durata = struct.unpack('>IQ', corpo[20:32])
+                    else:
+                        scala, durata = struct.unpack('>II', corpo[12:20])
+                    return round(durata / scala, 1) if scala else None
+                if misura == 0 or misura < letti:  # box fino alla fine del file o rovinato: niente moov
+                    return None
+                f.seek(misura - letti, 1)
+    except (OSError, struct.error, IndexError):
+        return None
+
+
+def lunghezza_reel(cartella):
+    for nome in VIDEO_REEL:
+        if (cartella / nome).exists():
+            secondi = durata_mp4(cartella / nome)
+            return f'{secondi:.1f}' if secondi else ''
+    return ''
+
+
 def dati_cartella(cartella):
     """Quello che si capisce da solo guardando la cartella di un post."""
     nome = cartella.name
@@ -127,7 +177,8 @@ def dati_cartella(cartella):
     if not testo:
         testo = pub.get('caption', '')
     return {'data': data, 'cartella': f'{cartella.parent.name}/{nome}', 'rubrica': rubrica, 'argomento': argomento,
-            'formato': formato, 'stile': stile, 'tipo': pub.get('tipo', ''), 'prima_riga': prima_riga_di(testo)}
+            'formato': formato, 'stile': stile, 'tipo': pub.get('tipo', ''), 'prima_riga': prima_riga_di(testo),
+            'lunghezza_reel_s': lunghezza_reel(cartella) if reel else ''}
 
 
 def comando_registro(_args):
@@ -146,7 +197,7 @@ def comando_registro(_args):
                 per_cartella[d['cartella']] = r
                 nuove += 1
             for k, v in d.items():  # completa solo i campi vuoti: non tocca quello che hanno scritto gli agenti
-                if v and not r[k]:
+                if v and (not r[k] or k == 'lunghezza_reel_s'):  # la lunghezza si rilegge: il Reel si può rifare
                     r[k] = v
     scrivi_registro(righe)
     print(f'Registro: {len(righe)} post ({nuove} nuovi) → {REGISTRO.relative_to(REPO)}')
@@ -437,11 +488,12 @@ def comando_api(args):
     while True:
         finito = False
         for m in pagina.get('data', []):
-            quando = datetime.fromisoformat(m['timestamp'].replace('+0000', '+00:00')).astimezone(ROMA).date()
+            momento = datetime.fromisoformat(m['timestamp'].replace('+0000', '+00:00')).astimezone(ROMA)
+            quando = momento.date()
             if quando < limite:
                 finito = True
                 break
-            m['_quando'] = quando
+            m['_quando'], m['_ora'] = quando, momento.strftime('%H:%M')
             media.append(m)
         prossima = pagina.get('paging', {}).get('next')
         if finito or not prossima:
@@ -458,7 +510,7 @@ def comando_api(args):
         else:
             abbinati += 1
         reel = m.get('media_product_type') == 'REELS'
-        r.update({'pubblicato_il': m['_quando'].isoformat(), 'media_id': m['id'],
+        r.update({'pubblicato_il': m['_quando'].isoformat(), 'ora': m['_ora'], 'media_id': m['id'],
                   'permalink': m.get('permalink', ''), 'tipo_ig': m.get('media_product_type') or m.get('media_type', '')})
         numeri = metriche_post(base, token, m['id'], PER_REEL if reel else PER_FEED)
         for nome, colonna in METRICHE.items():
@@ -469,7 +521,40 @@ def comando_api(args):
         letti += 1
     scrivi_registro(righe)
     print(f'Instagram: {letti} post degli ultimi {args.giorni} giorni letti, {abbinati} abbinati a una cartella.')
+    try:
+        profilo = chiama(f"{base}/{conto['percorso']}", {'fields': 'followers_count,media_count', 'access_token': token})
+    except (urllib.error.HTTPError, urllib.error.URLError) as e:
+        print(f"Follower non letti: {errore_api(e) if isinstance(e, urllib.error.HTTPError) else e.reason}")
+    else:
+        if profilo.get('followers_count') is not None:
+            segna_follower(profilo['followers_count'], profilo.get('media_count', ''), 'api')
+            print(f"Follower: {profilo['followers_count']} → {FOLLOWER.relative_to(REPO)}")
     return 0
+
+
+def leggi_follower():
+    if not FOLLOWER.exists():
+        return []
+    with FOLLOWER.open(encoding='utf-8', newline='') as f:
+        return [{c: r.get(c, '') or '' for c in COLONNE_FOLLOWER} for r in csv.DictReader(f)]
+
+
+def segna_follower(follower, post, fonte):
+    """Una riga per giorno in registro/follower.csv: una lettura nuova dello stesso giorno sostituisce la vecchia."""
+    giorno = oggi().isoformat()
+    righe = [r for r in leggi_follower() if r['data'] != giorno]
+    righe.append({'data': giorno, 'follower': str(follower), 'post': str(post), 'fonte': fonte})
+    righe.sort(key=lambda r: r['data'])
+    with FOLLOWER.open('w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=COLONNE_FOLLOWER)
+        w.writeheader()
+        w.writerows(righe)
+    # Lo script del Mac salva su GitHub i file che trova pronti con «git add»: le sue copie vecchie conoscono
+    # solo registro/post.csv, quindi follower.csv lo prepariamo da qui (28/12/2026). Fuori da git non fa niente.
+    try:
+        subprocess.run(['git', 'add', str(FOLLOWER)], cwd=REPO, capture_output=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        pass
 
 
 # ---------- export CSV ----------
@@ -510,14 +595,17 @@ def comando_importa(args):
     righe = leggi_registro()
     aggiornati = 0
     for t in tabella:
-        quando = None
+        quando, ora = None, ''
         grezzo = (t.get(colonne.get('quando', ''), '') or '').strip()
         for formato in ('%Y-%m-%dT%H:%M:%S%z', '%Y-%m-%d %H:%M', '%m/%d/%Y %H:%M', '%d/%m/%Y %H:%M', '%Y-%m-%d', '%d/%m/%Y'):
             try:
-                quando = datetime.strptime(grezzo, formato).date()
-                break
+                momento = datetime.strptime(grezzo, formato)
             except ValueError:
                 continue
+            if momento.tzinfo:  # solo con il fuso orario l'ora si può portare all'ora italiana
+                ora = momento.astimezone(ROMA).strftime('%H:%M')
+            quando = momento.date()
+            break
         didascalia = t.get(colonne.get('didascalia', ''), '') or ''
         permalink = t.get(colonne.get('permalink', ''), '') or ''
         r = abbina(righe, didascalia, quando, permalink) or riga_nuova(righe, quando, didascalia, f'dall\'export {percorso.name}')
@@ -525,6 +613,8 @@ def comando_importa(args):
             r['permalink'] = permalink
         if quando and not r['pubblicato_il']:
             r['pubblicato_il'] = quando.isoformat()
+        if ora and not r['ora']:
+            r['ora'] = ora
         for colonna in NUMERI:
             if colonna in colonne:
                 v = re.sub(r'[^\d]', '', t.get(colonne[colonna], '') or '')
@@ -563,18 +653,49 @@ def tabella_per(righe, chiave, misure=('copertura', 'salvataggi', 'condivisioni'
     return '\n'.join(out)
 
 
+def fascia_oraria(ora):
+    """«19:05» → «sera (18-24)»: con pochi post le ore singole non dicono niente, le fasce sì."""
+    try:
+        h = int((ora or '').split(':')[0])
+    except ValueError:
+        return ''
+    return 'notte (0-6)' if h < 6 else 'mattina (6-12)' if h < 12 else 'pomeriggio (12-18)' if h < 18 else 'sera (18-24)'
+
+
 def comando_riepilogo(_args):
     righe = leggi_registro()
     con_numeri = [r for r in righe if numero(r, 'copertura') is not None and (numero(r, 'giorni_dopo') or 0) >= 2]
     print(f'# Riepilogo del registro ({oggi().isoformat()})\n')
     print(f'Post nel registro: {len(righe)} · con i numeri (almeno 2 giorni di vita): {len(con_numeri)}')
     ultimo = max((r['letto_il'] for r in righe if r['letto_il']), default='')
-    print(f'Ultima lettura dei numeri: {ultimo or "mai"}\n')
+    print(f'Ultima lettura dei numeri: {ultimo or "mai"}')
+    follower = leggi_follower()
+    if follower:
+        adesso, prima = follower[-1], (follower[-2] if len(follower) > 1 else None)
+        cambio = ''
+        if prima and adesso['follower'].isdigit() and prima['follower'].isdigit():
+            cambio = f" ({int(adesso['follower']) - int(prima['follower']):+d} dal {prima['data']})"
+        print(f"Follower: {adesso['follower']} il {adesso['data']}{cambio} · {FOLLOWER.relative_to(REPO)}")
+    print()
     if not con_numeri:
         print('Nessun post ha ancora i numeri: il riepilogo si fa quando arrivano (vedi registro/README.md).')
         return 0
     for chiave in ('rubrica', 'stile', 'formato', 'voto', 'consiglio_seguito'):
         print(tabella_per(con_numeri, chiave) + '\n')
+    con_ora = [dict(r, fascia=fascia_oraria(r['ora'])) for r in con_numeri if fascia_oraria(r['ora'])]
+    for reel, nome in ((True, 'Reel'), (False, 'caroselli e foto')):
+        gruppo = [r for r in con_ora if (r['tipo_ig'] == 'REELS') == reel]
+        if gruppo:
+            print(f'Ora di uscita (ora italiana), {nome}:\n' + tabella_per(gruppo, 'fascia') + '\n')
+    guardati = [r for r in con_numeri if numero(r, 'durata_media_reel_ms') and numero(r, 'lunghezza_reel_s')]
+    if guardati:
+        print('## Reel: quanto si guardano (guardato in media ÷ lunghezza del video nella cartella)')
+        print('| Reel | lunghezza (s) | guardato in media (s) | guardato | copertura | condivisioni |\n|---|---|---|---|---|---|')
+        for r in sorted(guardati, key=lambda r: -(numero(r, 'copertura') or 0)):
+            lunghezza, visto = numero(r, 'lunghezza_reel_s'), numero(r, 'durata_media_reel_ms') / 1000
+            print(f"| {r['cartella'].split('/')[-1] or r['data']} | {lunghezza:.1f} | {visto:.1f} | {100 * visto / lunghezza:.0f}% "
+                  f"| {r['copertura']} | {r['condivisioni'] or '–'} |")
+        print()
     ordinati = sorted(con_numeri, key=lambda r: numero(r, 'copertura') or 0, reverse=True)
     for titolo, lista in (('I 3 che hanno raggiunto più persone', ordinati[:3]),
                           ('I 3 che ne hanno raggiunte meno', ordinati[-3:][::-1])):

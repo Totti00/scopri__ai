@@ -55,7 +55,7 @@ ESITO=$?
 
 CHI=()
 [ -n "$(git config user.email)" ] || CHI=(-c "user.name=Statistiche dal Mac" -c "user.email=statistiche-mac@users.noreply.github.com")
-git add registro/post.csv
+git add registro/post.csv registro/follower.csv 2>/dev/null || git add registro/post.csv
 git ${CHI[@]+"${CHI[@]}"} commit -q -m "Statistiche dal Mac: $(TZ=Europe/Rome date +%Y-%m-%d)" || { echo "Niente di nuovo da salvare"; exit 0; }
 for PROVA in 1 2 3 4; do
   if git push -q origin HEAD:main; then echo "Salvato: registro/post.csv"; exit 0; fi

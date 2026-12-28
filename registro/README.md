@@ -7,10 +7,16 @@
 |---|---|---|
 | `data`, `cartella`, `rubrica`, `argomento`, `formato`, `stile`, `tipo`, `prima_riga` | `strumenti/statistiche.py registro` (le capisce dalla cartella) | ogni volta che gira |
 | `voto`, `consiglio_seguito` | il regista alla consegna (Fase C di `routine/README.md`) con `statistiche.py segna`; per i post vecchi lo statistico, se è sicuro | a ogni post |
-| `pubblicato_il`, `media_id`, `permalink`, `tipo_ig` e i numeri | `strumenti/statistiche.py api` (dal Mac) oppure `importa` (export CSV) | il lunedì |
+| `pubblicato_il`, `ora`, `media_id`, `permalink`, `tipo_ig` e i numeri | `strumenti/statistiche.py api` (dal Mac) oppure `importa` (export CSV) | il lunedì |
+| `lunghezza_reel_s` | `strumenti/statistiche.py registro`, dal video `reel.mp4` della cartella (o `reel-motion.mp4`) | ogni volta che gira |
 | `note` | chiunque | quando serve |
 
-I numeri: `copertura` (persone raggiunte), `visualizzazioni`, `mi_piace`, `commenti`, `salvataggi`, `condivisioni`, `interazioni`, `nuovi_follower` e `visite_profilo` (solo post), `durata_media_reel_ms` (solo Reel, in millisecondi). `letto_il` dice quando sono stati letti, `giorni_dopo` quanti giorni aveva il post in quel momento. Instagram li aggiorna con fino a 48 ore di ritardo: un post di ieri ha numeri ancora parziali.
+I numeri: `copertura` (persone raggiunte), `visualizzazioni`, `mi_piace`, `commenti`, `salvataggi`, `condivisioni`, `interazioni`, `nuovi_follower` e `visite_profilo` (solo post), `durata_media_reel_ms` (solo Reel: quanto lo guardano in media, in millisecondi). `letto_il` dice quando sono stati letti, `giorni_dopo` quanti giorni aveva il post in quel momento. Instagram li aggiorna con fino a 48 ore di ritardo: un post di ieri ha numeri ancora parziali.
+
+Dal 28/12/2026 anche:
+- `ora`: l'ora di uscita, in ora italiana (dalle API; dall'export CSV solo se c'è il fuso orario). Serve a capire quali orari funzionano; il riepilogo li raggruppa in fasce (mattina, pomeriggio, sera, notte).
+- `lunghezza_reel_s`: quanto dura il video del Reel, in secondi. Con `durata_media_reel_ms` dice **che parte del Reel la gente guarda** (tabella «quanto si guardano» del riepilogo). È la lunghezza del file nella cartella: se il proprietario lo taglia prima di pubblicarlo, il conto cambia.
+- `registro/follower.csv`: i **follower della pagina**, una riga per lettura (`data`, `follower`, `post` pubblicati in tutto, `fonte`). La scrive `api` il lunedì; la prima riga (28/12/2026, 5 follower) l'ha detta il proprietario.
 
 ## Da dove arrivano i numeri
 1. **Dal Mac, in automatico** (il modo consigliato): il lunedì alle 7:15 `strumenti/mac/statistiche-mac.sh` legge i post degli ultimi 60 giorni con le API di Instagram, aggiorna `post.csv` e lo salva su GitHub. Alle 10:55 la routine «Scopri AI · Statistiche della settimana» li fa leggere allo statistico (`routine/statistiche-lunedi.md`).

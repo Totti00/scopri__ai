@@ -20,11 +20,13 @@ Lavori nel repository `/home/user/scopri__ai`. Prima leggi `registro/README.md`,
 - quali rubriche, stili (tweet o carosello) e formati (carosello, Reel) raggiungono più persone e fanno **salvare e condividere** (per una pagina di notizie contano più delle visualizzazioni: le condivisioni portano persone nuove);
 - se il voto dell'analista va d'accordo con i numeri (i post da 5 vanno meglio di quelli da 3?);
 - se i consigli del selezionatore seguiti dal proprietario vanno meglio o peggio delle sue scelte diverse, e delle idee che porta lui;
-- giorni e orari migliori, rispetto a `calendario.md`.
+- nei Reel, che parte del video la gente guarda (tabella «quanto si guardano» del riepilogo: guardato in media ÷ `lunghezza_reel_s`, dal 28/12/2026) e se i Reel guardati quasi fino in fondo arrivano a più persone;
+- i follower della pagina (`registro/follower.csv`, dal 28/12/2026): quanti sono e quanti in più dall'ultima lettura;
+- giorni e orari migliori (colonna `ora`, dal 28/12/2026: il riepilogo li raggruppa in fasce), rispetto a `calendario.md`.
 Con meno di 4 post in un gruppo scrivilo: sono indizi, non regole. Non inventare spiegazioni che i numeri non dicono.
 
 ## 3. Cosa consegni
-- `registro/report/AAAA-MM-GG.md`, al massimo 15 righe: se i numeri sono aggiornati, i numeri della settimana, i 3 post migliori e i 3 peggiori con il perché più probabile, al massimo 3 lezioni.
+- `registro/report/AAAA-MM-GG.md`, al massimo 15 righe: se i numeri sono aggiornati, i follower e i numeri della settimana, i 3 post migliori e i 3 peggiori con il perché più probabile, al massimo 3 lezioni.
 - In `.claude/agent-memory/selezionatore/MEMORY.md` riscrivi **solo** la sezione «## Cosa dicono i numeri»: le lezioni ancora valide, al massimo 10 righe, ognuna con la data e su quanti post si basa. Le altre sezioni non le tocchi.
 - Se una lezione è forte (almeno 3 settimane di dati e almeno 8 post) e cambierebbe una regola di `CLAUDE.md`, `brand/crescita.md` o `calendario.md`, **non cambiarla**: scrivila come proposta nel report, con i numeri, e dilla al regista.
 
