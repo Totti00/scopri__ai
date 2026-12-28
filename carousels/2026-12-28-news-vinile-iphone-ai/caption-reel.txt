@@ -2,7 +2,7 @@
 
 Un programma scritto dall'AI trasforma i solchi filmati in suono.
 
-Dal secondo 15 alza il volume: non è alta fedeltà.
+Alza il volume: non è alta fedeltà, ma si riconosce.
 
 Tu cosa ne pensi? 🤔💬
 
