@@ -1,0 +1,51 @@
+{
+ "nota": "Solo documentazione dei testi: le slide animate le fa genera-storia.mjs (le animazioni sono nel codice).",
+ "stile": "tweet",
+ "slide": [
+  {
+   "n": 1,
+   "tipo": "copertina",
+   "kicker": "Usi Claude sul computer?",
+   "titolo": "IL CONTROLLO NASCOSTO DENTRO CLAUDE DESKTOP",
+   "durata_s": 7.0
+  },
+  {
+   "n": 2,
+   "titolo": "IERI È SPUNTATA UNA COSA NASCOSTA",
+   "durata_s": 7.5
+  },
+  {
+   "n": 3,
+   "titolo": "AVREBBE GUARDATO IL TUO PC",
+   "contatori": [
+    153,
+    136
+   ],
+   "durata_s": 8.5
+  },
+  {
+   "n": 4,
+   "titolo": "POI È ARRIVATA LA RISPOSTA",
+   "media": "media/post-osmani.png",
+   "durata_s": 7.5
+  },
+  {
+   "n": 5,
+   "titolo": "QUELLO CHE ANCORA NON SAPPIAMO",
+   "durata_s": 7.5
+  },
+  {
+   "n": 6,
+   "titolo": "COSA PUOI FARE",
+   "durata_s": 7.5
+  },
+  {
+   "n": 7,
+   "tipo": "chiusura",
+   "titolo": "CONOSCI CHI USA CLAUDE AL PC?",
+   "pulsante": "📩 Mandalo a chi usa Claude al PC",
+   "durata_s": 5.5
+  }
+ ],
+ "caption": "pubblicazione-storia/01-caption.txt"
+}
