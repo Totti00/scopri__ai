@@ -22,6 +22,7 @@ Lavori nel repository `/home/user/scopri__ai`. Prima leggi `CLAUDE.md`, `calenda
   - **Reel: sì o no.** Sì solo se l'analista ha trovato un **video bomba** (`format/5-reel.md`): proponi **2 titoli** per il Reel e il momento del video. Una notizia che è tutta in un video può essere **solo Reel**, senza carosello: scrivilo.
   - **Formato consigliato:** carosello, Reel o tutti e due.
   - **Stile consigliato** (22/10/2026): **carosello** Electric Mono o **tweet** (`format/6-stile-tweet.md`: notizie con una foto o un video vero forte, da raccontare in 2–4 slide o solo col Reel). Per lo stile tweet scrivi anche il titolo di copertina in forma tweet (MAIUSCOLO, massimo 3 righe) e il testo del Reel (massimo 3 righe). **Dal 23/10/2026 il proprietario preferisce il tweet**: consiglialo di solito, ma lascia sempre anche il carosello come alternativa (non è una regola fissa). Se i testi non ci stanno nel tweet (es. prompt lunghi), dillo nel menu.
+  - **Animato: sì o no** (28/12/2026), sempre, per ogni notizia: carosello Electric Mono in cui **ogni slide è un video MP4** di circa 5 secondi (titolo, testo e immagini entrano, poi la slide resta ferma) e chi guarda scorre a mano. **Non è un Reel.** Vale solo per lo stile carosello: nel tweet si muovono solo le slide con un video vero, quindi scrivi «Animato: sì (solo con lo stile carosello)». Consiglialo quando le slide sono schede, numeri o passaggi senza video veri; se quasi tutte hanno già un video vero, consiglia no. Se il proprietario non lo nomina, è no.
 - **Il tuo consiglio:** la combinazione che pubblicheresti tu (es. "2 · b · Storia"), con il perché in una frase.
 
 ## Regole
@@ -47,6 +48,7 @@ Schema di carosello:
   Storia: copertina → … → terminatore
 Copertina video: (1) <file, secondi> · (2) <file, secondi>
 Invito: manda / salva / segui — <testo>
+Animato: no / sì (solo con lo stile carosello) — perché in poche parole
 Reel: no / sì — video <file, secondi> · titoli: (r1) <…> (r2) <…>
 Formato consigliato: carosello / Reel / tutti e due
 Orari: carosello <giorno ora> · Reel <giorno ora>
@@ -55,4 +57,4 @@ Cartella: archivio/AAAA-MM-GG-<rubrica>-<argomento>/
 ### 2. …
 ```
 
-Non creare slide e non scaricare video. Alla fine rispondi al regista con il **menu in versione corta**, pronta da mandare sul telefono: per ogni notizia il titolo, il voto e i 3 titoli di copertina (a, b, c), poi i tipi di carosello e il tuo consiglio. Così il proprietario può rispondere con un codice, per esempio "2 b storia", "2 b storia + reel r1", "3 solo reel r2" oppure "1 c scoperte, ma cambia il titolo così: …".
+Non creare slide e non scaricare video. Alla fine rispondi al regista con il **menu in versione corta**, pronta da mandare sul telefono: per ogni notizia il titolo, il voto e i 3 titoli di copertina (a, b, c), poi i tipi di carosello, **animato sì/no** e il tuo consiglio. Così il proprietario può rispondere con un codice, per esempio "2 b storia", "2 b storia animato" (= stile carosello, ogni slide un video da scorrere a mano), "2 b storia + reel r1", "3 solo reel r2" oppure "1 c scoperte, ma cambia il titolo così: …".

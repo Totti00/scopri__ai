@@ -46,6 +46,7 @@ The default slide length is **5 s**. Set `data-duration="6000"` on a `.slide` fo
 
 - `data-anim="none"` on an element keeps it static.
 - `data-anim="fade|rise|scale|float"` changes its motion; `data-delay="ms"` changes its delay.
+- **Cover (28 Dec 2026):** put `data-anim="none"` on the title and on the main visual. With the default motion the first frame of slide 1 has no title and no visual, and that frame can end up as the preview.
 - Don't add other animation styles. If a carousel really needs a new motion, add it to the engine, so it becomes part of the shared language, and say so.
 
 ## 4. Export to MP4
@@ -58,7 +59,8 @@ npm run export:video
 ```
 
 - `npm run export` writes static PNGs of the final state (used for the contact sheet and as fallbacks).
-- `npm run export:video` writes `exports/slide-XX.mp4` plus a poster PNG of the last frame.
+- `npm run export:video` writes `exports/slide-XX.mp4` plus a poster PNG of the last frame. It first deletes every existing `slide-XX.png` / `.mp4`.
+- **Slides with a real video (`.video-box`):** run `npm run media` **after** `export:video`, never before. It replaces those slides with the real footage; their text stays still (tested 28 Dec 2026).
 - Rendering is deterministic. Every animation is paused and seeked frame by frame (30 fps, change it with `FPS`), screenshotted, and encoded with ffmpeg: H.264, yuv420p, CRF 18, faststart.
 - It takes about 15–25 s per slide.
 - ffmpeg comes from the PATH or from `ffmpeg-static`, which the scaffold installs at the project root for animated carousels. You can also set `FFMPEG_PATH`.
