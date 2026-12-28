@@ -34,10 +34,14 @@ Una riga per scelta, la più recente in fondo. La aggiunge il regista dopo la fe
 - 15/12 · consiglio 1 c Storia → 1 b scoperte tweet · 2 b Reel · 3 a storia tweet
 - 16/12 · consiglio 1 b Storia → 4, Reel r2 (Lyria 4) · sera, dal radar: Reel della roulette con un titolo più forte
 - 17/12 · consiglio 1 c Storia tweet → 1 c Storia tweet (uguale)
+- 21/12 · consiglio 1 a Storia tweet → 1 a (EIM1, OpenAI) in stile tweet, ma il proprietario voleva un titolo più "storia": «OpenAI ha fermato un matrimonio tra agenti», con "agenti" evidenziato e "matrimonio" colorato. Tra le 4 copertine ha preso la B («OpenAI ferma gli agenti e il loro matrimonio»): preferisce il titolo-racconto con due parole evidenziate, anche al limite della regola 5. Ha chiesto anche un Reel in giornata.
+- 21/12 (pomeriggio) · → per il Reel ha scelto OpenAI Voyager (video ufficiale del rally che sembra vero) con il titolo-gancio visivo r1 «Non è una telecamera. È tutto codice scritto da un'AI», preferito a Earthrise e al titolo sulla notizia (r2).
 - 22/12 · consiglio 1 a Scoperte tweet + 3 solo Reel r1 → 2 storia tweet (Trieste, titolo suo, lungo e da racconto) · 3 solo Reel (titolo suo: «Starship l'ha fatto di nuovo! La torre ha preso il razzo al volo.»), tweet A con «di nuovo!» evidenziato e «al volo» in lilla · per Trieste copertina B (titolo accorciato, più grande) con «come colpire» evidenziato
 - 22/12 (settimana del 20/12) · consiglio 1 2 3 4 5 c Lista tweet + Reel r1 → fuori menu: solo le uscite della settimana di Anthropic, OpenAI e Google, con una copertina video sua (un meme visto su X) · copertina a («…*scatenati*: 9 novità in 7 giorni»), tutte e 9 le notizie tenute, ha chiesto l'audio nella copertina
 - 23/12 · consiglio 2 a Storia tweet + 3 solo Reel r1 → 3 solo Reel (titolo suo, più descrittivo: «400 robot umanoidi imparano a caricare la lavastoviglie»); niente carosello · vista la bozza (4 versioni e una prova con la musica): «Non mi piace. Lasciamo stare oggi», motivo non detto → niente, Reel non pubblicato
 - 23/12 (dopo il «niente») · → fuori menu: 10 prompt per far ragionare ChatGPT, da un post di startupgeeks_ita (copertina con Sam Altman e logo, un prompt per slide, «Commenta PAROLA») · tra tweet ed Electric Mono ha scelto tweet, copertina A (il volto vero con il logo), nessuna correzione, uscita in giornata
+- 24/12 · consiglio 1 a storia tweet + reel r1 → 1 solo Reel (titolo non indicato)
+- 28/12 · consiglio 1 b pas tweet + 2 solo reel r1 → 1 b pas tweet + 2 Reel (uguale)
 
 ## Cosa dicono i numeri
 La riscrive lo `statistico` ogni lunedì, dai numeri veri di Instagram (`registro/post.csv`). Primo report: `registro/report/2026-12-21.md`.
@@ -47,7 +51,4 @@ La riscrive lo `statistico` ogni lunedì, dai numeri veri di Instagram (`registr
 - 21/12/2026 (10 Reel): più copertura va con più tempo di visione medio (Sagrada 19,9 s, Unitree 15,6 s contro Freefall 4,5 s, Lyria 5,8 s, Skydive 6,3 s).
 - 21/12/2026 (8 caroselli): i migliori sono il riepilogo della settimana (51) e lo studio sui 500 articoli sospetti (28); giudice, TeamViewer e Gemini-studente 3-4.
 - 21/12/2026: salvataggi quasi 0, nuovi follower dai caroselli 0. Voto dell'analista, consiglio seguito e stile (tutti tweet) non confrontabili ancora.
-- 21/12/2026: scelta 1 a (EIM1, OpenAI) in stile tweet, ma il proprietario voleva un titolo più "storia": «OpenAI ha fermato un matrimonio tra agenti», con "agenti" evidenziato e "matrimonio" colorato. Tra le 4 copertine ha preso la B («OpenAI ferma gli agenti e il loro matrimonio»): preferisce il titolo-racconto con due parole evidenziate, anche al limite della regola 5. Ha chiesto anche un Reel in giornata.
-- 21/12/2026 (pomeriggio): per il Reel ha scelto OpenAI Voyager (video ufficiale del rally che sembra vero) con il titolo-gancio visivo r1 «Non è una telecamera. È tutto codice scritto da un'AI», preferito a Earthrise e al titolo sulla notizia (r2).
-- 24/12 · consiglio 1 a storia tweet + reel r1 → 1 solo Reel (titolo non indicato)
-- 28/12 · consiglio 1 b pas tweet + 2 solo reel r1 → 1 b pas tweet + 2 Reel (uguale)
+- 28/12/2026: stamattina i numeri non sono arrivati dal Mac; le lezioni qui sopra sono ancora quelle del 21/12 (stessi post).
