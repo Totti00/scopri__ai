@@ -22,6 +22,7 @@ Il JSON (si può avere solo "reel", solo "carosello" o tutti e due):
     {"tipo": "copertina", "titolo": "Una smart TV piena di pubblicità, *ripulita dall'AI*",
      "media": "media/tv.mp4", "inizio": 0, "durata": 8, "protagonista": "media/volto.jpg", "verticale": 0.5},
                                          ("corpo": 54 → titolo più piccolo, fino a 4 righe: solo per i titoli lunghi scritti dal proprietario, 22/12/2026)
+                                         ("kicker": "Hai una PlayStation?" → riga piccola sopra il titolo; il titolo allora sta in 2 righe; \\n nel titolo manda a capo, 28/12/2026)
                                          ("sfumato": false → niente sfumatura nera sulla foto: per le copertine disegnate da noi, già nere in basso, 23/12/2026)
                                          ("etichetta": "Fotomontaggio" → scritta piccola in alto a sinistra sull'immagine: obbligatoria se il video o la foto
                                           è un fotomontaggio con una persona, regola 4 di CLAUDE.md; vale anche per le slide interne, 22/12/2026)
@@ -84,7 +85,7 @@ def marca(testo, maiuscolo=False):
     (riquadro blu chiaro con le due barrette ai lati, deciso il 16/12/2026)."""
     t = testo.upper() if maiuscolo else testo
     t = re.sub(r"\*([^*]+)\*", r'<b class="hl">\1</b>', html.escape(t))
-    return re.sub(r"==([^=]+)==", r'<mark class="ev">\1</mark>', t)
+    return re.sub(r"==([^=]+)==", r'<mark class="ev">\1</mark>', t).replace("\n", "<br>")
 
 
 def testa(av, nome, handle, gap):
@@ -159,7 +160,9 @@ def pagina_copertina(s, cartella):
     sfumato = "" if s.get("sfumato") is False else ('<div class="abs" style="left:0;top:480px;width:1080px;height:422px;'
                'background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.75) 60%,#000 100%)"></div>')
     return documento(1080, 1350, maschera(1080, 1350, 0, 0, 1080, 900) + sfumato + prot + etichetta(s, 40) + LINEA_LOGO +
-                     f'<div class="abs" data-max="{4 if s.get("corpo", 70) <= 56 else 3}" data-nome="titolo della copertina" style="left:50px;top:915px;width:980px;'
+                     (f'<div class="abs" data-max="1" data-nome="riga piccola della copertina" style="left:50px;top:915px;width:980px;text-align:center;'
+                      f'font:600 40px/1.2 Google Sans Flex;color:rgba(255,255,255,.82)">{marca(s["kicker"])}</div>' if s.get("kicker") else "") +
+                     f'<div class="abs" data-max="{4 if s.get("corpo", 70) <= 56 else 3}" data-nome="titolo della copertina" style="left:50px;top:{978 if s.get("kicker") else 915}px;width:980px;'
                      f'text-align:center;font:900 {s.get("corpo", 70)}px/1.04 Google Sans Flex;color:#fff;letter-spacing:-0.5px">{marca(s["titolo"], True)}</div>'
                      '<div class="abs" style="left:0;top:1288px;width:1080px;text-align:center;font:700 24px Google Sans Flex;'
                      'color:rgba(255,255,255,.85);letter-spacing:3px">SCORRI PER SAPERNE DI PIÙ →</div>')

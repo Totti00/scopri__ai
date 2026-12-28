@@ -1,0 +1,8 @@
+{"carosello": [
+ {"tipo": "copertina", "kicker": "Hai una PlayStation?", "titolo": "Vuoi dire no all'AI?\n*Il tasto non c'è*", "media": "media/scheda-copertina.png", "sfumato": false},
+ {"tipo": "slide", "titolo": "La riga sull'AI", "testo": "Nell'informativa privacy di PlayStation c'è scritto che i tuoi dati possono servire anche per «lo sviluppo e l'addestramento di modelli di *intelligenza artificiale*».", "media": "media/scheda-riga.png"},
+ {"tipo": "slide", "titolo": "Il tasto non c'è", "testo": "Puoi dire no alla pubblicità personalizzata, alle email e alla trascrizione della voce. Tra le scelte elencate, l'addestramento dell'AI *non compare*.", "media": "media/scheda-scelte.png"},
+ {"tipo": "slide", "titolo": "Quali dati?", "testo": "Sony non dice *quali* dati userà per l'AI, né se lo sta già facendo. La frase parla di informazioni personali, in generale.", "media": "media/scheda-ps5.png"},
+ {"tipo": "slide", "titolo": "Cosa puoi fare", "testo": "Riduci i dati che la console invia e, se vivi in Europa, scrivi a Sony che ti opponi. Non è detto che basti, ma *chiederlo si può*.", "media": "media/scheda-fare.png"},
+ {"tipo": "chiusura", "titolo": "Chi gioca *alla PlayStation*?", "pulsante": "📩 Mandalo a chi gioca alla PlayStation"}
+]}

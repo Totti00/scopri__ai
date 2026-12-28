@@ -1,0 +1,9 @@
+{
+  "reel": {
+    "testo": "Ha filmato un vinile con l'iPhone. L'AI ha scritto il programma che lo fa *suonare*. Alza il volume.",
+    "video": "media/vinile.mp4",
+    "finestra": "auto",
+    "adatta": "contain",
+    "copertina": 17.0
+  }
+}

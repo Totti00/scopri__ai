@@ -37,6 +37,7 @@ Il formato del JSON è in cima a `strumenti/tweet.py`. Escono gli stessi file de
 - **Fotomontaggio** (22/12/2026): se il video o la foto è un montaggio con una persona, `"etichetta": "Fotomontaggio"` mette la scritta bianca in alto a sinistra sull'immagine (vale anche per le slide interne). È obbligatoria: regola 4 di `CLAUDE.md`.
 - A y 858: due linee bianche sottili (55%) di 250 px con al centro "SCOPRI" Google Sans Flex Black 28 + "AI" in un riquadro `#8FA3FF` con testo `#0B0E22` (il marchio di questo stile).
 - Titolo centrato da y 915, largo 980, Google Sans Flex Black 70 px, **MAIUSCOLO**, interlinea 1.04, **al massimo 3 righe** (con 4 toccherebbe i pallini di Instagram, a y ~1232).
+- `"kicker": "Hai una PlayStation?"` (28/12/2026): riga piccola (Semibold 40) sopra il titolo, che allora sta in 2 righe; `\n` nel titolo manda a capo dove si vuole.
 - `"sfumato": false` (23/12/2026) toglie la sfumatura verso il nero: solo per le copertine disegnate da noi, che sono già nere in basso.
 - In fondo, a y 1288: "SCORRI PER SAPERNE DI PIÙ →", Google Sans Flex Bold 24, spaziatura 3 px, bianco 85%.
 
