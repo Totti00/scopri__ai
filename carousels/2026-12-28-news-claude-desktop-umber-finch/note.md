@@ -22,4 +22,4 @@ Titolo: «Nell'app di Claude per computer c'era un controllo nascosto sul tuo PC
 - Musica: non applicabile alle slide (statiche).
 
 ## Musica usata
-- Storia animata (28/12/2026): consigliato Trent Reznor & Atticus Ross – Hand Covers Bruise (da confermare dal proprietario). Pubblicata dal proprietario il 28/12; il Reel resta non pubblicato.
+- Storia animata (28/12/2026): scelto dal proprietario: Trent Reznor & Atticus Ross – Hand Covers Bruise. Pubblicata dal proprietario il 28/12; il Reel resta non pubblicato.
