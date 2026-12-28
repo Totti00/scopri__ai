@@ -197,9 +197,23 @@ def normalizza(testo):
     return re.sub(r'[^a-z0-9]+', ' ', t).strip()
 
 
-def abbina(righe, didascalia, quando, permalink=''):
+def somiglianza(a, b):
+    """Quanto si somigliano due prime righe già normalizzate (da 0 a 1). Dal 28/12/2026 conta anche quando una
+    è l'inizio dell'altra: succede quando su Instagram le prime frasi della caption sono unite in un paragrafo
+    solo (Cybercab, Sony), oppure quando la prima riga è stata accorciata."""
+    if not a or not b:
+        return 0.0
+    rapporto = difflib.SequenceMatcher(None, a, b).ratio()
+    corta, lunga = sorted((a, b), key=len)
+    if len(corta) >= 30:  # sotto i 30 caratteri l'inizio di una frase non basta a riconoscere un post
+        rapporto = max(rapporto, difflib.SequenceMatcher(None, corta, lunga[:len(corta)]).ratio())
+    return rapporto
+
+
+def abbina(righe, didascalia, quando, permalink='', media_id=''):
     """Trova la riga del registro che corrisponde a un post pubblicato (stesso link, oppure prima riga simile
-    e data vicina). Restituisce la riga o None."""
+    e data vicina). Con media_id (lettura dalle API) salta le righe già legate a un altro post di Instagram,
+    così due post non si prendono la stessa riga (dal 28/12/2026). Restituisce la riga o None."""
     if permalink:
         for r in righe:
             if r['permalink'] and r['permalink'].rstrip('/') == permalink.rstrip('/'):
@@ -211,7 +225,9 @@ def abbina(righe, didascalia, quando, permalink=''):
     for r in righe:
         if not r['prima_riga']:
             continue
-        rapporto = difflib.SequenceMatcher(None, cerca, normalizza(r['prima_riga'])).ratio()
+        if media_id and r['media_id'] and r['media_id'] != media_id:
+            continue
+        rapporto = somiglianza(cerca, normalizza(r['prima_riga']))
         try:
             distanza = abs((date.fromisoformat(r['data']) - quando).days) if r['data'] and quando else 0
         except ValueError:
@@ -436,7 +452,7 @@ def comando_api(args):
     letti = abbinati = 0
     for m in media:
         r = next((x for x in righe if x['media_id'] == m['id']), None) or \
-            abbina(righe, m.get('caption', ''), m['_quando'], m.get('permalink', ''))
+            abbina(righe, m.get('caption', ''), m['_quando'], m.get('permalink', ''), m['id'])
         if r is None:
             r = riga_nuova(righe, m['_quando'], m.get('caption', ''), 'pubblicato senza cartella nel repository')
         else:
