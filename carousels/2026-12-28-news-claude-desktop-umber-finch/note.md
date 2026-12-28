@@ -20,3 +20,6 @@ Titolo: «Nell'app di Claude per computer c'era un controllo nascosto sul tuo PC
 - La slide 3 dichiara che il test (153/136) è offline con dati finti. «Versione del 28/12 senza il modulo» è una segnalazione non verificata: nella slide 6 è detto.
 - Slide fatte con `genera-schede.mjs` (schede disegnate da noi) + screenshot di Osmani; file `tweet-carosello.json` (il `tweet.json` del Reel non è stato toccato).
 - Musica: non applicabile alle slide (statiche).
+
+## Musica usata
+- Storia animata (28/12/2026): consigliato Trent Reznor & Atticus Ross – Hand Covers Bruise (da confermare dal proprietario). Pubblicata dal proprietario il 28/12; il Reel resta non pubblicato.

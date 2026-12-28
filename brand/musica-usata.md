@@ -12,3 +12,4 @@ Il `costruttore-post` la legge **prima** di suggerire i brani e non ripropone ni
 | 23/12/2026 | `2026-12-23-prompt-chatgpt-ragiona` | da confermare (consigliato: L'indécis – Soulful) |
 
 Regole: nessun brano si ripete, né lo stesso brano né lo stesso artista di fila; solo strumentali (regole in `brand/crescita.md`).
+| 28/12/2026 | `2026-12-28-news-claude-desktop-umber-finch` (storia animata) | Trent Reznor & Atticus Ross – Hand Covers Bruise (consigliato; da confermare) |
