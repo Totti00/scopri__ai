@@ -1,0 +1,12 @@
+🔐 Claude Desktop, l'app dell'intelligenza artificiale di Anthropic, avrebbe avuto un controllo nascosto sul tuo PC.
+
+Un modulo cifrato avrebbe raccolto info sul dispositivo di alcuni. Anthropic: era un test antiabusi, non leggeva le chat, ora è spento.
+
+👉 Aggiorna l'app.
+
+Tu cosa ne pensi? 🤔💬
+📩 Mandalo a chi usa Claude al PC
+
+Fonti: Addy Osmani (X), The Next Web, Neowin
+
+#intelligenzaartificiale #claude #anthropic #privacy #claudedesktop
