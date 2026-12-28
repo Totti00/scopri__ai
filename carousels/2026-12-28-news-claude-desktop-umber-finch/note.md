@@ -14,3 +14,9 @@ Titolo: «Nell'app di Claude per computer c'era un controllo nascosto sul tuo PC
 ## Musica e orario
 - Audio: musica strumentale tesa, tipo thriller leggero (non già usata: controllare `brand/musica-usata.md`).
 - Orario: il prima possibile (notizia di ieri sera, picco a 209 mila visualizzazioni all'ora).
+
+## Carosello (tweet, 28/12/2026)
+- Nessuna testata di livello 2 né comunicato ufficiale: storia virale (regola 1), tutto al condizionale. Parole come «spyware»/«trojan» escluse.
+- La slide 3 dichiara che il test (153/136) è offline con dati finti. «Versione del 28/12 senza il modulo» è una segnalazione non verificata: nella slide 6 è detto.
+- Slide fatte con `genera-schede.mjs` (schede disegnate da noi) + screenshot di Osmani; file `tweet-carosello.json` (il `tweet.json` del Reel non è stato toccato).
+- Musica: non applicabile alle slide (statiche).

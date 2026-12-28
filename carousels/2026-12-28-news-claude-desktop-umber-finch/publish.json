@@ -1,0 +1,19 @@
+{
+  "tipo": "notizia",
+  "stile": "tweet",
+  "parole": [
+    "claude desktop",
+    "anthropic"
+  ],
+  "caption": "🔐 Claude Desktop, l'app dell'intelligenza artificiale di Anthropic, avrebbe avuto un controllo nascosto sul tuo PC.\n\nUn modulo cifrato, «umber-finch», si sarebbe acceso a distanza solo per alcuni account e avrebbe guardato com'è fatto il computer. Un test dei ricercatori, con dati finti, mostra cosa poteva raccogliere, non cosa è stato inviato.\n\nSecondo Anthropic era un test contro gli abusi: non leggeva le chat ed è spento. Un comunicato ufficiale però non c'è.\n\nTu cosa ne pensi? 🤔💬\n\nFonti: Addy Osmani (X), analisi LiteLoaderCC (GitHub), The Next Web, Neowin\n\n📩 Mandalo a chi usa Claude al PC.\n\n#ClaudeDesktop #Claude #Anthropic #IntelligenzaArtificiale #Privacy",
+  "alt": [
+    "Una finestra di Claude Desktop con un modulo cifrato chiamato umber-finch. Titolo: Il controllo nascosto dentro Claude Desktop.",
+    "Claude Desktop è l'app di Claude per il computer: dentro c'era il modulo cifrato umber-finch, acceso a distanza solo per alcuni account.",
+    "Il controllo guardava rete, antivirus e hardware. Test offline con dati finti: 153 interrogazioni, rapporto da 136 voci.",
+    "Il post di Addy Osmani su X: era un test su alcuni account per scoprire le fabbriche di account; non leggeva le chat, il test è spento.",
+    "Elenco di ciò che non è stato spiegato: quanti account, da quando, quali dati, per quanto tempo, un comunicato ufficiale.",
+    "Tre consigli: aggiorna l'app, ogni programma sa molto del tuo PC, guarda cosa chiede ogni programma.",
+    "Il profilo di Scopri AI e l'invito a mandare il post a chi usa Claude al PC."
+  ],
+  "pinned": []
+}

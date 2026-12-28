@@ -1,0 +1,20 @@
+Slide 1
+Una finestra di Claude Desktop con un modulo cifrato chiamato umber-finch. Titolo: Il controllo nascosto dentro Claude Desktop.
+
+Slide 2
+Claude Desktop è l'app di Claude per il computer: dentro c'era il modulo cifrato umber-finch, acceso a distanza solo per alcuni account.
+
+Slide 3
+Il controllo guardava rete, antivirus e hardware. Test offline con dati finti: 153 interrogazioni, rapporto da 136 voci.
+
+Slide 4
+Il post di Addy Osmani su X: era un test su alcuni account per scoprire le fabbriche di account; non leggeva le chat, il test è spento.
+
+Slide 5
+Elenco di ciò che non è stato spiegato: quanti account, da quando, quali dati, per quanto tempo, un comunicato ufficiale.
+
+Slide 6
+Tre consigli: aggiorna l'app, ogni programma sa molto del tuo PC, guarda cosa chiede ogni programma.
+
+Slide 7
+Il profilo di Scopri AI e l'invito a mandare il post a chi usa Claude al PC.

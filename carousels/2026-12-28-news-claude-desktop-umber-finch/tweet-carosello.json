@@ -1,0 +1,9 @@
+{"carosello": [
+ {"tipo": "copertina", "kicker": "Usi Claude sul computer?", "titolo": "Il controllo nascosto\n*dentro Claude Desktop*", "media": "media/scheda-copertina.png", "sfumato": false},
+ {"tipo": "slide", "titolo": "Cos'è", "testo": "Claude Desktop è l'app di Claude da installare sul computer. Dentro, dei ricercatori hanno trovato un modulo cifrato, «*umber-finch*», che si accendeva a distanza solo per alcuni account.", "media": "media/scheda-cosa.png"},
+ {"tipo": "slide", "titolo": "Cosa faceva", "testo": "Avrebbe fatto un «controllo del dispositivo»: guardava com'è fatto il PC. In un test offline, con dati finti, ha fatto *153 interrogazioni* e un rapporto da 136 voci. Mostra cosa *poteva* raccogliere, non cosa è stato inviato.", "media": "media/scheda-faceva.png", "corpo": 40},
+ {"tipo": "slide", "titolo": "Cosa dice Anthropic", "testo": "Addy Osmani, della squadra Claude Code, scrive su X che era un test contro le *fabbriche di account* e chi rivende l'accesso a Claude (vietato). Dice che non leggeva le chat e che ora è spento.", "media": "media/scheda-post.png"},
+ {"tipo": "slide", "titolo": "Cosa non si sa", "testo": "Non c'è un comunicato ufficiale, solo il post di un dipendente. Mancano i numeri e i dettagli sui dati. E per l'utente *non c'è un interruttore* per spegnerlo.", "media": "media/scheda-nonsi.png"},
+ {"tipo": "slide", "titolo": "Cosa puoi fare", "testo": "Tieni l'app *aggiornata*. E ricorda: quello che installi può sapere molto del tuo computer, quindi guarda cosa chiede ogni programma.", "media": "media/scheda-fare.png"},
+ {"tipo": "chiusura", "titolo": "Conosci chi usa *Claude al PC*?", "pulsante": "📩 Mandalo a chi usa Claude al PC"}
+]}
