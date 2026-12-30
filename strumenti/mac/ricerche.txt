@@ -10,7 +10,7 @@
 ("made with AI" OR "AI-generated" OR "I asked ChatGPT" OR "I asked Claude" OR "I asked Gemini" OR "hecho con IA" OR "fait avec l'IA" OR "feito com IA" OR "mit KI") filter:videos min_faves:3000 within_time:12h
 ("intelligenza artificiale" OR ChatGPT OR Gemini OR Claude) min_faves:300 within_time:12h lang:it
 # momento
-("Codex Cloud" OR "Claude Desktop" OR "Grok 4.8" OR "Cliff Booth" OR "Gemini Live" OR "PlayStation AI" OR "Opus 5.6" OR "GPT-6.3 Astra" OR "Muse" OR "AI pet scam" OR iFixit OR "AI scribe") min_faves:1500 within_time:12h
+("Gemini 4" OR "Alexandr Wang" OR "1X NEO" OR "Grok 4.8" OR "Opus 5.6" OR "GPT-6.3 Astra" OR "Claude Desktop" OR "Codex Cloud" OR Muse OR "Gemini Live" OR "PlayStation AI" OR "AirPods Pro 3") min_faves:1500 within_time:12h
 
 [reddit]
 singularity
@@ -22,19 +22,19 @@ technology
 [youtube]
 # YouTube non ordina per data: si cercano solo i nomi del momento e si tengono i video degli ultimi 3 giorni.
 # momento
+Gemini 4 code stolen
+Alexandr Wang leaked audio humans
+1X NEO delivery home robot
+AirPods Pro 3 storage bug
+AI heart attack scan
+Grok 4.8 launch
+Galaxy Buds hearing aid
+Artificial movie Sam Altman Andrew Garfield
 Claude Desktop hidden device check
 Codex Cloud iPhone app preview
-Grok 4.8 launch
-Cliff Booth Netflix AI scene
 AI lost pet photo scam
 iFixit ChatGPT repair
-AI medical scribe surprise bill
-Claude allowed to kill Anthropic engineer
-Gemini Live alien voice bug
 GPT-6.3 Astra vinyl record iPhone
 PlayStation AI training privacy
-Home Alone AI anime remake
-Springer Nature cyberattack
-Satya Nadella AI better off
 Meta Muse agent Mac
-Samsung CES 2027 AI oven
+Samsung CES 2027 AI
