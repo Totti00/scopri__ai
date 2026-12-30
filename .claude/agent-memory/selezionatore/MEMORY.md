@@ -42,6 +42,7 @@ Una riga per scelta, la più recente in fondo. La aggiunge il regista dopo la fe
 - 23/12 (dopo il «niente») · → fuori menu: 10 prompt per far ragionare ChatGPT, da un post di startupgeeks_ita (copertina con Sam Altman e logo, un prompt per slide, «Commenta PAROLA») · tra tweet ed Electric Mono ha scelto tweet, copertina A (il volto vero con il logo), nessuna correzione, uscita in giornata
 - 24/12 · consiglio 1 a storia tweet + reel r1 → 1 solo Reel (titolo non indicato)
 - 28/12 · consiglio 1 b pas tweet + 2 solo reel r1 → 1 b pas tweet + 2 Reel (uguale)
+- 30/12 · consiglio 1 a storia tweet + 2 solo reel r1 → 2 solo Reel r2 + 6 a tweet animato (schema non indicato: scoperte)
 
 ## Cosa dicono i numeri
 La riscrive lo `statistico` ogni lunedì, dai numeri veri di Instagram (`registro/post.csv`). Ultimo report: `registro/report/2026-12-28.md`.
