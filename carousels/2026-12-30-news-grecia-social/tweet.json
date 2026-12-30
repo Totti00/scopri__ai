@@ -1,0 +1,45 @@
+{
+ "carosello": [
+  {
+   "tipo": "copertina",
+   "kicker": "Grecia, dal 1° gennaio",
+   "titolo": "Instagram e TikTok\nvietati *sotto i 15 anni*",
+   "media": "media/mitsotakis.mp4",
+   "verticale": 0.47
+  },
+  {
+   "tipo": "slide",
+   "titolo": "Da venerdì",
+   "testo": "In Grecia niente profili su Instagram, TikTok o Facebook per chi è nato dal *2013* in poi. *Neanche col permesso* dei genitori. I messaggi, come WhatsApp, restano fuori.",
+   "media": "media/ragazzo-tablet.mp4",
+   "adatta": "cover",
+   "inizio": 2.0
+  },
+  {
+   "tipo": "slide",
+   "titolo": "L'app dello Stato",
+   "testo": "Controllare l'età tocca alle piattaforme. Possono usare *Kids Wallet*, app dello Stato che dice solo se hai più o meno di 15 anni. Chi sgarra rischia fino al *6%* del fatturato.",
+   "media": "media/genfree-kidswallet.png"
+  },
+  {
+   "tipo": "slide",
+   "titolo": "Come in Australia",
+   "testo": "Lì il divieto c'è dal 10 dicembre 2025, con il limite a *16 anni*. E secondo gli esperti anche in Grecia i ragazzi proveranno ad *aggirare* i controlli.",
+   "media": "media/australia.mp4",
+   "adatta": "cover",
+   "inizio": 0.4
+  },
+  {
+   "tipo": "slide",
+   "titolo": "E in Italia?",
+   "testo": "A dicembre è passata una legge: niente social sotto i 13 anni; a 13 e 14 solo con un profilo collegato a un genitore. Ma *non si applica ancora*: mancano regole e ok europeo.",
+   "media": "media/senato.jpg",
+   "adatta": "cover"
+  },
+  {
+   "tipo": "chiusura",
+   "titolo": "Lo vorresti *a 15 anni* anche in Italia?",
+   "pulsante": "📩 Mandalo a un genitore con figli sui social"
+  }
+ ]
+}
