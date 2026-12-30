@@ -19,4 +19,4 @@
 - Slide 2 e copertina-b: Euronews Next / ERT, filmato nel servizio del 29/12 (FHD 6530384)
 - Slide 3: schermata nostra di genfree.gov.gr
 - Slide 4 e copertina-c: Al Jazeera, "Australia's social media ban | Digital Dilemma" (video Brightcove 6386225374112, pagina https://www.aljazeera.com/news/2025/12/9/australias-social-media-ban-for-young-people-takes-effect)
-- Slide 5: "Aula palazzo madama.jpg", Wikimedia Commons, CC BY-SA 4.0 (autore da controllare sulla pagina del file)
+- Slide 5: "Aula palazzo madama.jpg", Wikimedia Commons, CC BY-SA 4.0, autore Fratello.Gracco (opera propria, 4/10/2017), https://commons.wikimedia.org/wiki/File:Aula_palazzo_madama.jpg, licenza https://creativecommons.org/licenses/by-sa/4.0/ (nella slide è ritagliata)
