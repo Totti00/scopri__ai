@@ -10,7 +10,7 @@
 ("made with AI" OR "AI-generated" OR "I asked ChatGPT" OR "I asked Claude" OR "I asked Gemini" OR "hecho con IA" OR "fait avec l'IA" OR "feito com IA" OR "mit KI") filter:videos min_faves:3000 within_time:12h
 ("intelligenza artificiale" OR ChatGPT OR Gemini OR Claude) min_faves:300 within_time:12h lang:it
 # momento
-("Gemini 4" OR "Alexandr Wang" OR "1X NEO" OR "Grok 4.8" OR "Opus 5.6" OR "GPT-6.3 Astra" OR "Claude Desktop" OR "Codex Cloud" OR Muse OR "Gemini Live" OR "PlayStation AI" OR "AirPods Pro 3") min_faves:1500 within_time:12h
+("Gemini 4" OR "Alexandr Wang" OR "1X NEO" OR "Grok 4.8" OR "Opus 5.6" OR "GPT-6.3 Astra" OR "Claude Desktop" OR "Glistening Summit" OR "Codex Cloud" OR "PlayStation AI" OR "Snapchat teens" OR "WhatsApp 2027") min_faves:1500 within_time:12h
 
 [reddit]
 singularity
@@ -22,19 +22,19 @@ technology
 [youtube]
 # YouTube non ordina per data: si cercano solo i nomi del momento e si tengono i video degli ultimi 3 giorni.
 # momento
-Gemini 4 code stolen
+Gemini code theft FBI
 Alexandr Wang leaked audio humans
 1X NEO delivery home robot
-AirPods Pro 3 storage bug
+SpaceX Grok trained on Claude
+Claude Opus 5.6 sabotaged project
+Claude Glistening Summit
+WhatsApp 2027 new year animation
+Snapchat teen time limit settlement
+California right to speak to a human AI
 AI heart attack scan
+AirPods Pro 3 storage bug
 Grok 4.8 launch
-Galaxy Buds hearing aid
-Artificial movie Sam Altman Andrew Garfield
-Claude Desktop hidden device check
-Codex Cloud iPhone app preview
-AI lost pet photo scam
-iFixit ChatGPT repair
-GPT-6.3 Astra vinyl record iPhone
-PlayStation AI training privacy
-Meta Muse agent Mac
+NORA humanoid robot singer
+Sam Altman bunker
 Samsung CES 2027 AI
+CES 2027 robot
