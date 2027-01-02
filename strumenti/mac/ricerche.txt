@@ -10,7 +10,7 @@
 ("made with AI" OR "AI-generated" OR "I asked ChatGPT" OR "I asked Claude" OR "I asked Gemini" OR "hecho con IA" OR "fait avec l'IA" OR "feito com IA" OR "mit KI") filter:videos min_faves:3000 within_time:12h
 ("intelligenza artificiale" OR ChatGPT OR Gemini OR Claude) min_faves:300 within_time:12h lang:it
 # momento
-("Grok 5" OR "Claude Sift" OR "ChatGPT Desktop" OR "Xiaomi Robotics" OR "1X NEO" OR "Claude Desktop" OR Starcloud OR "Alexandr Wang" OR "PlayStation AI" OR "Snapchat teens" OR "WhatsApp 2027") min_faves:1500 within_time:12h
+("Optimus soccer" OR "Grok 5" OR "Claude Sift" OR "Plaud breach" OR "ChatGPT Desktop" OR "Xiaomi Robotics" OR "1X NEO" OR "China AI law" OR "Pixel 11 price" OR "CES 2027" OR "home banking hacker") min_faves:1500 within_time:12h
 
 [reddit]
 singularity
@@ -22,19 +22,18 @@ technology
 [youtube]
 # YouTube non ordina per data: si cercano solo i nomi del momento e si tengono i video degli ultimi 3 giorni.
 # momento
-Grok 5 beta launch
-Claude chat titles Sift privacy
-ChatGPT desktop uploads local code
-Xiaomi robot folding boxes
-Anthropic blocks cyberattack
-Virginia AI cyberattack emergency
-Gemini code theft FBI
-Alexandr Wang leaked audio humans
-1X NEO delivery home robot
-WhatsApp 2027 new year animation
-Starcloud orbital AI data center
-Mattarella discorso fine anno intelligenza artificiale
-New Year 2027 drone show
-NORA humanoid robot singer
-Samsung CES 2027 AI
+Tesla Optimus soccer match
 CES 2027 robot
+LG CLOiD robot CES
+Samsung CES 2027 AI
+Plaud data breach recordings
+Claude chat titles Sift privacy
+home banking bloccato attacco hacker
+Google Pixel 11 price hike
+China AI law shut down models
+Grok 5 beta launch
+Xiaomi robot folding boxes
+1X NEO delivery home robot
+ChatGPT desktop uploads local code
+Gemini code theft FBI
+WhatsApp Mac metadata
